@@ -1,0 +1,8 @@
+{
+  "name": "ltblog-build-checks",
+  "private": true,
+  "description": "Dependencies for the post-build verification scripts in this directory.",
+  "devDependencies": {
+    "parse5": "8.1.1"
+  }
+}
