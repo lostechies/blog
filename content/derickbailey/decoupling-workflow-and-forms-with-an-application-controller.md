@@ -39,216 +39,147 @@ For the last month or two, I’ve been trying to [find as much information as po
 
 ### My Application Controller Implementation
 
-After working with various ideas for the last month, I finally have an example implementation that I’m happy with. The core of the sample is the Application Controller, of course. Surprisingly, it is a very simple implementation. The primary functionality that I ended up needing in my Application Controller, is the ability to execute an [ICommand<T>](https://lostechies.com/blogs/derickbailey/archive/2008/11/19/ptom-command-and-conquer-your-ui-coupling-problems.aspx) interface, and publish an event via an [EventAggregator](http://martinfowler.com/eaaDev/EventAggregator.html). Both the ICommand<T> and EventAggregator that I use, are heavily influenced by Jeremy Miller’s [Build Your Own CAB](http://codebetter.com/blogs/jeremy.miller/archive/2007/07/25/the-build-your-own-cab-series-table-of-contents.aspx) series.
+After working with various ideas for the last month, I finally have an example implementation that I’m happy with. The core of the sample is the Application Controller, of course. Surprisingly, it is a very simple implementation. The primary functionality that I ended up needing in my Application Controller, is the ability to execute an [ICommand&lt;T&gt;](https://lostechies.com/blogs/derickbailey/archive/2008/11/19/ptom-command-and-conquer-your-ui-coupling-problems.aspx) interface, and publish an event via an [EventAggregator](http://martinfowler.com/eaaDev/EventAggregator.html). Both the ICommand&lt;T&gt; and EventAggregator that I use, are heavily influenced by Jeremy Miller’s [Build Your Own CAB](http://codebetter.com/blogs/jeremy.miller/archive/2007/07/25/the-build-your-own-cab-series-table-of-contents.aspx) series.
 
 <div>
   <div>
     <pre><span style="color: #0000ff">using</span> EventAggregator;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #0000ff">using</span> StructureMap;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #0000ff">namespace</span> ApplicationControllerExample.AppController</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>{</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> ApplicationController : IApplicationController</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   <span style="color: #0000ff">private</span> IContainer Container { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   <span style="color: #0000ff">private</span> IEventPublisher EventPublisher { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   <span style="color: #0000ff">public</span> ApplicationController(IContainer container, IEventPublisher eventPublisher)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>     Container = container;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>     EventPublisher = eventPublisher;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>     Container.Inject&lt;IApplicationController&gt;(<span style="color: #0000ff">this</span>);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Execute&lt;T&gt;(T commandData)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>     ICommand&lt;T&gt; command = Container.TryGetInstance&lt;ICommand&lt;T&gt;&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>     <span style="color: #0000ff">if</span> (command != <span style="color: #0000ff">null</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>       command.Execute(commandData);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Raise&lt;T&gt;(T eventData)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>     EventPublisher.Publish(eventData);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>}</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -259,49 +190,34 @@ After working with various ideas for the last month, I finally have an example i
       <div>
         <div>
           <pre><span style="color: #0000ff">namespace</span> ApplicationControllerExample.AppController</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>{</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IApplicationController</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>   <span style="color: #0000ff">void</span> Execute&lt;T&gt;(T commandData);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>   <span style="color: #0000ff">void</span> Raise&lt;T&gt;(T eventData);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre> }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>}</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -320,253 +236,170 @@ After working with various ideas for the last month, I finally have an example i
             <div>
               <div>
                 <pre><span style="color: #0000ff">using</span> ApplicationControllerExample.AppController;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #0000ff">using</span> ApplicationControllerExample.Model;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #0000ff">using</span> EventAggregator;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #0000ff">namespace</span> ApplicationControllerExample.App</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>{</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> MainPresenter: IEventHandler&lt;SomeEventData&gt;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   <span style="color: #0000ff">private</span> IMainView View { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   <span style="color: #0000ff">private</span> IApplicationController AppController { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   <span style="color: #0000ff">public</span> MainPresenter(IMainView mainView, IApplicationController appController)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>     View = mainView;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>     AppController = appController;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>     View.Presenter = <span style="color: #0000ff">this</span>;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Run()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>     View.Run();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> DoSomething()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>     AppController.Execute(<span style="color: #0000ff">new</span> SomeCommandData());</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SomethingElseIsHappening()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>     AppController.Raise(<span style="color: #0000ff">new</span> SomeEventData(<span style="color: #006080">"Something done here"</span>));</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Handle(SomeEventData eventData)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>     View.SaySomething(eventData.Message);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>}</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -585,103 +418,70 @@ After working with various ideas for the last month, I finally have an example i
                   <div>
                     <div>
                       <pre><span style="color: #0000ff">namespace</span> ApplicationControllerExample.Model</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>{</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SomeCommand: ICommand&lt;SomeCommandData&gt;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre> {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>   <span style="color: #0000ff">private</span> ISomeWorkflowService WorkflowService { get; set; }</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>&#160;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>   <span style="color: #0000ff">public</span> SomeCommand(ISomeWorkflowService workflowService)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>   {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>     WorkflowService = workflowService;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>   }</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>&#160;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Execute(SomeCommandData commandData)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>   {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>     WorkflowService.Run();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>   }</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre> }</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>}</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -693,103 +493,70 @@ After working with various ideas for the last month, I finally have an example i
                       <div>
                         <div>
                           <pre><span style="color: #0000ff">namespace</span> ApplicationControllerExample.App</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>{</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SomeWorkflowService: ISomeWorkflowService</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre> {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>   <span style="color: #0000ff">private</span> IPartOfTheProcess PartOfTheProcess { get; set; }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>&#160;</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>   <span style="color: #0000ff">public</span> SomeWorkflowService(IPartOfTheProcess partOfTheProcess)</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>   {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>     PartOfTheProcess = partOfTheProcess;</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>   }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>&#160;</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Run()</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>   {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>     PartOfTheProcess.DoThatThing();</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>   }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre> }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre>}</pre>
-                          
                           <p>
                             <!--CRLF--></div> </div> 
                             
@@ -804,199 +571,134 @@ After working with various ideas for the last month, I finally have an example i
                             <div>
                               <div>
                                 <pre><span style="color: #0000ff">using</span> ApplicationControllerExample.AppController;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #0000ff">using</span> ApplicationControllerExample.Model;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>&#160;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #0000ff">namespace</span> ApplicationControllerExample.App</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>{</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SecondaryPresenter: IPartOfTheProcess</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre> {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   <span style="color: #0000ff">private</span> ISecondaryView View { get; set; }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   <span style="color: #0000ff">private</span> IApplicationController AppController { get; set; }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>&#160;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   <span style="color: #0000ff">public</span> SecondaryPresenter(ISecondaryView view, IApplicationController appController)</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>     View = view;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>     AppController = appController;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>     View.Presenter = <span style="color: #0000ff">this</span>;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>&#160;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> DoThatThing()</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>     View.Run();</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>&#160;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Whatever()</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>     AppController.Raise(<span style="color: #0000ff">new</span> SomeEventData(<span style="color: #006080">"you did what?"</span>));</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>&#160;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> ThatThingHappened(<span style="color: #0000ff">string</span> s)</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>     AppController.Raise(<span style="color: #0000ff">new</span> SomeEventData(<span style="color: #006080">"click-o-that menu"</span>));</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>   }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre> }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre>}</pre>
-                                
                                 <p>
                                   <!--CRLF--></div> </div> 
                                   

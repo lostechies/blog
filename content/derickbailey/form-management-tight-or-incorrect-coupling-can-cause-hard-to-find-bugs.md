@@ -19,145 +19,98 @@ A coworker and I ran into this code in some of our WinForms in our Compact Frame
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> LaunchForm: Form</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     <span style="color: #008000">//a bunch of other form/view related stuff</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">private</span> <span style="color: #0000ff">void</span> Login()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>         LoginForm loginForm = <span style="color: #0000ff">new</span> LoginForm();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>         loginForm.Owner = <span style="color: #0000ff">this</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>         DialogResult result = loginForm.ShowDialog();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>         DialogResult = result;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> LoginForm: Form</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>     <span style="color: #008000">//a bunch of other form/view related stuff</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>     <span style="color: #0000ff">private</span> <span style="color: #0000ff">void</span> Completed()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  20:</span>         DialogResult = DialogResult.OK;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  21:</span>         ShowRolesForm form = <span style="color: #0000ff">new</span> ShowRolesForm();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  22:</span>         form.ShowDialog();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  23:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  24:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -209,151 +162,102 @@ A coworker and I ran into this code in some of our WinForms in our Compact Frame
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SomeWorkflowService</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Run()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>         var launchForm = <span style="color: #0000ff">new</span> LaunchForm();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>         var launchResult = launchForm.ShowDialog();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>         launchForm.Dispose();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>         </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>         <span style="color: #008000">//do something to check the launchResult here and determine</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>         <span style="color: #008000">//if we need to go on</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>         </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>         var loginForm = <span style="color: #0000ff">new</span> LoginForm();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>         var loginResult = loginForm.ShowDialog();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>         loginForm.Dispose();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span>         </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  16:</span>         <span style="color: #008000">//do something to check the loginResult here and determine</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  17:</span>         <span style="color: #008000">//if we need to go on</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  18:</span>         </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  19:</span>         var showRolesForm = <span style="color: #0000ff">new</span> ShowRolesForm();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  20:</span>         var showRolesResult = showRolesForm.ShowDialog();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  21:</span>         showRolesForm.Dispose();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  22:</span>         </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  23:</span>         <span style="color: #008000">//do something with the showRolesResult here</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  24:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  25:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

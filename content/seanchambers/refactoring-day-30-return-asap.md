@@ -14,127 +14,86 @@ This topic actually came up during the Remove Arrowhead Antipattern refactoring.
 <div class="csharpcode-wrapper">
   <div class="csharpcode">
     <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Order</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> Customer Customer { get; <span class="kwrd">private</span> set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   4:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> CalculateOrder(Customer customer, IEnumerable&lt;Product&gt; products, <span class="kwrd">decimal</span> discounts)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   6:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   7:</span>         Customer = customer;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   8:</span>         <span class="kwrd">decimal</span> orderTotal = 0m;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   9:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  10:</span>         <span class="kwrd">if</span> (products.Count() &gt; 0)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  11:</span>         {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  12:</span>             orderTotal = products.Sum(p =&gt; p.Price);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  13:</span>             <span class="kwrd">if</span> (discounts &gt; 0)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  14:</span>             {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  15:</span>                 orderTotal -= discounts;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  16:</span>             }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  17:</span>         }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  18:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  19:</span>         <span class="kwrd">return</span> orderTotal;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  20:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  21:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -145,121 +104,82 @@ This topic actually came up during the Remove Arrowhead Antipattern refactoring.
       <div class="csharpcode-wrapper">
         <div class="csharpcode">
           <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Order</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> Customer Customer { get; <span class="kwrd">private</span> set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   4:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> CalculateOrder(Customer customer, IEnumerable&lt;Product&gt; products, <span class="kwrd">decimal</span> discounts)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   6:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   7:</span>         <span class="kwrd">if</span> (products.Count() == 0)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   8:</span>             <span class="kwrd">return</span> 0;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   9:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  10:</span>         Customer = customer;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  11:</span>         <span class="kwrd">decimal</span> orderTotal = products.Sum(p =&gt; p.Price);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  12:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  13:</span>         <span class="kwrd">if</span> (discounts == 0)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  14:</span>             <span class="kwrd">return</span> orderTotal;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  15:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  16:</span>         orderTotal -= discounts;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  17:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  18:</span>         <span class="kwrd">return</span> orderTotal;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  19:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  20:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

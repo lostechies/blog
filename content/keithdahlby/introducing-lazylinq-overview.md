@@ -75,7 +75,7 @@ This is where we really start to bend LINQ against its will. As the first step i
 
 The method signature is a slight variation from the corresponding overload of [`Queryable.SelectMany()`](http://msdn.microsoft.com/en-us/library/bb549040.aspx), changed to require that `collectionSelector` returns an `IQueryable` that we can defer. If it doesn&#8217;t, the compiler will complain: 
 
-> An expression of type &#8216;System.Collections.Generic.IEnumerable<int>&#8217; is not allowed in a subsequent from clause in a query expression with source type &#8216;Solutionizing.Linq.Test.MyDataContext<Solutionizing.Linq.Test.MyDataContext>&#8217;. Type inference failed in the call to &#8216;SelectMany&#8217;.
+> An expression of type &#8216;System.Collections.Generic.IEnumerable&lt;int&gt;&#8217; is not allowed in a subsequent from clause in a query expression with source type &#8216;Solutionizing.Linq.Test.MyDataContext<Solutionizing.Linq.Test.MyDataContext>&#8217;. Type inference failed in the call to &#8216;SelectMany&#8217;.
 
 Now that we&#8217;ve hijacked the query, we can control the rest of the translation process with the returned `ILazyQueryable`. Recalling that our `ILazyContext` knows how to make an `ILazyQueryable`, we just need to give it a `QueryBuilder` delegate: 
 

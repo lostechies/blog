@@ -41,7 +41,7 @@ Next we are going to implement the Get method
 
 In this method we essentially read all event events of a stream representing the particular aggregate instance that we want to re-hydrate. On line 6 we determine the stream name from the type of the requested aggregate and the given id. Thus if the requested aggregate type is **RecipeAggregate** and the id is equal to say 11 then the stream name will be **RecipeAggregate-11**. We need to read all events of the given stream to be able to reconstruct the current state of the requested aggregate. Thus we loop and read events in batches of 200 until there are no more left. Then, on line 15 we use the aggregate factory to create a new instance and pass it the collection of events. Finally we return the aggregate to the caller.
 
-Please note lines 9-11; the client library of GES only offers asynchronous methods. Since we want to read all events synchronously we use the .Result property of the Task<T> returned by the ReadStreamEventsForwardAsync method. This will block execution until the asynchronous operation has been completed.
+Please note lines 9-11; the client library of GES only offers asynchronous methods. Since we want to read all events synchronously we use the .Result property of the Task&lt;T&gt; returned by the ReadStreamEventsForwardAsync method. This will block execution until the asynchronous operation has been completed.
 
 With each read operation we get a slice of the stream. The events of this slice we have to unwrap and deserialize into domain specific events. On line 13 we use the extension method DeserializeEvent() to do so.
 

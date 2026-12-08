@@ -75,7 +75,7 @@ One common&nbsp;solution is to use a validation class together with the Visitor 
 </pre>
 </div>
 
-Some example validators might be &#8220;OrderPersistenceValidator : IValidator<Order>&#8221;, or &#8220;CustomerBlacklistValidator : IValidator<Customer>&#8221;, etc.&nbsp; With this interface in place, I modify the Order class to use the Visitor pattern.&nbsp; The Visitor will be the Validator, and the Visitee will be the entity class:
+Some example validators might be &#8220;OrderPersistenceValidator : IValidator&lt;Order&gt;&#8221;, or &#8220;CustomerBlacklistValidator : IValidator&lt;Customer&gt;&#8221;, etc.&nbsp; With this interface in place, I modify the Order class to use the Visitor pattern.&nbsp; The Visitor will be the Validator, and the Visitee will be the entity class:
 
 <div class="CodeFormatContainer">
   <pre><span class="kwrd">public</span> <span class="kwrd">interface</span> IValidatable&lt;T&gt;
@@ -192,6 +192,6 @@ Taking this one step further, I can use a [Registry](http://martinfowler.com/eaa
 </pre>
 </div>
 
-Now I can use the extension method on any type that implements IValidatable<T>, including my Order, Customer, and Quote classes.&nbsp; In my app startup code, I&#8217;ll register all the appropriate validators needed.&nbsp; If types use more than one validator, I can modify my registry to include some extra location information.&nbsp; Typically, I&#8217;ll keep all of this information in my IoC container so it can all get wired up automatically.
+Now I can use the extension method on any type that implements IValidatable&lt;T&gt;, including my Order, Customer, and Quote classes.&nbsp; In my app startup code, I&#8217;ll register all the appropriate validators needed.&nbsp; If types use more than one validator, I can modify my registry to include some extra location information.&nbsp; Typically, I&#8217;ll keep all of this information in my IoC container so it can all get wired up automatically.
 
 Visitor patterns are useful when they&#8217;re really needed, as in the case of entity validation, but can be overkill sometimes.&nbsp; With extension methods in C# 3.0, I can remove some of the difficulties that Visitor pattern introduces.

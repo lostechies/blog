@@ -32,7 +32,7 @@ For each additional event we want to handle we just define yet another When meth
 
 No when thinking about what we really want to do here then we come to the conclusion that we want to generate a view (or document). In this particular case the view could be called **LoanApplicationView**. This view will be a snapshot of the current state of the corresponding loan application. As the events flow in over time we continue to update the view (or better said the corresponding instance of the view). Now we have two operations that we need to perform, we need to create a new instance of the view when the very first event of the life cycle of the loan application is handled. Let&#8217;s call this operation the **Add** operation. For every subsequent event we need to update the now existing instance. Thus we just have said that we need an **Update** operation. (_Some times we also need a delete operation but this time let&#8217;s skip thi_s)
 
-We now define an interface **IProjectionWriter<T>** for our writer. It looks like this
+We now define an interface **IProjectionWriter&lt;T&gt;** for our writer. It looks like this
 
 {{< gist 54104b01a5d2bffdb51d >}}
 
@@ -42,9 +42,9 @@ So let&#8217;s inject a writer service into our observer which implements this i
 
 Note how in the When method where we handle the very first event of the life cycle of a loan application (the LoanApplicationStarted event) we use the add method of the writer to add a new instance of type LoanApplicationView. We use the payload of the event to fill out details of the view. Also note how we use another convention here, the convention that we always call the primary key of the view **Id**.
 
-Now note that in the other When method we use the Update method to use the event data to modify an existing view instance. The update method has two parameters, the first parameter is the primary key of the instance we want to modify and the second parameter is a Action<LoanApplicationView>. The writer takes the passed in ID to load the current value of the instance from the storage and provides it to us so that we can modify it. Once we have modified it the writer will save the changes back to the data store.
+Now note that in the other When method we use the Update method to use the event data to modify an existing view instance. The update method has two parameters, the first parameter is the primary key of the instance we want to modify and the second parameter is a Action&lt;LoanApplicationView&gt;. The writer takes the passed in ID to load the current value of the instance from the storage and provides it to us so that we can modify it. Once we have modified it the writer will save the changes back to the data store.
 
-It is very important to realize that up to now we have no indication about what type of underlying storage we are using. Is it a relational database, a document database, elastic search or even a file system? At this level I do not need to know. Later we will see how we can provide different implementations for the interface **IProjectionWriter<T>** targeting different types of data stores.
+It is very important to realize that up to now we have no indication about what type of underlying storage we are using. Is it a relational database, a document database, elastic search or even a file system? At this level I do not need to know. Later we will see how we can provide different implementations for the interface **IProjectionWriter&lt;T&gt;** targeting different types of data stores.
 
 Just to familiarize ourselves let&#8217;s handle another event. This time it is the PhoneNumberAdded event. The code snippet we need to add to the observer looks like this
 

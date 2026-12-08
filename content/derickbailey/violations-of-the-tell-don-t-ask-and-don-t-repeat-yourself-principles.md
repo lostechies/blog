@@ -18,91 +18,62 @@ In the last few years, I’ve written a lot of code that looks like this:
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> IsThisATellDontAskViolation</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> DoBadThings()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">if</span> (something.CanHandle(anotherThing))</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>       var response = something.GetThatFromIt(anotherThing);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>       DoSomethingWithTheResponse(response);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">else</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>       DoSomethingElse();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -121,73 +92,50 @@ In the last few years, I’ve written a lot of code that looks like this:
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">string</span> GetMessageBody(<span style="color: #0000ff">string</span> fileContents)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>   <span style="color: #0000ff">string</span> messageBody = <span style="color: #0000ff">string</span>.Empty;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>   <span style="color: #0000ff">foreach</span>(IFileFormatReader formatReader <span style="color: #0000ff">in</span> _formatReaders)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>   {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">if</span> (formatReader.CanHandle(fileContents))</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>       messageBody = formatReader.GetMessageBody(fileContents);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>   }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>   <span style="color: #0000ff">return</span> messageBody;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -222,133 +170,90 @@ In the last few years, I’ve written a lot of code that looks like this:
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> Response&lt;T&gt;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">bool</span> RequestWasHandled { get; <span style="color: #0000ff">private</span> set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>   <span style="color: #0000ff">public</span> T Data {get; <span style="color: #0000ff">private</span> set;}</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>   <span style="color: #0000ff">public</span> Response(<span style="color: #0000ff">bool</span> requestWasHandled, T data)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span>     RequestWasHandled = requestWasHandled;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span>     Data = data;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  10:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  11:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  12:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> TellDontAskCorrection</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  13:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  14:</span>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> DoGoodThings()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  15:</span>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  16:</span>     var response = something.GetThatFromIt(anotherThing);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  17:</span>     <span style="color: #0000ff">if</span> (response.RequestWasHandled)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  18:</span>       DoSomethingWithTheResponse(response.Data);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  19:</span>     <span style="color: #0000ff">else</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  20:</span>       DoSomethingElse();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  21:</span>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  22:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   

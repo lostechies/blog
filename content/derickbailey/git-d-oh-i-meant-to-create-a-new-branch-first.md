@@ -29,7 +29,6 @@ The first thing you want to do is snap off a new branch, just like you would in 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> git checkout -b mytopicbranch</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -40,7 +39,6 @@ The first thing you want to do is snap off a new branch, just like you would in 
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> git branch mytopicbranch</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -63,7 +61,6 @@ The first thing you want to do is snap off a new branch, just like you would in 
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> git reset 2f7efb32 --hard</pre>
-                
                 <p>
                   <!--CRLF--></div> </div>
                 </p></p> 

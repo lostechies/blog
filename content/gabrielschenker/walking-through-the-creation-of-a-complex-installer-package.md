@@ -181,7 +181,7 @@ later on in the setup package this group of components can be easily referenced,
 
 ### Conditions
 
-Often we need to define some conditions, e.g. launch conditions, conditional installation of some components, etc. For this purpose we have the <Condition Message=’…’>Inner text</Condition> construct. Here at the place of ‘Inner text’ one would define the condition (logic). If the condition is a launch condition and the evaluation of the condition logic result in false then the install process would be aborted and the text in the Message attribute would be reported. Typical launch conditions are
+Often we need to define some conditions, e.g. launch conditions, conditional installation of some components, etc. For this purpose we have the &lt;Condition Message=’…’&gt;Inner text&lt;/Condition&gt; construct. Here at the place of ‘Inner text’ one would define the condition (logic). If the condition is a launch condition and the evaluation of the condition logic result in false then the install process would be aborted and the text in the Message attribute would be reported. Typical launch conditions are
 
 Request for sufficient privileges
 
@@ -597,7 +597,7 @@ A include file usually has the extension .wsi. As an example I have defined an i
   </div>
 </div>
 
-Please note that the root tag of an include file has to be <**Include**> and not <Wix>
+Please note that the root tag of an include file has to be <**Include**> and not &lt;Wix&gt;
 
 #### Fragment
 
@@ -743,7 +743,7 @@ Merge modules are used to deliver shared code, files, resources, registry entrie
   </div>
 </div>
 
-The above merge module just installs a single file ‘readme2.txt’ into the target directory. The main difference between the wxs file of an normal install and the wxs file of a merge module is that the former has a <Product> tag whereas the latter has a <Module> tag.
+The above merge module just installs a single file ‘readme2.txt’ into the target directory. The main difference between the wxs file of an normal install and the wxs file of a merge module is that the former has a &lt;Product&gt; tag whereas the latter has a &lt;Module&gt; tag.
 
 ### Standard Actions
 

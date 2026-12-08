@@ -28,7 +28,6 @@ To move these changes to a new branch, run this command where “mybranch” is 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> git checkout -b mybranch</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -55,7 +54,6 @@ To move these changes to a new branch, run this command where “mybranch” is 
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> git checkout existingbranch</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

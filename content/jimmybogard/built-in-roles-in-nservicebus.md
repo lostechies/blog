@@ -24,7 +24,7 @@ NServiceBus has three built-in roles:
   * AsA_Server
   * AsA\_Publisher (inherits AsA\_Server)
 
-These are marker interfaces, which light up instances of IConfigureRole<TRole> for each specific role. So what do each of these provide? Let’s look at each individual role.
+These are marker interfaces, which light up instances of IConfigureRole&lt;TRole&gt; for each specific role. So what do each of these provide? Let’s look at each individual role.
 
 ### Client Role
 

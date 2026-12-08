@@ -32,7 +32,7 @@ Follow the installation instructions for each of the above as detailed on the pr
 For the MS JDBC driver to connect through TCP/IP, this protocol must be enabled for the database instance that you wish to connect to.&nbsp; SQL Server Configuration Manager is your friend for this.
 
   1. Launch SQL Server Configuration Manager
-  2. In the left pane, navigate to SQL Server Configuration Manager (Local) -> SQL Server 2005 Network Configuration -> Protocols for <instance>
+  2. In the left pane, navigate to SQL Server Configuration Manager (Local) -> SQL Server 2005 Network Configuration -> Protocols for &lt;instance&gt;
   3. In the right pane, right-click &#8220;TCP/IP&#8221; and enable this protocol if it is not already enabled.
   4. Double-click &#8220;TCP/IP&#8221;
   5. Click the &#8220;IP Addresses&#8221; tab
@@ -62,7 +62,7 @@ If you are using SQL Server Authentication or need other options, more detailed 
 
 In order for the JDBC driver to use integrated security, it needs access to a particular .dll file named &ldquo;sqljdbc_auth.dll.&rdquo;&nbsp; The JDBC driver ships with three different versions, and the required version varies <span style="text-decoration: line-through">depending on whether the 32-bit or 64-bit version of Java has been installed</span>.&nbsp; The right .dll can be found under the JDBC driver installation directory at:
 
-> <_installation directory_>auth<JVM type>
+> <_installation directory_>auth&lt;JVM type&gt;
 
 **EDIT:** It appears that the required version depends on the architecture of SQLEXPRESS that is installed.&nbsp; So, with a 64-bit JVM and 32-bit SQLEXPRESS, I required the 32-bit auth dll.&nbsp; When I switched to SQLEXPRESS 2008&#215;64, I had to switch to the 64-bit auth dll.
 
@@ -78,7 +78,7 @@ More detailed information about using this driver with integrated security is [a
 
 # Configuring The First Alias
 
-In order for the JDBC driver to connect to the correct instance, it needs to know the port for that instance.&nbsp; This was one of the details that I initially overlooked.&nbsp; My SQLEXPRESS instance is NOT at the default port.&nbsp; Rather, I had to look in SQL Server Configuration Manager to find the port number.&nbsp; To determine the port for a particular instance, launch Configuration Manager and click &ldquo;Protocols for <instance> &ndash;> TCP/IP (double click) &ndash;> IP Addresses&rdquo; Scroll to the bottom to see &ldquo;IPAll&rdquo; and note the TCP Port setting.&nbsp; This is the port number that needs to be in the JDBC url.&nbsp; For my installation, I used 8433.
+In order for the JDBC driver to connect to the correct instance, it needs to know the port for that instance.&nbsp; This was one of the details that I initially overlooked.&nbsp; My SQLEXPRESS instance is NOT at the default port.&nbsp; Rather, I had to look in SQL Server Configuration Manager to find the port number.&nbsp; To determine the port for a particular instance, launch Configuration Manager and click &ldquo;Protocols for &lt;instance&gt; &ndash;> TCP/IP (double click) &ndash;> IP Addresses&rdquo; Scroll to the bottom to see &ldquo;IPAll&rdquo; and note the TCP Port setting.&nbsp; This is the port number that needs to be in the JDBC url.&nbsp; For my installation, I used 8433.
 
 To add a new alias follow these steps:
 

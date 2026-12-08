@@ -16,151 +16,102 @@ All this talk about [refactoring to clean up code](https://lostechies.com/blogs/
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">private</span> AddAssetResult HandleAssetFamily(SortContainer container, SystemAsset systemAsset)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     AddAssetResult result = <span style="color: #0000ff">null</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     var assetFamilies = assetFamilyDao.GetByAssetType(systemAsset.AssetTypeId);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">if</span> (assetFamilies == <span style="color: #0000ff">null</span> || assetFamilies.Count == 0)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>         result = <span style="color: #0000ff">new</span> AddAssetResult(SortContainerResources.NoAssetFamily);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">if</span> (assetFamilies != <span style="color: #0000ff">null</span> && assetFamilies.Count &gt; 1)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>         result = <span style="color: #0000ff">new</span> AddAssetResult(SortContainerResources.MultipleAssetFamilies);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">if</span> (assetFamilies != <span style="color: #0000ff">null</span> && assetFamilies.Count == 1)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>         var assetFamily = assetFamilies[0];</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span>         SetContainerFamily(container, assetFamily);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  20:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  21:</span>         result = VerifyFamilyIsCompatible(systemAsset, container);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  22:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  23:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  24:</span>     <span style="color: #0000ff">return</span> result;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  25:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -183,25 +134,18 @@ All this talk about [refactoring to clean up code](https://lostechies.com/blogs/
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> var result = assetFamilies.CheckCount&lt;AddAssetResult&gt;()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span>     .WhenZero(() =&gt; <span style="color: #0000ff">new</span> AddAssetResult(SortContainerResources.NoAssetFamily))</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     .WhenOne(() =&gt; <span style="color: #0000ff">new</span> AddAssetResult(SortContainerResources.MultipleAssetFamilies))</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     .WhenMany(AddAssetWithFamily);</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -228,7 +172,6 @@ All this talk about [refactoring to clean up code](https://lostechies.com/blogs/
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> var result = assetFamilies.CheckCount&lt;AssetFamily, AddAssetResult&gt;()</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -243,31 +186,22 @@ All this talk about [refactoring to clean up code](https://lostechies.com/blogs/
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> var result = assetFamilies.CheckCount&lt;AssetFamily, AddAssetResult&gt;()</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span>     .WhenZero(() =&gt; <span style="color: #0000ff">new</span> AddAssetResult(SortContainerResources.NoAssetFamily))</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>     .WhenOne(() =&gt; AddAssetWithFamily(systemAsset, container, assetFamilies[0]))</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>     .WhenMany(() =&gt; <span style="color: #0000ff">new</span> AddAssetResult(SortContainerResources.MultipleAssetFamilies))</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span>     .Result;</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -290,277 +224,186 @@ All this talk about [refactoring to clean up code](https://lostechies.com/blogs/
                         <div>
                           <div>
                             <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> <span style="color: #0000ff">class</span> CountCheckerExtensions</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   2:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> CountChecker&lt;TResult&gt; CheckCount&lt;TCollectionType, TResult&gt;(<span style="color: #0000ff">this</span> IEnumerable&lt;TCollectionType&gt; enumerable)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   4:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   5:</span>         <span style="color: #0000ff">int</span> theCount = 0;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   6:</span>         <span style="color: #0000ff">if</span> (enumerable != <span style="color: #0000ff">null</span>)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   7:</span>             theCount = enumerable.Count();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   8:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">new</span> CountChecker&lt;TResult&gt;(theCount);</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   9:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  10:</span> }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  11:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  12:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> CountChecker&lt;TResult&gt;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  13:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  14:</span>     <span style="color: #0000ff">private</span> <span style="color: #0000ff">readonly</span> <span style="color: #0000ff">int</span> theCount;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  15:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">public</span> TResult Result { get; <span style="color: #0000ff">private</span> set; }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  17:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  18:</span>     <span style="color: #0000ff">public</span> CountChecker(<span style="color: #0000ff">int</span> theCount)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  19:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  20:</span>         <span style="color: #0000ff">this</span>.theCount = theCount;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  21:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  22:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  23:</span>     <span style="color: #0000ff">public</span> CountChecker&lt;TResult&gt; WhenZero(Func&lt;TResult&gt; zeroAction)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  24:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  25:</span>         <span style="color: #0000ff">if</span> (theCount == 0)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  26:</span>             Result = zeroAction();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  27:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  28:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">this</span>;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  29:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  30:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  31:</span>     <span style="color: #0000ff">public</span> CountChecker&lt;TResult&gt; WhenOne(Func&lt;TResult&gt; oneAction)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  32:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  33:</span>         <span style="color: #0000ff">if</span> (theCount == 1)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  34:</span>             Result = oneAction();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  35:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  36:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">this</span>;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  37:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  38:</span>     </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  39:</span>     <span style="color: #0000ff">public</span> CountChecker&lt;TResult&gt; WhenMany(Func&lt;TResult&gt; manyAction)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  40:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  41:</span>         <span style="color: #0000ff">if</span> (theCount &gt; 1)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  42:</span>             Result = manyAction();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  43:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  44:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">this</span>;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  45:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  46:</span> }</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               

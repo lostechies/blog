@@ -12,194 +12,135 @@ categories:
   - Principles and Patterns
 aliases: "/blogs/derickbailey/archive/2010/09/29/monads-in-c-which-part-is-the-monad.aspx/"
 ---
-In [my previous post on refactoring some code](https://lostechies.com/blogs/derickbailey/archive/2010/09/24/a-refactoring-explicit-modeling-and-reducing-duplication.aspx), several people responded in the comments and via twitter that I should look at the Maybe<T> monad as an option. Now, I have to be honest… the potty-humor-teenager in me wants to giggle a little every time I hear, read, or say “monad”… but I’m sure that’s old news at this point. I’ve heard a lot about these things and I’ve never really had a reason to understand them until now. At least, that’s what I thought… but once I started reading about them and how they can be applied in C#, I realized that I’ve probably been using them for a long time and didn’t know it. In fact, LINQ is pretty much a DSL around monads… granted, I’ve never used the LINQ DSL, but I use the extension methods that come with LINQ pretty regularly.
+In [my previous post on refactoring some code](https://lostechies.com/blogs/derickbailey/archive/2010/09/24/a-refactoring-explicit-modeling-and-reducing-duplication.aspx), several people responded in the comments and via twitter that I should look at the Maybe&lt;T&gt; monad as an option. Now, I have to be honest… the potty-humor-teenager in me wants to giggle a little every time I hear, read, or say “monad”… but I’m sure that’s old news at this point. I’ve heard a lot about these things and I’ve never really had a reason to understand them until now. At least, that’s what I thought… but once I started reading about them and how they can be applied in C#, I realized that I’ve probably been using them for a long time and didn’t know it. In fact, LINQ is pretty much a DSL around monads… granted, I’ve never used the LINQ DSL, but I use the extension methods that come with LINQ pretty regularly.
 
 Given all that, I’ve been doing some r&d to learn how to implement my own monadic method chaining goodness, and I’ve come to a point where I’m not actually sure which parts of the code are the monads and which parts are implementation details that are side effects of doing this in C#. I’m hoping you, dear reader, can help me understand this. I’m writing this blog post as a learning tool for myself – not only to ask questions, but also to see what I can learn by solidifying my knowledge into a concrete form: this blog post. 
 
 &#160;
 
-### Implementing Maybe<T>
+### Implementing Maybe&lt;T&gt;
 
-Based on several articles and blog posts that I’ve read, I decided to implement the canonical Maybe<T> example. This made sense because that’s what people suggested I look at, and it also seems to be a very popular example. What I came up with is the following Maybe<T> class:
+Based on several articles and blog posts that I’ve read, I decided to implement the canonical Maybe&lt;T&gt; example. This made sense because that’s what people suggested I look at, and it also seems to be a very popular example. What I came up with is the following Maybe&lt;T&gt; class:
 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">sealed</span> <span style="color: #0000ff">class</span> Maybe&lt;T&gt;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> Maybe&lt;T&gt; None = <span style="color: #0000ff">new</span> Maybe&lt;T&gt;(<span style="color: #0000ff">default</span>(T));</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">private</span> T <span style="color: #0000ff">value</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">public</span> T Value</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>         get</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>         {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>             <span style="color: #0000ff">return</span> <span style="color: #0000ff">value</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>         }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>         set { <span style="color: #0000ff">this</span>.<span style="color: #0000ff">value</span> = <span style="color: #0000ff">value</span>; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">bool</span> HasValue</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span>         get</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>         {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span>             <span style="color: #0000ff">bool</span> hasValue = <span style="color: #0000ff">false</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  20:</span>             <span style="color: #0000ff">if</span> (Value != <span style="color: #0000ff">null</span> && !Value.Equals(<span style="color: #0000ff">default</span>(T)))</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  21:</span>                 hasValue = <span style="color: #0000ff">true</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  22:</span>             <span style="color: #0000ff">return</span> hasValue;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  23:</span>         }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  24:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  25:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  26:</span>     <span style="color: #0000ff">public</span> Maybe(T <span style="color: #0000ff">value</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  27:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  28:</span>         Value = <span style="color: #0000ff">value</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  29:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  30:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -214,211 +155,142 @@ Based on several articles and blog posts that I’ve read, I decided to implemen
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> <span style="color: #0000ff">class</span> MaybeExtensions</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> Maybe&lt;T&gt; ToMaybe&lt;T&gt;(<span style="color: #0000ff">this</span> T input)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">new</span> Maybe&lt;T&gt;(input);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> Maybe&lt;TResult&gt; Get&lt;TInput, TResult&gt;(<span style="color: #0000ff">this</span> Maybe&lt;TInput&gt; maybe, Func&lt;TInput, TResult&gt; func)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>         Maybe&lt;TResult&gt; result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>         <span style="color: #0000ff">if</span> (maybe.HasValue)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>             result = <span style="color: #0000ff">new</span> Maybe&lt;TResult&gt;(func(maybe.Value));</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>         <span style="color: #0000ff">else</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>             result = Maybe&lt;TResult&gt;.None;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span>         <span style="color: #0000ff">return</span> result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  16:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  17:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  18:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> Maybe&lt;TInput&gt; If&lt;TInput&gt;(<span style="color: #0000ff">this</span> Maybe&lt;TInput&gt; maybe, Func&lt;TInput, <span style="color: #0000ff">bool</span>&gt; func)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  19:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  20:</span>         Maybe&lt;TInput&gt; result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  21:</span>         <span style="color: #0000ff">if</span> (maybe.HasValue && func(maybe.Value))</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  22:</span>             result = maybe;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  23:</span>         <span style="color: #0000ff">else</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  24:</span>             result = Maybe&lt;TInput&gt;.None;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  25:</span>         <span style="color: #0000ff">return</span> result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  26:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  27:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  28:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> TResult Return&lt;TInput, TResult&gt;(<span style="color: #0000ff">this</span> Maybe&lt;TInput&gt; maybe, Func&lt;TInput, TResult&gt; func, TResult defaultValue)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  29:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  30:</span>         TResult result = defaultValue;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  31:</span>         <span style="color: #0000ff">if</span> (maybe.HasValue)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  32:</span>             result = func(maybe.Value);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  33:</span>         <span style="color: #0000ff">return</span> result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  34:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  35:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -429,55 +301,38 @@ Based on several articles and blog posts that I’ve read, I decided to implemen
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> var foo = <span style="color: #0000ff">new</span> Foo();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span> var output = foo.ToMaybe()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>     .Get(SomeMethodToRetrieveABar)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>     .If(CheckSomethingComplexWithBarHere)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>     .Get(r =&gt; r.Baz)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span>     .Return(z =&gt; z.Name, <span style="color: #006080">"nothing here. move along"</span>);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span> Console.WriteLine(output);</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -553,31 +408,22 @@ Based on several articles and blog posts that I’ve read, I decided to implemen
                 <div>
                   <div>
                     <pre><span style="color: #606060">   1:</span> var output = foo.ToMaybe()</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   2:</span>     .Get(SomeMethodToRetrieveABar)</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   3:</span>     .If(CheckSomethingComplexWithBarHere)</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   4:</span>     .Get(r =&gt; r.Baz)</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   5:</span>     .Return(z =&gt; z.Name, <span style="color: #006080">"nothing here. move along"</span>);</pre>
-                    
                     <p>
                       <!--CRLF--></div> </div> 
                       
@@ -600,37 +446,26 @@ Based on several articles and blog posts that I’ve read, I decided to implemen
                       <div>
                         <div>
                           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">string</span> postCode = <span style="color: #0000ff">this</span>.With(x =&gt; person)</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   2:</span>     .If(x =&gt; HasMedicalRecord(x))]</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   3:</span>     .With(x =&gt; x.Address)</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   4:</span>     .Do(x =&gt; CheckAddress(x))</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   5:</span>     .With(x =&gt; x.PostCode)</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   6:</span>     .Return(x =&gt; x.ToString(), <span style="color: #006080">"UNKNOWN"</span>);</pre>
-                          
                           <p>
                             <!--CRLF--></div> </div> 
                             

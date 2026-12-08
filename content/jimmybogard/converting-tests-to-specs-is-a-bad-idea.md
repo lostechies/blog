@@ -44,7 +44,7 @@ Typically, my unit tests looked something like this:
 
 When I wrote the implementation test-first, I first got a requirement or specification from the business.&nbsp; It sounded something like &#8220;We want to be able to transfer money between two accounts&#8221;.
 
-Before I started writing my tests, I had to figure a few things out.&nbsp; Our naming conventions forced us into a path that made us choose where the behavior was supposed to reside, as we named our test fixtures &#8220;<ClassUnderTest>Tests&#8221;.&nbsp; In the example above, we&#8217;re testing the &#8220;AccountService&#8221; class.&nbsp; Additionally, our individual tests were named &#8220;<MethodName>\_<StateUnderTest>\_<ExpectedBehavior>&#8221;.&nbsp; We took [these naming conventions](http://weblogs.asp.net/rosherove/archive/2005/04/03/TestNamingStandards.aspx) because it organized the class behavior quite nicely according to members.
+Before I started writing my tests, I had to figure a few things out.&nbsp; Our naming conventions forced us into a path that made us choose where the behavior was supposed to reside, as we named our test fixtures &#8220;&lt;ClassUnderTest&gt;Tests&#8221;.&nbsp; In the example above, we&#8217;re testing the &#8220;AccountService&#8221; class.&nbsp; Additionally, our individual tests were named &#8220;&lt;MethodName&gt;\_&lt;StateUnderTest&gt;\_&lt;ExpectedBehavior&gt;&#8221;.&nbsp; We took [these naming conventions](http://weblogs.asp.net/rosherove/archive/2005/04/03/TestNamingStandards.aspx) because it organized the class behavior quite nicely according to members.
 
 ### Converting to BDD syntax
 

@@ -13,7 +13,7 @@ I’ll start with my strong hand on the advanced StructureMap-foo and go straigh
 
 ## The Problem
 
-Let’s say you had an IRepository<T> interface implemented by an abstract base class (RepositoryBase<T>) which, in turn, is implemented by many classes – one for each entity.&#160; Let’s say your implementations looked something like this:
+Let’s say you had an IRepository&lt;T&gt; interface implemented by an abstract base class (RepositoryBase&lt;T&gt;) which, in turn, is implemented by many classes – one for each entity.&#160; Let’s say your implementations looked something like this:
 
 <div class="csharpcode-wrapper">
   <pre><span class="kwrd">public</span> <span class="kwrd">interface</span> IRepository&lt;T&gt;
@@ -60,7 +60,7 @@ What would be nice is if StructureMap could automatically figure my convention o
 
 First, create a class that implements ITypeScanner. Let’s call it RepositoryConvention.
 
-The next thing we’ll need is a method that will, given a type, see if it’s the type of generic type we’re looking for (i.e. RepositoryBase<T>), and return what the T parameter is (i.e. <User>). With this, we can register an IRepository<User> in StructureMap for that class (UserRepository, for example). It might look something like this:
+The next thing we’ll need is a method that will, given a type, see if it’s the type of generic type we’re looking for (i.e. RepositoryBase&lt;T&gt;), and return what the T parameter is (i.e. &lt;User&gt;). With this, we can register an IRepository&lt;User&gt; in StructureMap for that class (UserRepository, for example). It might look something like this:
 
 <div class="csharpcode-wrapper">
   <pre><span class="kwrd">private</span> <span class="kwrd">static</span> Type GetGenericParamFor(Type typeToInspect, Type genericType)
@@ -79,7 +79,7 @@ The next thing we’ll need is a method that will, given a type, see if it’s t
 
 </p> </p> </p> </p> </p> </p> </p> </p> </p> 
 
-This will take a given type (i.e. UserRepository) and check it’s base type (i.e. RepositoryBase<User>) to see if it’s generic and if it’s the generic type we’re looking for. If so, it’ll return the “User” portion of RepositorBase<User>, for example.
+This will take a given type (i.e. UserRepository) and check it’s base type (i.e. RepositoryBase&lt;User&gt;) to see if it’s generic and if it’s the generic type we’re looking for. If so, it’ll return the “User” portion of RepositorBase&lt;User&gt;, for example.
 
 Now, our process method looks something like:
 
@@ -96,7 +96,7 @@ Now, our process method looks something like:
 }</pre></p>
 </div>
 
-We try to get the entityType (i.e. User). If present, then we create a new specific type from the generic IRepository<T> and register it. In our UserRepository case, it’ll register IRepository<User> with the default concrete type of UserRepository. Our whole class now looks like this:
+We try to get the entityType (i.e. User). If present, then we create a new specific type from the generic IRepository&lt;T&gt; and register it. In our UserRepository case, it’ll register IRepository&lt;User&gt; with the default concrete type of UserRepository. Our whole class now looks like this:
 
 <div class="csharpcode-wrapper">
   <pre><span class="kwrd">public</span> <span class="kwrd">class</span> RepositoryConvention : ITypeScanner

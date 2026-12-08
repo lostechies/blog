@@ -19,43 +19,30 @@ Most of the sample code that I see with event handling in Android apps look like
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> someButton.setOnClickListener(</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>     <span style="color: #0000ff">new</span> OnClickListener(){</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>         <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> onClick(View v){</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>             <span style="color: #008000">//do something here to handle the click</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>         }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span> );</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -70,73 +57,50 @@ Most of the sample code that I see with event handling in Android apps look like
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SomeMethodSomewhere()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     someButton.SetOnClickListener(<span style="color: #0000ff">new</span> MyClickListener());</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span> }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> MyClickListener: OnClickListener</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>     <span style="color: #0000ff">public</span> override <span style="color: #0000ff">void</span> OnClick(View v)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>         <span style="color: #008000">//handle the click here</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -167,91 +131,62 @@ Most of the sample code that I see with event handling in Android apps look like
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> PleaseLetMeDoThis()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>     SomeMethod(<span style="color: #0000ff">new</span> ISomeInterface()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>     {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>         <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> DoIt()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>         {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span>             <span style="color: #008000">//do something here.</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span>         }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span>     })</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  10:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  11:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  12:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SomeMethod(ISomeInterface something)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  13:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  14:</span>     something.DoIt();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  15:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   

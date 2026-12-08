@@ -19,145 +19,98 @@ At this point, I&#8217;ve got some pretty nice syntax working that allows any ta
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> describe <span style="color: #006080">"when providing a configuration method to the configuration api"</span> <span style="color: #0000ff">do</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>   before :all <span style="color: #0000ff">do</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">class</span> Test</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>       attr_accessor :test</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>     Albacore.configure <span style="color: #0000ff">do</span> |config|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>       config.add_configuration :testfoo <span style="color: #0000ff">do</span> |&block| </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>         block.call(Test.<span style="color: #0000ff">new</span>) unless block.nil?</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>       end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>     Albacore.configure <span style="color: #0000ff">do</span> |config|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>       config.testfoo <span style="color: #0000ff">do</span> |testdata|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>         testdata.test = <span style="color: #006080">"this is config data"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>         @configdata = testdata</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span>       end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>     end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span>   end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  20:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  21:</span>   it <span style="color: #006080">"should accept a parameter for configuration data"</span> <span style="color: #0000ff">do</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  22:</span>     @configdata.test.should == <span style="color: #006080">"this is config data"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  23:</span>   end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  24:</span> end</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

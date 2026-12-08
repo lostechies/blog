@@ -29,7 +29,7 @@ Change the resolution argument to load a different concrete type:
 
 > <div style="padding-bottom: 0px;margin: 0px;padding-left: 0px;padding-right: 0px;float: none;padding-top: 0px" class="wlWriterEditableSmartContent">
 >   <div style="font-family:consolas,lucida console,courier,monospace">
->     <span style="color:#0000ff">if</span>(arg&#160;==&#160;<span style="color:#a31515">&#8220;XML&#8221;</span>)<br /> <span style="color:#0000ff">{</span><br /> &#160;&#160;container.Register(Component.For<IOutput>().ImpmentedBy<XmlOutput>());<br /> <span style="color:#0000ff">}</span><br /> <span style="color:#0000ff">else</span>&#160;if(arg&#160;==&#160;<span style="color:#a31515">&#8220;HTML&#8221;</span>)<br /> <span style="color:#0000ff">{</span><br /> &#160;&#160;container.Register(Component.For<IOutput>().ImpmentedBy<HtmlOutput>());<br /> <span style="color:#0000ff">}</span><br /> <span style="color:#0000ff">else</span><br /> <span style="color:#0000ff">{</span><br /> &#160;&#160;container.Register(Component.For<IOutput>().ImpmentedBy<NullOutput>());<br /> <span style="color:#0000ff">}</span>
+>     <span style="color:#0000ff">if</span>(arg&#160;==&#160;<span style="color:#a31515">&#8220;XML&#8221;</span>)<br /> <span style="color:#0000ff">{</span><br /> &#160;&#160;container.Register(Component.For&lt;IOutput&gt;().ImpmentedBy&lt;XmlOutput&gt;());<br /> <span style="color:#0000ff">}</span><br /> <span style="color:#0000ff">else</span>&#160;if(arg&#160;==&#160;<span style="color:#a31515">&#8220;HTML&#8221;</span>)<br /> <span style="color:#0000ff">{</span><br /> &#160;&#160;container.Register(Component.For&lt;IOutput&gt;().ImpmentedBy&lt;HtmlOutput&gt;());<br /> <span style="color:#0000ff">}</span><br /> <span style="color:#0000ff">else</span><br /> <span style="color:#0000ff">{</span><br /> &#160;&#160;container.Register(Component.For&lt;IOutput&gt;().ImpmentedBy&lt;NullOutput&gt;());<br /> <span style="color:#0000ff">}</span>
 >   </div>
 > </div>
 
@@ -37,7 +37,7 @@ or resolve different arguments or keys using a service locator approach in later
 
 > <div style="padding-bottom: 0px;margin: 0px;padding-left: 0px;padding-right: 0px;float: none;padding-top: 0px" class="wlWriterEditableSmartContent">
 >   <div style="font-family:consolas,lucida console,courier,monospace">
->     <span style="color:#0000ff">public</span>&#160;<span style="color:#0000ff">void</span>&#160;output(IKernel&#160;container,&#160;<span style="color:#2b91af">string</span>&#160;key)<br /> <span style="color:#0000ff">{</span><br /> var&#160;output&#160;=container.Resolve<IOutput>(key);<br /> output.save();</p> 
+>     <span style="color:#0000ff">public</span>&#160;<span style="color:#0000ff">void</span>&#160;output(IKernel&#160;container,&#160;<span style="color:#2b91af">string</span>&#160;key)<br /> <span style="color:#0000ff">{</span><br /> var&#160;output&#160;=container.Resolve&lt;IOutput&gt;(key);<br /> output.save();</p> 
 >     
 >     <p>
 >       <span style="color:#0000ff">}</span> </div> </div> </blockquote> 

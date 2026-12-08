@@ -150,13 +150,13 @@ Looks good.&nbsp; Notice we&#8217;ll have to pass it an instance of our **IShopp
   </div>
 </div>
 
-Now we have to deal with this **Do** method.&nbsp; The method name is probably influenced by the time I&#8217;ve been spending writing Ruby lately.&nbsp; So basically this is taking advantage of the wonderful world of &#8220;blocks&#8221;.&nbsp; I&#8217;m sure most of us know that in C# we can pass blocks of code as method arguments using an anonymous delegate.&nbsp; But most of the time, folks are only utilizing this powerful feature doing things like List<T>.FindAll() or similar.&nbsp; So what do we do when we need to write a method that _consumes_ a code &#8220;block&#8221;?&nbsp; Well, you have a couple options.&nbsp; 
+Now we have to deal with this **Do** method.&nbsp; The method name is probably influenced by the time I&#8217;ve been spending writing Ruby lately.&nbsp; So basically this is taking advantage of the wonderful world of &#8220;blocks&#8221;.&nbsp; I&#8217;m sure most of us know that in C# we can pass blocks of code as method arguments using an anonymous delegate.&nbsp; But most of the time, folks are only utilizing this powerful feature doing things like List&lt;T&gt;.FindAll() or similar.&nbsp; So what do we do when we need to write a method that _consumes_ a code &#8220;block&#8221;?&nbsp; Well, you have a couple options.&nbsp; 
 
-Predicate<T> is what is used in most of the List<T> methods, like Find, RemoveAll, etc.&nbsp; The point of a Predicate is to return a boolean value so that the caller can determine what to do based on the result.&nbsp; 
+Predicate&lt;T&gt; is what is used in most of the List&lt;T&gt; methods, like Find, RemoveAll, etc.&nbsp; The point of a Predicate is to return a boolean value so that the caller can determine what to do based on the result.&nbsp; 
 
-Action<T> on the other hand is simply a &#8220;fire and forget it&#8221; kinda thing.&nbsp; It acts the same as the Predicate<T>, with the exception of returning a value.&nbsp; 
+Action&lt;T&gt; on the other hand is simply a &#8220;fire and forget it&#8221; kinda thing.&nbsp; It acts the same as the Predicate&lt;T&gt;, with the exception of returning a value.&nbsp; 
 
-For now we&#8217;re not going to worry about returning a boolean, so we&#8217;ll just go with Action<T>.&nbsp; So remember our **Within** class returned us back an instance of **ShoppingCartSaveScope**.&nbsp;&nbsp;That&#8217;s where we&#8217;ll need to implement our **Do** method.
+For now we&#8217;re not going to worry about returning a boolean, so we&#8217;ll just go with Action&lt;T&gt;.&nbsp; So remember our **Within** class returned us back an instance of **ShoppingCartSaveScope**.&nbsp;&nbsp;That&#8217;s where we&#8217;ll need to implement our **Do** method.
 
 <div style="border-right: gray 1px solid;padding-right: 4px;border-top: gray 1px solid;padding-left: 4px;font-size: 8pt;padding-bottom: 4px;margin: 20px 0px 10px;overflow: auto;border-left: gray 1px solid;width: 97.5%;cursor: text;line-height: 12pt;padding-top: 4px;border-bottom: gray 1px solid;font-family: consolas, 'Courier New', courier, monospace;background-color: #f4f4f4">
   <div style="padding-right: 0px;padding-left: 0px;font-size: 8pt;padding-bottom: 0px;overflow: visible;width: 100%;color: black;border-top-style: none;line-height: 12pt;padding-top: 0px;font-family: consolas, 'Courier New', courier, monospace;border-right-style: none;border-left-style: none;background-color: #f4f4f4;border-bottom-style: none">
@@ -196,7 +196,7 @@ For now we&#8217;re not going to worry about returning a boolean, so we&#8217;ll
   </div>
 </div>
 
-Notice our **Do** method simply takes an Action<IShoppingCart> which is just some code block that does some action on an instance of a shopping cart.&nbsp; Here&#8217;s where the removal of duplication happens.&nbsp; Previously, we had to both retrieve and save the shopping cart in every single service method.&nbsp; Now, we can put this in a single place, where it can be re-used by any operations that need to perform some series of actions on a shopping cart and then save.
+Notice our **Do** method simply takes an Action&lt;IShoppingCart&gt; which is just some code block that does some action on an instance of a shopping cart.&nbsp; Here&#8217;s where the removal of duplication happens.&nbsp; Previously, we had to both retrieve and save the shopping cart in every single service method.&nbsp; Now, we can put this in a single place, where it can be re-used by any operations that need to perform some series of actions on a shopping cart and then save.
 
 #### Don&#8217;t Like In-Line Anonymous Delegates?
 

@@ -96,6 +96,6 @@ You’ll just need to make sure you configure your container before instantiatin
 
 So why not use something like [Common Service Locator](http://commonservicelocator.codeplex.com/) instead of using a container-specific interface?&#160; Isn’t that coupling myself to a specific library?&#160; What about depending on abstractions?
 
-**Common Service Locator is pretty much useless**.&#160; It’s very limiting in its interface, and only supports the least common denominator among the different containers out there.&#160; Additionally, we’ll be using some of the more powerful features in modern containers soon, and just having the simple “GetInstance<T>” method won’t be enough for what we’re looking for.
+**Common Service Locator is pretty much useless**.&#160; It’s very limiting in its interface, and only supports the least common denominator among the different containers out there.&#160; Additionally, we’ll be using some of the more powerful features in modern containers soon, and just having the simple “GetInstance&lt;T&gt;” method won’t be enough for what we’re looking for.
 
 In the next post, we’ll integrating some more advanced usages of injection with our controllers, to gain control over the myriad of helper objects used throughout the controller lifecycle.

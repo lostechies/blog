@@ -134,4 +134,4 @@ Now putting something on the beginning of a list is easier as well:
 
 [](http://11011.net/software/vspaste)
 
-Much more readable.&#160; I have a few more around replacing the IEqualityComparer<T> overloads, but those are a little bit more esoteric in their examples of crazy set-based logic.&#160; What’s really cool about all these methods is they still allow all sorts of fun chaining, allowing me to create very terse chains of operations on lists, with what would have taken a bazillion cryptic for..each loops.&#160; Cool stuff!
+Much more readable.&#160; I have a few more around replacing the IEqualityComparer&lt;T&gt; overloads, but those are a little bit more esoteric in their examples of crazy set-based logic.&#160; What’s really cool about all these methods is they still allow all sorts of fun chaining, allowing me to create very terse chains of operations on lists, with what would have taken a bazillion cryptic for..each loops.&#160; Cool stuff!

@@ -28,19 +28,14 @@ The resulting batch file has these commands in it:
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> svn up</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> git add -A</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span> git commit -m "svn up to $(svn info | grep "Revision"*)"</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

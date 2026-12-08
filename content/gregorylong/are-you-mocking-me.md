@@ -82,20 +82,20 @@ namespace FakeOrderSystem
 &nbsp;&nbsp;&nbsp; public class BehaviorProcessOrder   
 &nbsp;&nbsp;&nbsp; {   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected OrderController SUT;   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected Mock<ISmtpClient> MockSmtpClient;   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected IRepository<Order> FakeRepository;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected Mock&lt;ISmtpClient&gt; MockSmtpClient;   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected IRepository&lt;Order&gt; FakeRepository;
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [TestFixtureSetUp]   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public void CreateSystem()   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var builder = new ContainerBuilder();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType<OrderProcessor>().As<IProcessAnOrder>();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType<OrderSpec>().As<IOrderSpec>();   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType&lt;OrderProcessor&gt;().As&lt;IProcessAnOrder&gt;();   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType&lt;OrderSpec&gt;().As&lt;IOrderSpec&gt;();   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FakeRepository = new AFakeRepository();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MockSmtpClient = new Mock<ISmtpClient>(MockBehavior.Loose);   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.Register(s => MockSmtpClient.Object).As<ISmtpClient>().SingleInstance();   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MockSmtpClient = new Mock&lt;ISmtpClient&gt;(MockBehavior.Loose);   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.Register(s => MockSmtpClient.Object).As&lt;ISmtpClient&gt;().SingleInstance();   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var container = builder.Build();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SUT = new OrderController(FakeRepository, container.Resolve<IProcessAnOrder>());   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SUT = new OrderController(FakeRepository, container.Resolve&lt;IProcessAnOrder&gt;());   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [Test]   
@@ -108,7 +108,7 @@ namespace FakeOrderSystem
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SUT.PlaceOrder(largeOrder);
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //Assert   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MockSmtpClient.Verify(c => c.Send(It.IsAny<MailMessage>()));   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MockSmtpClient.Verify(c => c.Send(It.IsAny&lt;MailMessage&gt;()));   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FakeRepository.GetById(largeOrder.OrderNumber).Status.ShouldEqual(OrderStatus.Submitted);   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   
@@ -138,22 +138,22 @@ namespace FakeOrderSystem
 &nbsp;&nbsp;&nbsp; {   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected OrderController SUT;   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected AFakeMailClient FakeSmtpClient;&nbsp; <span style="background-color: #ffff00"><&#8212;&#8212;-&nbsp; Now a Fake</span>   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected IRepository<Order> FakeRepository;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; protected IRepository&lt;Order&gt; FakeRepository;
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [TestFixtureSetUp]   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public void CreateSystem()   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var builder = new ContainerBuilder();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType<OrderProcessor>().As<IProcessAnOrder>();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType<OrderExaminer>().As<IEvaluateOrdersForActions>();&nbsp;&nbsp; <span style="background-color: #ffff00"><&#8212;- New Role that was &lsquo;found&rsquo; by exploring the IOrderSpec role</span>   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType<LargeOrderSpec>().As<ISpecifyOrderActions>(); <span style="background-color: #ffff00"><&#8212; The re-factored IOrderSpec</span>   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType<RushOrderSpec>().As<ISpecifyOrderActions>(); <span style="background-color: #ffff00"><&#8212;- Also &lsquo;had&rsquo; a requirement for this state so put it in here to see how the design behaves <br /></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType<EmailNotifier>().As<INotify>(); <span style="background-color: #ffff00"><&#8212; we now have an abstraction that fulfills our missing &lsquo;notify&rsquo; role</span>   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType&lt;OrderProcessor&gt;().As&lt;IProcessAnOrder&gt;();   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType&lt;OrderExaminer&gt;().As&lt;IEvaluateOrdersForActions&gt;();&nbsp;&nbsp; <span style="background-color: #ffff00"><&#8212;- New Role that was &lsquo;found&rsquo; by exploring the IOrderSpec role</span>   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType&lt;LargeOrderSpec&gt;().As&lt;ISpecifyOrderActions&gt;(); <span style="background-color: #ffff00"><&#8212; The re-factored IOrderSpec</span>   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType&lt;RushOrderSpec&gt;().As&lt;ISpecifyOrderActions&gt;(); <span style="background-color: #ffff00"><&#8212;- Also &lsquo;had&rsquo; a requirement for this state so put it in here to see how the design behaves <br /></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.RegisterType&lt;EmailNotifier&gt;().As&lt;INotify&gt;(); <span style="background-color: #ffff00"><&#8212; we now have an abstraction that fulfills our missing &lsquo;notify&rsquo; role</span>   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FakeRepository = new AFakeRepository();   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FakeSmtpClient = new AFakeMailClient();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.Register(s => FakeSmtpClient).As<ISmtpClient>().SingleInstance();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.Register(r => FakeRepository).As<IRepository<Order>>().SingleInstance();   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.Register(s => FakeSmtpClient).As&lt;ISmtpClient&gt;().SingleInstance();   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; builder.Register(r => FakeRepository).As<IRepository&lt;Order&gt;>().SingleInstance();   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var container = builder.Build();   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SUT = new OrderController(container.Resolve<IProcessAnOrder>());   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SUT = new OrderController(container.Resolve&lt;IProcessAnOrder&gt;());   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [Test]   
@@ -190,9 +190,9 @@ A consequence of this exercise is that I&rsquo;ve decided (and expressed in the 
 public class OrderProcessor : IProcessAnOrder   
 {   
 &nbsp;&nbsp;&nbsp; private readonly IEvaluateOrdersForActions _evaluator;   
-&nbsp;&nbsp;&nbsp; private readonly IRepository<Order> _repository;
+&nbsp;&nbsp;&nbsp; private readonly IRepository&lt;Order&gt; _repository;
 
-&nbsp;&nbsp;&nbsp; public OrderProcessor(IEvaluateOrdersForActions evaluator, IRepository<Order> repository)   
+&nbsp;&nbsp;&nbsp; public OrderProcessor(IEvaluateOrdersForActions evaluator, IRepository&lt;Order&gt; repository)   
 &nbsp;&nbsp;&nbsp; {   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; _evaluator = evaluator;   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; _repository = repository;   

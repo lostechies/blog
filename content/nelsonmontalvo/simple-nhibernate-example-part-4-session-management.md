@@ -208,7 +208,7 @@ We&#8217;d like to be able to manage a single session across a single persistenc
     &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; <span>&#8220;contains the HBM files. It is assumed that the HBM files are embedded resources. An example config &#8220;</span> +
   </p>
   <p style="margin: 0px">
-    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; <span>&#8220;declaration is <add key=&#8221;HBM_ASSEMBLY&#8221; value=&#8221;MyProject.Core&#8221; />&#8221;</span>);
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; <span>&#8220;declaration is &lt;add key=&#8221;HBM_ASSEMBLY&#8221; value=&#8221;MyProject.Core&#8221; /&gt;&#8221;</span>);
   </p>
   <p style="margin: 0px">
     &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }
@@ -565,10 +565,10 @@ We&#8217;d like to be able to manage a single session across a single persistenc
     &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> </span><span style="color: gray"><summary></span>
   </p>
   <p style="margin: 0px">
-    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> If within a web context, this uses </span><span style="color: gray"><see cref=&#8221;HttpContext&#8221; /></span><span style="color: green"> instead of the WinForms </span>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> If within a web context, this uses </span><span style="color: gray">&lt;see cref=&#8221;HttpContext&#8221; /&gt;</span><span style="color: green"> instead of the WinForms </span>
   </p>
   <p style="margin: 0px">
-    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> specific </span><span style="color: gray"><see cref=&#8221;CallContext&#8221; /></span><span style="color: green">.&nbsp; Discussion concerning this found at </span>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> specific </span><span style="color: gray">&lt;see cref=&#8221;CallContext&#8221; /&gt;</span><span style="color: green">.&nbsp; Discussion concerning this found at </span>
   </p>
   <p style="margin: 0px">
     &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> http://forum.springframework.net/showthread.php?t=572.</span>
@@ -658,10 +658,10 @@ We&#8217;d like to be able to manage a single session across a single persistenc
     &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> </span><span style="color: gray"><summary></span>
   </p>
   <p style="margin: 0px">
-    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> If within a web context, this uses </span><span style="color: gray"><see cref=&#8221;HttpContext&#8221; /></span><span style="color: green"> instead of the WinForms </span>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> If within a web context, this uses </span><span style="color: gray">&lt;see cref=&#8221;HttpContext&#8221; /&gt;</span><span style="color: green"> instead of the WinForms </span>
   </p>
   <p style="margin: 0px">
-    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> specific </span><span style="color: gray"><see cref=&#8221;CallContext&#8221; /></span><span style="color: green">.&nbsp; Discussion concerning this found at </span>
+    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> specific </span><span style="color: gray">&lt;see cref=&#8221;CallContext&#8221; /&gt;</span><span style="color: green">.&nbsp; Discussion concerning this found at </span>
   </p>
   <p style="margin: 0px">
     &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="color: gray">///</span><span style="color: green"> http://forum.springframework.net/showthread.php?t=572.</span>

@@ -91,9 +91,10 @@ Here&#8217;s how to imagine the whole process, think of it as an N shape.
 
 On the left is the contributor, and the right is the project. Flow goes from bottom left, along the lines to the top right.
 
-  1. Contributor makes a commit in their local repository
-  2. Contributor pushes that commit to their github
-  3. Contributor issues a pull request to the project 
-      * Project lead pulls the contributor&#8217;s change into their local repository
-      * Project lead pushes the change up to the project github</ol> 
-    That&#8217;s as complicated as it gets.
+1. Contributor makes a commit in their local repository
+2. Contributor pushes that commit to their github
+3. Contributor issues a pull request to the project
+4. Project lead pulls the contributor&#8217;s change into their local repository
+5. Project lead pushes the change up to the project github
+
+That&#8217;s as complicated as it gets.

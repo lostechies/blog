@@ -115,7 +115,7 @@ So how does this all work? The Settings object needs to be populated from the co
 }</pre>
 </div>
 
-Implementations take in an instance of a DictionaryConvertible derived type, and should return an instance of the same type with all of the settings populated. We have a single implementation, AppSettingsProvider, which gets values from the <appSettings/> section of the app.config/web.config. Under the hood it makes use of a class that knows how to cycle over the properties of an object and set them using values from a dictionary (very similar to the <a href="https://github.com/chadmyers/FubuMVC/blob/58f9aaaa098ca0d652b2c9c2c22f6de5626998e2/src/FubuMVC.Core/Controller/DictionaryConverter.cs" target="_blank">DictionaryConverter</a> in fubumvc). Any problems encountered during the conversion are recorded using the AddProblem method of the DictionaryConvertible, hence the original reason for the base class. We were already using this code to populate the input models for our MVC controller actions (similar to the ModelBinders that were introduced in ASP.NET MVC), so it made sense to re-use it.
+Implementations take in an instance of a DictionaryConvertible derived type, and should return an instance of the same type with all of the settings populated. We have a single implementation, AppSettingsProvider, which gets values from the &lt;appSettings/&gt; section of the app.config/web.config. Under the hood it makes use of a class that knows how to cycle over the properties of an object and set them using values from a dictionary (very similar to the <a href="https://github.com/chadmyers/FubuMVC/blob/58f9aaaa098ca0d652b2c9c2c22f6de5626998e2/src/FubuMVC.Core/Controller/DictionaryConverter.cs" target="_blank">DictionaryConverter</a> in fubumvc). Any problems encountered during the conversion are recorded using the AddProblem method of the DictionaryConvertible, hence the original reason for the base class. We were already using this code to populate the input models for our MVC controller actions (similar to the ModelBinders that were introduced in ASP.NET MVC), so it made sense to re-use it.
 
 The final step is to tell StructureMap how to create instances of the settings classes so that they are properly injected into consumers. In our <a href="http://structuremap.sourceforge.net/RegistryDSL.htm" target="_blank">Registry</a>, we add:
 
@@ -157,7 +157,7 @@ We could now remove the previous code from our Registry that registered a single
 
 ### Tooling support
 
-One of our goals was that the configurable settings should be easy to document. With a growing number of Settings classes all over the codebase, it could be very easy to lose track of which values are needed in the configuration file. However, since all of the Settings class follow a convention (derive from DictionaryConvertible, and named with the “Settings” suffix), it is trivial to write a little utility to reflect over the code and write out a sample <appSettings /> section.
+One of our goals was that the configurable settings should be easy to document. With a growing number of Settings classes all over the codebase, it could be very easy to lose track of which values are needed in the configuration file. However, since all of the Settings class follow a convention (derive from DictionaryConvertible, and named with the “Settings” suffix), it is trivial to write a little utility to reflect over the code and write out a sample &lt;appSettings /&gt; section.
 
 <div style="padding-bottom: 0px;margin: 0px;padding-left: 0px;padding-right: 0px;float: none;padding-top: 0px" class="wlWriterEditableSmartContent">
   <pre>public void Execute(string[] args)
@@ -201,4 +201,4 @@ All of this comes together to allow a very natural workflow when we decide we ne
 
   1. Create a new Settings class (or append to an existing class) that derives from DictionaryConvertible&#160; and add the properties for each of the configurable values we need. Optionally initialize the properties with a default value in the constructor. 
   2. Add the Settings class as a constructor parameter in the client class that needs the configurable value. 
-  3. After the client class is done and tested, add an <appSettings /> entry to the application configuration file for each setting without a default value.
+  3. After the client class is done and tested, add an &lt;appSettings /&gt; entry to the application configuration file for each setting without a default value.

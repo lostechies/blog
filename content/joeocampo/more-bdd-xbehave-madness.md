@@ -59,11 +59,11 @@ When you run the test runner you receive the following output.
 
 > <font face="Courier New">Story: Transfer to cash account<br />&nbsp;&nbsp;&nbsp; As a savings account holder<br />&nbsp;&nbsp;&nbsp; I want to transfer money from my savings account<br />&nbsp;&nbsp;&nbsp; So that I can get cash easily from an ATM </font> 
 > 
-> <font face="Courier New">Scenario: savings account is in credit<br />&nbsp;&nbsp;&nbsp; Given my savings account balance is 100 <pending action><br />&nbsp;&nbsp;&nbsp; And my cash account balance is 10 <pending action><br />&nbsp;&nbsp;&nbsp; When I transfer to cash account 20 <pending action><br />&nbsp;&nbsp;&nbsp; Then my savings account balance should be 80 <pending action><br />&nbsp;&nbsp;&nbsp; And my cash account balance should be 30 <pending action> </font> 
+> <font face="Courier New">Scenario: savings account is in credit<br />&nbsp;&nbsp;&nbsp; Given my savings account balance is 100 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; And my cash account balance is 10 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; When I transfer to cash account 20 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; Then my savings account balance should be 80 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; And my cash account balance should be 30 &lt;pending action&gt; </font> 
 > 
-> <font face="Courier New">Scenario: savings account is in credit<br />&nbsp;&nbsp;&nbsp; Given my savings account balance is 400 <pending action><br />&nbsp;&nbsp;&nbsp; And my cash account balance is 100 <pending action><br />&nbsp;&nbsp;&nbsp; When I transfer to cash account 100 <pending action><br />&nbsp;&nbsp;&nbsp; Then my savings account balance should be 300 <pending action><br />&nbsp;&nbsp;&nbsp; And my cash account balance should be 200 <pending action></font>
+> <font face="Courier New">Scenario: savings account is in credit<br />&nbsp;&nbsp;&nbsp; Given my savings account balance is 400 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; And my cash account balance is 100 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; When I transfer to cash account 100 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; Then my savings account balance should be 300 &lt;pending action&gt;<br />&nbsp;&nbsp;&nbsp; And my cash account balance should be 200 &lt;pending action&gt;</font>
 
-The <pending actions> indicate that the development team still has to&nbsp;wire up the&nbsp;implementation code. 
+The &lt;pending actions&gt; indicate that the development team still has to&nbsp;wire up the&nbsp;implementation code. 
 
 I asked her if she thought if she could do this with ALL the stories her team creates.&nbsp; I proposed that during the storming phase her team(business analyst)&nbsp;just create the stories.&nbsp; During the planning phase we can come up with the scenarios and edit them together.&nbsp; From there the developers can take these behavioral scenarios and implement the code to insure that we created the functionality according to business teams specifications.&nbsp; We both agreed that it was possible but that it would take time to get everyone on board. 
 
@@ -77,7 +77,7 @@ I followed up question 3 with &#8221; I am working on a way to output all the ou
 
 &nbsp;
 
-So as a developers we would simple use the Action<T> delegates to pass in statement blocks of the actual code implementation.&nbsp; Which would look like the following code.
+So as a developers we would simple use the Action&lt;T&gt; delegates to pass in statement blocks of the actual code implementation.&nbsp; Which would look like the following code.
 
 <font face="Courier New">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [Test]<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public void Transfer_to_cash_account()<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Story transfer_to_cash_account = new Story(&#8220;Transfer to cash account&#8221;); </font> 
 
@@ -99,7 +99,7 @@ When you run this test with the delegates wired up you receive the following out
 
 &nbsp;
 
-As you can tell the <Pending Action> flags are gone indicating that the code has been implemented.&nbsp; The fact that we didn&#8217;t receive any assertion errors means that the code passes the behavioral expectations.
+As you can tell the &lt;Pending Action&gt; flags are gone indicating that the code has been implemented.&nbsp; The fact that we didn&#8217;t receive any assertion errors means that the code passes the behavioral expectations.
 
 ## The magic of generics and anonymous generic delegates
 
@@ -107,19 +107,19 @@ I learned a great deal about generics implementing this framework, so I thought 
 
 lets look at the following method:
 
-> <font face="Courier New">public GivenContext Given<T>(string theGivenSentence, T actionValue)</font>
+> <font face="Courier New">public GivenContext Given&lt;T&gt;(string theGivenSentence, T actionValue)</font>
 
-Since <T> is declared at the method level the C# compiler will infer the type being passed to the method.&nbsp; This inference model is what allows the&nbsp;xBehave framework to persist it&#8217;s syntactic goal of being as similar to rbehave as possible.&nbsp; With out it&nbsp;a Given statement would look like this.
+Since &lt;T&gt; is declared at the method level the C# compiler will infer the type being passed to the method.&nbsp; This inference model is what allows the&nbsp;xBehave framework to persist it&#8217;s syntactic goal of being as similar to rbehave as possible.&nbsp; With out it&nbsp;a Given statement would look like this.
 
-> <font face="Courier New">.Given<int>(&#8220;my savings account balance is&#8221;, 100)</font>
+> <font face="Courier New">.Given&lt;int&gt;(&#8220;my savings account balance is&#8221;, 100)</font>
 
 Imagine training a business analyst to make sure they use the correct types in the angle brackets.&nbsp; Ummmm No.
 
 But the magic doesn&#8217;t stop there.&nbsp;&nbsp; You can use the generic type within an anonymous delegate.&nbsp; Consider the following Given method:
 
-> <font face="Courier New">public GivenContext Given<T>(string theGivenSentence, T actionValue, Action<T> delegateAction)</font>
+> <font face="Courier New">public GivenContext Given&lt;T&gt;(string theGivenSentence, T actionValue, Action&lt;T&gt; delegateAction)</font>
 
-You will notice the Action<T> delegate type.&nbsp; This is wonderful as it allows the inferred &#8220;T&#8221; type to be passed to the delegate as well.&nbsp; You cannot break the signature, even if you try the editor (with ReSharper that is) will flag an error a follows:
+You will notice the Action&lt;T&gt; delegate type.&nbsp; This is wonderful as it allows the inferred &#8220;T&#8221; type to be passed to the delegate as well.&nbsp; You cannot break the signature, even if you try the editor (with ReSharper that is) will flag an error a follows:
 
 [<img style="border-right: 0px;border-top: 0px;border-left: 0px;border-bottom: 0px" height="115" alt="image" src="https://lostechies.com/content/joeocampo/uploads/2011/03MoreBDDxBehaveMadness_14ABE/image_thumb_2.png" width="575" border="0" />](https://lostechies.com/content/joeocampo/uploads/2011/03MoreBDDxBehaveMadness_14ABE/image_2.png) 
 

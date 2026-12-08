@@ -56,7 +56,7 @@ Instead of creating my custom little Test Spy class, I use RhinoMocks and the Cr
 
 In the Record phase, I call the SendMessage method on the IMailSender, but I pass in null.&nbsp; This looks strange, don&#8217;t I actually want something sent in?&nbsp; In normal mocking scenarios where I&#8217;m verifying the arguments, I would pass the real arguments I expect would be used by the class under test.&nbsp; But since the MailMessage is created **inside the ProcessOrder method**, I don&#8217;t know what the MailMessage is.
 
-In the next part, I use LastCall to get at the last method call to a mock object (in this case the SendMessage) and start applying expectations and options.&nbsp; I IgnoreArguments, as I don&#8217;t want Rhino Mocks to care about the null that was passed in.&nbsp; That&#8217;s why the null doesn&#8217;t matter, I explicitly tell Rhino Mocks not to care.&nbsp; Finally, I use the Do method to supply a custom [Action<MailMessage>](http://msdn2.microsoft.com/en-us/library/018hxwa8.aspx), giving it a [lambda expression](http://msdn2.microsoft.com/en-us/library/bb397687.aspx) that creates a [closure](http://diditwith.net/PermaLink,guid,235646ae-3476-4893-899d-105e4d48c25b.aspx) and captures the MailMessage that got passed in.
+In the next part, I use LastCall to get at the last method call to a mock object (in this case the SendMessage) and start applying expectations and options.&nbsp; I IgnoreArguments, as I don&#8217;t want Rhino Mocks to care about the null that was passed in.&nbsp; That&#8217;s why the null doesn&#8217;t matter, I explicitly tell Rhino Mocks not to care.&nbsp; Finally, I use the Do method to supply a custom [Action&lt;MailMessage&gt;](http://msdn2.microsoft.com/en-us/library/018hxwa8.aspx), giving it a [lambda expression](http://msdn2.microsoft.com/en-us/library/bb397687.aspx) that creates a [closure](http://diditwith.net/PermaLink,guid,235646ae-3476-4893-899d-105e4d48c25b.aspx) and captures the MailMessage that got passed in.
 
 #### 
 
@@ -74,7 +74,7 @@ Since Rhino Mocks expects an instance of a Delegate object (and not just any old
 
 [](http://11011.net/software/vspaste)
 
-But instead, I&#8217;ll use the built-in generic delegates (Action<T>) that match my method.&nbsp; For void methods, I use the Action delegates, and for methods that return values, I use the Func delegates.
+But instead, I&#8217;ll use the built-in generic delegates (Action&lt;T&gt;) that match my method.&nbsp; For void methods, I use the Action delegates, and for methods that return values, I use the Func delegates.
 
 Finally, I create the lambda expression (I could have used an anonymous delegate, or just the name of a local method that matches that signagture).&nbsp; This is a special lambda expression that has access to the local scope, so I can snag the MailMessage sent in to the lambda and set it to a local variable (this is the closure part).
 

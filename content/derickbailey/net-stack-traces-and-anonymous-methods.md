@@ -17,73 +17,50 @@ I learned a little more about stack traces in .NET today… in a very painful ma
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> System.NullReferenceException</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>       Message=<span style="color: #006080">"NullReferenceException"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>       StackTrace:</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>            at TrackAbout.Mobile.UI.CustomControls.TABaseUserControl.&lt;EndInit&gt;b__8(Object o, EventArgs e)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>            at System.ComponentModel.Component.Dispose(Boolean disposing)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>            at System.Windows.Forms.Control.Dispose(Boolean disposing)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>            at TrackAbout.Mobile.UI.Views.BaseForms.TAForm.Dispose(Boolean disposing)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>            at TrackAbout.Mobile.UI.Views.GeneralActions.SetExpirationDateView.Dispose(Boolean disposing)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>            at System.ComponentModel.Component.Dispose()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>            etc.</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>            etc.</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>            ...</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -94,91 +71,62 @@ I learned a little more about stack traces in .NET today… in a very painful ma
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">virtual</span> <span style="color: #0000ff">void</span> EndInit()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     ParentForm = FormUtils.GetParentFormOf(<span style="color: #0000ff">this</span>) <span style="color: #0000ff">as</span> TAForm;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">if</span> (ParentForm == <span style="color: #0000ff">null</span>) <span style="color: #0000ff">return</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     ParentForm.Closing += FormClose;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>     ParentForm.Activated += (o, e) =&gt; ParentActivatedHandler(o, e);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>     ParentForm.Deactivate += (o, e) =&gt; ParentDeactivateHandler(o, e);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>     ParentForm.Disposed += (o, e) =&gt; ParentDisposedHandler(o, e); </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">if</span> (ControlEndInit != <span style="color: #0000ff">null</span>)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>         ControlEndInit(<span style="color: #0000ff">this</span>, EventArgs.Empty);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

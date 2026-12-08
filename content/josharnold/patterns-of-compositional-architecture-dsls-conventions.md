@@ -62,6 +62,6 @@ You’ve seen the pattern with a primitive example. Let’s wrap it up by showin
 
 #### The Registry
 
-[FubuRegistry.BuildGraph()](https://github.com/DarthFubuMVC/fubumvc/blob/master/src/FubuMVC.Core/FubuRegistry.cs#L138). This method makes use of a simple extension method on IList<IConfigurationAction> to avoid a DRY violation of looping through multiple collections of conventions and applying them to the behavior graph.
+[FubuRegistry.BuildGraph()](https://github.com/DarthFubuMVC/fubumvc/blob/master/src/FubuMVC.Core/FubuRegistry.cs#L138). This method makes use of a simple extension method on IList&lt;IConfigurationAction&gt; to avoid a DRY violation of looping through multiple collections of conventions and applying them to the behavior graph.
 
 Almost all of the core configuration of the behavior graph is done through internal conventions. Since order matters, there are multiple collections of conventions that are exposed through the language (conventions and policies), and others used for internal use (explicits and system policies).

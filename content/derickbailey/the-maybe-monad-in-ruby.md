@@ -17,295 +17,198 @@ Just for fun, I decided to see what a monad would look like in ruby. I chose to 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">class</span> Maybe</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>   attr_accessor :value</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>   def initialize(value)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     <span style="color: #cc6633">@value</span> = value</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>   end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>   def get</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     <span style="color: #0000ff">if</span> @value.nil?</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>       nil.to_maybe</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">else</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>       yield(@value).to_maybe unless @value.nil?</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>     end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>   end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span> <span style="color: #0000ff">class</span> Object</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>   def to_maybe</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span>     Maybe.<span style="color: #0000ff">new</span> self</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  20:</span>   end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  21:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  22:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  23:</span> <span style="color: #0000ff">class</span> Foo</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  24:</span>   attr_accessor :bar</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  25:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  26:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  27:</span> <span style="color: #0000ff">class</span> Bar</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  28:</span>   attr_accessor :baz</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  29:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  30:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  31:</span> foo1 = Foo.<span style="color: #0000ff">new</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  32:</span> foo1.bar = Bar.<span style="color: #0000ff">new</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  33:</span> foo1.bar.baz = <span style="color: #006080">"something"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  34:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  35:</span> foo2 = Foo.<span style="color: #0000ff">new</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  36:</span> foo2.bar = nil</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  37:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  38:</span> result1 = foo1.to_maybe</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  39:</span>   .get{|f| f.bar}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  40:</span>   .get{|b| b.baz}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  41:</span>   .value || <span style="color: #006080">"nothing"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  42:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  43:</span> result2 = foo2.to_maybe</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  44:</span>   .get{|f| f.bar}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  45:</span>   .get{|b| b.baz}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  46:</span>   .value || <span style="color: #006080">"nothing"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  47:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  48:</span> puts <span style="color: #006080">"#{result1}"</span> #=&gt; something</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  49:</span> puts <span style="color: #006080">"#{result2}"</span> #=&gt; nothing</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -316,7 +219,6 @@ Just for fun, I decided to see what a monad would look like in ruby. I chose to 
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> Maybe&lt;TResult&gt; Get&lt;TInput, TResult&gt;(Maybe&lt;TInput&gt; maybe, Func&lt;TInput, TResult&gt; func) { ... }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -347,7 +249,6 @@ Just for fun, I decided to see what a monad would look like in ruby. I chose to 
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> foo = bar.baz.widget.weeble.wobble</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -358,31 +259,22 @@ Just for fun, I decided to see what a monad would look like in ruby. I chose to 
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> def check(foo)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span>   yield(foo) unless foo.nil?</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span> end</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>&#160; </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span> check(myvar){|x| check(x.y){|y| y.z }}</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         

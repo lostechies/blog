@@ -15,17 +15,19 @@ I chuckled quite a bit after reading the [Top 5 Signs of Discontinuous Integrati
 
 #### Start of the day
 
-  1. Check if build is green 
-      * Get latest if it is 
-          * Fix build if it isn&#8217;t</ol> 
-        #### Coding
-        
-          1. Code/write tests 
-              * Run local build, make sure code compiles and&nbsp;tests pass 
-                  * Get latest 
-                      * Run local build again 
-                          * Check in, with decent comments 
-                              * Wait for CI build to finish 
-                                  * If build is red, drop everything and fix 
-                                      * Otherwise, go back to step 1</ol> 
-                                    I&#8217;ll get latest several times per day.&nbsp; The more often I integrate (the &#8220;continuous&#8221; part), the easier it is do so.&nbsp; If you&#8217;re scared to get latest version when the build is green, you probably have some dysfunctional integration issues.&nbsp; If you don&#8217;t know what &#8220;the build is green&#8221; means, well, that&#8217;s a whole other ball of wax.
+1. Check if build is green
+2. Get latest if it is
+3. Fix build if it isn&#8217;t
+
+#### Coding
+
+1. Code/write tests
+2. Run local build, make sure code compiles and&nbsp;tests pass
+3. Get latest
+4. Run local build again
+5. Check in, with decent comments
+6. Wait for CI build to finish
+7. If build is red, drop everything and fix
+8. Otherwise, go back to step 1
+
+I&#8217;ll get latest several times per day.&nbsp; The more often I integrate (the &#8220;continuous&#8221; part), the easier it is do so.&nbsp; If you&#8217;re scared to get latest version when the build is green, you probably have some dysfunctional integration issues.&nbsp; If you don&#8217;t know what &#8220;the build is green&#8221; means, well, that&#8217;s a whole other ball of wax.

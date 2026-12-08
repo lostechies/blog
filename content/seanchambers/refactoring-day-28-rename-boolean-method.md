@@ -16,43 +16,30 @@ Granted, this could be viewed as not being a refactoring as the methods are actu
 <div class="csharpcode-wrapper">
   <div class="csharpcode">
     <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> BankAccount</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">void</span> CreateAccount(Customer customer, <span class="kwrd">bool</span> withChecking, <span class="kwrd">bool</span> withSavings, <span class="kwrd">bool</span> withStocks)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   4:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   5:</span>         <span class="rem">// do work</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   6:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   7:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -63,103 +50,70 @@ Granted, this could be viewed as not being a refactoring as the methods are actu
       <div class="csharpcode-wrapper">
         <div class="csharpcode">
           <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> BankAccount</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">void</span> CreateAccountWithChecking(Customer customer)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   4:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   5:</span>         CreateAccount(customer, <span class="kwrd">true</span>, <span class="kwrd">false</span>);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   6:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   7:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   8:</span>     <span class="kwrd">public</span> <span class="kwrd">void</span> CreateAccountWithCheckingAndSavings(Customer customer)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   9:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  10:</span>         CreateAccount(customer, <span class="kwrd">true</span>, <span class="kwrd">true</span>);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  11:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  12:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  13:</span>     <span class="kwrd">private</span> <span class="kwrd">void</span> CreateAccount(Customer customer, <span class="kwrd">bool</span> withChecking, <span class="kwrd">bool</span> withSavings)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  14:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  15:</span>         <span class="rem">// do work</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  16:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  17:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

@@ -98,11 +98,11 @@ With the API I just created, I allow a number of rather bizarre scenarios, most 
 
 This is where we have to be a little more judicious in the API we expose for our system.&#160; All of these scenarios are _possible_ in the API we created, but now we have some confusion on whether we should support these scenarios or not.&#160; If I’m working in a similar area of the system, and I see that I can do a Customer.Orders.Remove operation, it’s not immediately clear that this is a scenario not actually coded for.&#160; Worse, I don’t have the ability to correctly handle these situations if the collection is exposed directly.
 
-Suppose I want to clear a Customer’s Orders.&#160; It logically follows that each Order’s Customer property would be null at that point.&#160; But I can’t hook in easily to the List<T> methods to handle these operations.&#160; **Instead of exposing the collection directly, I will expose only those operations which I support through my domain.**
+Suppose I want to clear a Customer’s Orders.&#160; It logically follows that each Order’s Customer property would be null at that point.&#160; But I can’t hook in easily to the List&lt;T&gt; methods to handle these operations.&#160; **Instead of exposing the collection directly, I will expose only those operations which I support through my domain.**
 
 ### Moving towards intention-revealing interfaces
 
-Let’s fix the Customer object first.&#160; It exposes a List<T> directly, and allows wholesale replacement of that collection.&#160; This is the complete antithesis of intention-revealing interfaces.&#160; I will now only expose the sequence of Orders on Customer:
+Let’s fix the Customer object first.&#160; It exposes a List&lt;T&gt; directly, and allows wholesale replacement of that collection.&#160; This is the complete antithesis of intention-revealing interfaces.&#160; I will now only expose the sequence of Orders on Customer:
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">Customer
 </span>{

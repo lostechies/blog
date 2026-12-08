@@ -12,7 +12,7 @@ aliases: "/blogs/joshuaflanagan/archive/2009/08/28/big-visible-teamcity.aspx/"
 ---
 <a href="http://code.google.com/p/bigvisiblecruise/" target="_blank">Big Visible Cruise</a> is a cool utility for adding a build information radiator to your team room. It makes your Cruise Control build status immediately clear with a large green (good) or red (bad) screen. My (admittedly limited) search for an equivalent solution for <a href="http://www.jetbrains.com/teamcity/" target="_blank">JetBrains’ TeamCity</a> came up empty. TeamCity has a few built-in notification options, but none of them seemed to be the right fit. I toyed with many different possibilities, all of which would require more development or infrastructure than we wanted to allocate to the task. Luckily, we found a solution that cost us little time and requires very little deployment footprint.
 
-On individual build configuration pages, there is an option to “enable status widget”. This makes the build status publicly available on your TeamCity server at http://<buildserver>/externalStatus.html. This is what it looks like when we expose the status of our two builds:
+On individual build configuration pages, there is an option to “enable status widget”. This makes the build status publicly available on your TeamCity server at http://&lt;buildserver&gt;/externalStatus.html. This is what it looks like when we expose the status of our two builds:
 
 [<img style="border-right-width: 0px;border-top-width: 0px;border-bottom-width: 0px;border-left-width: 0px" border="0" alt="image" src="https://lostechies.com/content/joshuaflanagan/uploads/2011/03/image_thumb_5E1B5714.png" width="644" height="498" />](https://lostechies.com/content/joshuaflanagan/uploads/2011/03/image_1F29D679.png) 
 

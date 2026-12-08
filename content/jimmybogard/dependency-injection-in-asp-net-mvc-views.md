@@ -109,7 +109,7 @@ After we build our WrappedView, we create our ViewEngineResult and our custom vi
 
 ### Layer supertype to provide injection
 
-To provide injection of services, we’ll need a layer supertype between our actual views and the normal MVC ViewPage and ViewPage<T>:
+To provide injection of services, we’ll need a layer supertype between our actual views and the normal MVC ViewPage and ViewPage&lt;T&gt;:
 
 <pre><span style="color: blue">public abstract class </span><span style="color: #2b91af">ViewPageBase</span>&lt;TModel&gt; : <span style="color: #2b91af">ViewPage</span>&lt;TModel&gt;
 {
@@ -252,13 +252,13 @@ Now, the next part is large, but only because I had to duplicate the existing MV
 
 [](http://11011.net/software/vspaste)
 
-I’m going to ignore the other pieces except what’s between those comment blocks.&#160; We have our ViewPageBase<TModel>, and we need to configure various services for our views, including:
+I’m going to ignore the other pieces except what’s between those comment blocks.&#160; We have our ViewPageBase&lt;TModel&gt;, and we need to configure various services for our views, including:
 
   * ViewContext
   * Anything needed by the helpers (IViewDataContianer)
-  * Custom services, like IHtmlBuilder<TModel>
+  * Custom services, like IHtmlBuilder&lt;TModel&gt;
 
-Just like our previous nested container usage, we take advantage of StructureMap’s ability to configure a container AFTER it’s been created.&#160; We first configure ViewContext and IViewDataContainer (needed for HtmlHelper).&#160; Finally, we determine the TModel model type of our view, and configure IHtmlBuilder<TModel> against HtmlBuilder<TModel>.&#160; If TModel is of type Foo, we configure IHtmlBuilder<Foo> to use HtmlBuilder<Foo>.
+Just like our previous nested container usage, we take advantage of StructureMap’s ability to configure a container AFTER it’s been created.&#160; We first configure ViewContext and IViewDataContainer (needed for HtmlHelper).&#160; Finally, we determine the TModel model type of our view, and configure IHtmlBuilder&lt;TModel&gt; against HtmlBuilder&lt;TModel&gt;.&#160; If TModel is of type Foo, we configure IHtmlBuilder&lt;Foo&gt; to use HtmlBuilder&lt;Foo&gt;.
 
 Finally, we use the BuildUp method to perform property injection.&#160; Just as we explicitly configured property injection for our filter’s services, we need to do the same for the view’s services:
 

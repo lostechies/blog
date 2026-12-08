@@ -35,7 +35,7 @@ In my case, I also had to edit /etc/apache2/mods-enabled/dav_svn.conf in order t
 > \# Added SVNParentPath  
 > SVNParentPath /var/svn 
 
-SVNParentPath tells apache that there are multiple repositories hosted under /var/svn and that should be considered the root of your <Location> tag in the dav_svn.conf file. Clear as mud? 
+SVNParentPath tells apache that there are multiple repositories hosted under /var/svn and that should be considered the root of your &lt;Location&gt; tag in the dav_svn.conf file. Clear as mud? 
 
 In the future I will definately think twice about creating everything into one master repository, at the time I was just learning subversion and got started the quick and dirty way. In some cases however, it may make sense to have everything under one repository rather then break it out seperately. 
 

@@ -54,7 +54,7 @@ Finally, if everything is fine so far the command arrives at step **n**, the com
             
             [<img style="background-image: none; border-right-width: 0px; padding-left: 0px; padding-right: 0px; display: inline; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px; padding-top: 0px" title="image" border="0" alt="image" src="https://lostechies.com/content/gabrielschenker/uploads/2012/06/image_thumb27.png" width="602" height="134" />](https://lostechies.com/content/gabrielschenker/uploads/2012/06/image27.png)
             
-            It is important to note that both interfaces are [covariant](http://msdn.microsoft.com/en-us/library/dd799517.aspx) (out) in the generic parameter <font face="Courier New">TIdentity</font>. This makes it possible to cast an <font face="Courier New">ICommand<Foo></font> to an <font face="Courier New">ICommand<IIdentity></font> if <font face="Courier New">Foo</font> implements <font face="Courier New">IIdentity</font>. 
+            It is important to note that both interfaces are [covariant](http://msdn.microsoft.com/en-us/library/dd799517.aspx) (out) in the generic parameter <font face="Courier New">TIdentity</font>. This makes it possible to cast an <font face="Courier New">ICommand&lt;Foo&gt;</font> to an <font face="Courier New">ICommand&lt;IIdentity&gt;</font> if <font face="Courier New">Foo</font> implements <font face="Courier New">IIdentity</font>. 
             
             Finally we have the interface which all identities (IDs) used in our system implement
             
@@ -98,7 +98,7 @@ Finally, if everything is fine so far the command arrives at step **n**, the com
             
             [<img style="background-image: none; border-right-width: 0px; padding-left: 0px; padding-right: 0px; display: inline; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px; padding-top: 0px" title="image" border="0" alt="image" src="https://lostechies.com/content/gabrielschenker/uploads/2012/06/image_thumb35.png" width="399" height="34" />](https://lostechies.com/content/gabrielschenker/uploads/2012/06/image35.png)
             
-            It’s an action that has one input parameter, the event that it handles. We have learned above that each event is an <font face="Courier New">IEvent<IIdentity>></font>.
+            It’s an action that has one input parameter, the event that it handles. We have learned above that each event is an <font face="Courier New">IEvent&lt;IIdentity&gt;></font>.
             
             Let’s now revisit our Task aggregate and aggregate state that we introduced in an earlier post. Let’s start with the state.
             

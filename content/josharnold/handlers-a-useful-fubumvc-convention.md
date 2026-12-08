@@ -82,13 +82,13 @@ For both of these, the following rule is applicable:
 
 #### Basic Names
 
-<HTTP VERB>Handler (e.g., GetHandler)
+&lt;HTTP VERB&gt;Handler (e.g., GetHandler)
 
 The basic handler convention uses the current route definition and applies the appropriate HTTP constraint. So if you had a GetHandler under the Posts namespace, you would have: “posts/ (GET)”. Not helpful in this situation, but useful in others.
 
 #### Route-contrained Names
 
-<HTTP VERB>\_<PropertyName>\_handler (e.g., get\_Year\_Month\_Title\_handler)
+&lt;HTTP VERB&gt;\_&lt;PropertyName&gt;\_handler (e.g., get\_Year\_Month\_Title\_handler)
 
 When using this naming scheme, the HandlersUrlPolicy will apply route inputs and constraints to your route to build up pretty urls like our example from above:
 
@@ -102,4 +102,4 @@ This is part of FubuMVC.Core. As I mentioned earlier, the convention uses stati
 
 Of course, an example would be (from within your FubuRegistry):
 
-> ApplyHandlerConventions<MyHandlerMarker>()
+> ApplyHandlerConventions&lt;MyHandlerMarker&gt;()

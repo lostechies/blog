@@ -16,7 +16,7 @@ Castle’s ActiveRecord frame work is an easy way to get introduced to NHibernat
 
 When learning about AR I read a lot of blog entries or the documentation, people elude to how you can use AR API in a repository fashion, but I could find very few examples of how to uses. 
 
-It turns out there is an innocuous object within the API call ActiveRecordMediator<T>. This little guy has all of the persitance related methods you normally call directly on your ActiveRecord object. With this object you can use a Repository style DAL. Here is my simple BaseRepository that I inherit from to take advantage of ActiveRecordMediator. You can extend this further of course, but it’s all I need at the moment.
+It turns out there is an innocuous object within the API call ActiveRecordMediator&lt;T&gt;. This little guy has all of the persitance related methods you normally call directly on your ActiveRecord object. With this object you can use a Repository style DAL. Here is my simple BaseRepository that I inherit from to take advantage of ActiveRecordMediator. You can extend this further of course, but it’s all I need at the moment.
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">BaseRepository</span>&lt;T&gt; : <span style="color: #2b91af">IRepository</span>&lt;T&gt; <span style="color: blue">where </span>T :<span style="color: blue">class 
     </span>{

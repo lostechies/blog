@@ -878,7 +878,7 @@ Everything should be good to go. Let’s run our tests and see how we did:
 <div style="background-color: #FFFFF;border: 1px solid black;border-collapse: collapse;color: black;float: none;font-family: Consolas, 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace;font-size: 12px;font-style: normal;font-variant: normal;font-weight: normal;line-height: 20px;padding: 5px;text-align: left;vertical-align: baseline">
   When_the_player_attempts_to_select_an_occupied_positionFailed
   it_should_tell_the_player_the_position_is_occupied
-  Assert.AreEqual failed. Expected:<That spot is taken!>. Actual:<>. 	
+  Assert.AreEqual failed. Expected:&lt;That spot is taken!&gt;. Actual:<>. 	
 </div>
 
 Our target test passed, but we broke the test for how the game responds when the player chooses a position that is already occupied. Let’s review the test again:
@@ -1177,7 +1177,7 @@ Let’s run our test and see what happens:
 <div style="background-color: #FFFFF;border: 1px solid black;border-collapse: collapse;color: black;float: none;font-family: Consolas, 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace;font-size: 12px;font-style: normal;font-variant: normal;font-weight: normal;line-height: 20px;padding: 5px;text-align: left;vertical-align: baseline">
   When_the_player_gets_three_in_a_row
   Failed	it_should_announce_the_player_as_the_winner
-  Assert.AreEqual failed. Expected:<Player wins!>. Actual:<That spot is taken!>. 	
+  Assert.AreEqual failed. Expected:&lt;Player wins!&gt;. Actual:&lt;That spot is taken!&gt;. 	
 </div>
 
 Our test still passes, but for some reason we broke the test for testing that the player wins when getting three in a row. Let’s have a look:

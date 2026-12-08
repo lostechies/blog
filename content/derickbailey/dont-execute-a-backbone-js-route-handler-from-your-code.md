@@ -30,11 +30,11 @@ To facilitate this philosophy, I use a lot of events in my application design &#
 
 ### The First Implementation
 
-In the first implementation of my requirements, I implemented the links to the blog posts not as hash fragment <a href> links directly, but as events handled by a view, which tell the model it was &#8220;selected&#8221;, triggering a &#8220;post:selected&#8221; application event which is handled by a method that called router.navigate. At a high level, here&#8217;s what that code looks like (I&#8217;ve left out a lot of detail from this code, to only show the important parts).
+In the first implementation of my requirements, I implemented the links to the blog posts not as hash fragment `<a href>` links directly, but as events handled by a view, which tell the model it was &#8220;selected&#8221;, triggering a &#8220;post:selected&#8221; application event which is handled by a method that called router.navigate. At a high level, here&#8217;s what that code looks like (I&#8217;ve left out a lot of detail from this code, to only show the important parts).
 
 {{< gist 1177645 "1-firstimpl.js" >}}
 
-From what I&#8217;ve seen, this code is an example of how a lot of people are using a router to navigate directly to a url fragment instead of having an <a href> link that points directly to the hash fragment. Sure, I&#8217;m adding a few layers of indirection with my events in order to support the philosophy I want, but the end result is the same: click a link that is handled by a backbone view and (eventually) the router is triggered, to navigate to the right place.
+From what I&#8217;ve seen, this code is an example of how a lot of people are using a router to navigate directly to a url fragment instead of having an `<a href>` link that points directly to the hash fragment. Sure, I&#8217;m adding a few layers of indirection with my events in order to support the philosophy I want, but the end result is the same: click a link that is handled by a backbone view and (eventually) the router is triggered, to navigate to the right place.
 
 ### The Problem(s)
 

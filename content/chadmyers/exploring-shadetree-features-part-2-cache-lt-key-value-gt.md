@@ -38,9 +38,9 @@ Nifty features:
 
 ## Cache Miss Handling Example
 
-This one I particularly like, especially when you need something like this: Dictionary<string, IList<Foo>>.
+This one I particularly like, especially when you need something like this: Dictionary<string, IList&lt;Foo&gt;>.
 
-Consider this example: We want to have a Cache<string, IList<Foo>>.&#160; We want to add a new key "Blah" and add a new Foo to it&#8217;s list.
+Consider this example: We want to have a Cache<string, IList&lt;Foo&gt;>.&#160; We want to add a new key "Blah" and add a new Foo to it&#8217;s list.
 
 With Dictionary<T,U>, you have to do something like:
 
@@ -65,4 +65,4 @@ But with Cache, it&#8217;s much simpler:
 cache.Get("Blah").Add(new Foo());</pre>
 </div>
 
-The trick is that little lambda expression (k => new List<Foo>()).&#160; When the call to Get("Blah") fails to find anything in the underlying dictionary, it&#8217;ll add a new entry to the dictionary with key "Blah" and the result of that lambda expression (i.e. a new List<Foo>).
+The trick is that little lambda expression (k => new List&lt;Foo&gt;()).&#160; When the call to Get("Blah") fails to find anything in the underlying dictionary, it&#8217;ll add a new entry to the dictionary with key "Blah" and the result of that lambda expression (i.e. a new List&lt;Foo&gt;).

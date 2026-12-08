@@ -11,7 +11,7 @@ aliases: "/blogs/johnteague/archive/2009/04/06/resharper-templates-don-t-forget-
 ---
 I use Resharper templates (among other features) on a daily basis.&#160; Most of them create very small pieces of code that I use VERY frequently.&#160; For instance, I have a set of templates that help me build out my test classes and cases very quickly.&#160; One of the very cool features you can add to your templates is to use Macros that let&#8217;s R# do more work for you.
 
-The lates template I created was to create the MockRepository.GenerateStub<Type>() line for me.&#160; It’s a simple one liner, with one variable $INTERFACE$
+The lates template I created was to create the MockRepository.GenerateStub&lt;Type&gt;() line for me.&#160; It’s a simple one liner, with one variable $INTERFACE$
 
 [<img style="border-right: 0px;border-top: 0px;border-left: 0px;border-bottom: 0px" height="46" alt="image" src="https://lostechies.com/content/johnteague/uploads/2011/03/image_thumb_0CE98DCD.png" width="721" border="0" />](https://lostechies.com/content/johnteague/uploads/2011/03/image_0D55C0C2.png) 
 

@@ -32,7 +32,7 @@ Let’s define an interface that provides what we need
 
 We have a method **SerializeEvent** which accepts an event and returns the serialized event as array of bytes. Of course we then need the counterpart, which does the opposite. The method **DeserializeEvent** accepts an array of bytes and returns the deserialized event.
 
-Now please note that the **SerializeEvent** method accepts any event that implements **IEvent<IIdentity>**. The serialization of the event is no problem, but to be able to deserialize the event we need to know the concrete type of the event we had previously serialized. Thus we need to somehow serialized the type or rather the contract name of the event together with the content of the event. This fact slightly complicates the whole process. But as you will see, it is still no rocket science involved. Each step is simple.
+Now please note that the **SerializeEvent** method accepts any event that implements **IEvent&lt;IIdentity&gt;**. The serialization of the event is no problem, but to be able to deserialize the event we need to know the concrete type of the event we had previously serialized. Thus we need to somehow serialized the type or rather the contract name of the event together with the content of the event. This fact slightly complicates the whole process. But as you will see, it is still no rocket science involved. Each step is simple.
 
 Lets first define a helper class **Formatter** which contains a contract name of an event and a delegate to serialize and another to deserialize this event
 

@@ -45,7 +45,7 @@ Using this query object, we can still get all the benefits of delayed execution 
 
 ## Using the Expression Tree to Query</p> </p> </p> </p> </p> </p> </p> </p> </p> </p> </p> </p> </p> 
 
-To actually use the expression tree, you can call the Where() method on any IEnumerable<T> or IQueryable<T>.&#160; Consider this silly/contrived example:
+To actually use the expression tree, you can call the Where() method on any IEnumerable&lt;T&gt; or IQueryable&lt;T&gt;.&#160; Consider this silly/contrived example:
 
 <div class="csharpcode-wrapper">
   <pre>var query = <span class="kwrd">new</span> TopCustomersWithLowDiscountQuery
@@ -70,7 +70,7 @@ var filteredCustomers =
 
 &#160;
 
-Once GetEnumerator() is called on filteredCustomers, the magic happens and you’ll end up with an IEnumerable<T> that has only 2 elements in id (ID=1, and ID=3).</p> 
+Once GetEnumerator() is called on filteredCustomers, the magic happens and you’ll end up with an IEnumerable&lt;T&gt; that has only 2 elements in id (ID=1, and ID=3).</p> 
 
 ## Full Code Example
 

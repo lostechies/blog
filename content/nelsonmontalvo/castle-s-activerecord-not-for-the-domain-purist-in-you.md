@@ -253,7 +253,7 @@ Well, it&#8217;s this:
   </p>
 </div>
 
-Those attributes are tagging persistence concerns all over my domain object!!&nbsp;The class also inherits&nbsp;from ActiveRecordBase<T>, a persistence focused class having nothing to do with&nbsp;the domain itself.
+Those attributes are tagging persistence concerns all over my domain object!!&nbsp;The class also inherits&nbsp;from ActiveRecordBase&lt;T&gt;, a persistence focused class having nothing to do with&nbsp;the domain itself.
 
 Finally,&nbsp;the class if forced to expose a setter for&nbsp;the value objects: ContactPhoneNumber, FaxNumber, and Address.&nbsp;The class&nbsp;should not have to allow external objects to directly set properties that access value objects. An external object can directly overwrite the value object references managed by my Dealer aggregate. (Please tell me I&#8217;m wrong on this.)
 
@@ -379,4 +379,4 @@ As you can see, almost no persistence code was written to accomplish this trivia
 
 Repositories are not explicit using the AR method of persisting entities, as shown above. Persistence concerns are directly associated with the entity (via Find(), FindAll(), etc). Ayende has an Active Record repository implementation in his Rhino Commons library. The SVN url is [**https://svn.sourceforge.net/svnroot/rhino-tools/trunk/**](https://svn.sourceforge.net/svnroot/rhino-tools/trunk/ "https://svn.sourceforge.net/svnroot/rhino-tools/trunk/")&nbsp;and the code can be found under **rhino-commons/Rhino.Commons/Repositories**.
 
-Ayende&#8217;s ARRepository&nbsp;implementation appears to be a way around inheriting from ActiveRecordBase<T>, but I&#8217;m not sure. Does anybody else know?
+Ayende&#8217;s ARRepository&nbsp;implementation appears to be a way around inheriting from ActiveRecordBase&lt;T&gt;, but I&#8217;m not sure. Does anybody else know?

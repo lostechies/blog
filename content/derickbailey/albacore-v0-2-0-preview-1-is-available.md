@@ -24,7 +24,6 @@ This is all you need to install the preview version:
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> gem install albacore --pre</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -35,19 +34,14 @@ This is all you need to install the preview version:
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> require <span style="color: #006080">'rubygems'</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> gem <span style="color: #006080">'albacore'</span>, <span style="color: #006080">'=v0.2.0.preview1'</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span> require <span style="color: #006080">'albacore'</span></pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -78,25 +72,18 @@ This is all you need to install the preview version:
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> nunit :test <span style="color: #0000ff">do</span> |nunit|</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span>   nunit.command = <span style="color: #006080">"tools/nunit/nunit-console.exe"</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>   # other settings here</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span> end</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -119,37 +106,26 @@ This is all you need to install the preview version:
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> specflowreport :specflow <span style="color: #0000ff">do</span> |sfr|</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span>   sfr.command = <span style="color: #006080">"path/to/specflow.exe"</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>   sfr.projects <span style="color: #006080">"path/to/something.csproj"</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>   sfr.reports <span style="color: #006080">"nunitexecutionreport"</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span>   sfr.options <span style="color: #006080">"/out:specs.html"</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   6:</span> end</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -180,25 +156,18 @@ This is all you need to install the preview version:
                         <div>
                           <div>
                             <pre><span style="color: #606060">   1:</span> msbuild :build <span style="color: #0000ff">do</span> |msb|</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   2:</span>   msb.use :net35</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   3:</span>   # other configuration here</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   4:</span> end</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               
@@ -237,55 +206,38 @@ This is all you need to install the preview version:
                               <div>
                                 <div>
                                   <pre><span style="color: #606060">   1:</span> Albacore.configure <span style="color: #0000ff">do</span> |config|</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   2:</span>   config.log_level = :verbose</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   3:</span>   config.msbuild.use :net35</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   4:</span>   config.nunit <span style="color: #0000ff">do</span> |nunit|</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   5:</span>     nunit.command = <span style="color: #006080">"path/to/nunit-console.exe"</span></pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   6:</span>     nunit.options <span style="color: #006080">"/noshadow"</span></pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   7:</span>   end</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   8:</span>   # additional task configuration here</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   9:</span> end</pre>
-                                  
                                   <p>
                                     <!--CRLF--></div> </div> 
                                     
@@ -300,49 +252,34 @@ This is all you need to install the preview version:
                                     <div>
                                       <div>
                                         <pre><span style="color: #606060">   1:</span> msbuild_settings = {</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   2:</span>   :properties =&gt; {:configuration =&gt; :release},</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   3:</span>   :targets =&gt; [:clean, :build]</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   4:</span> }</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   5:</span>&#160; </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   6:</span> msbuild <span style="color: #0000ff">do</span> |msb|</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   7:</span>   msb.update_attributes msbuild_settings</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   8:</span> end</pre>
-                                        
                                         <p>
                                           <!--CRLF--></div> </div> 
                                           

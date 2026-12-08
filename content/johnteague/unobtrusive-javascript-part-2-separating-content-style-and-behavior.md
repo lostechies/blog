@@ -15,7 +15,7 @@ In my first post, I described some of the major principles that drive UJS style 
 
 If you have been around long enough, you&#8217;ll remember the days when your only choices for making a web page look half way decent required using Font tags and inline attributes (and don&#8217;t forget my personal favorite, the Blink tag) to change the appearance of your content.&nbsp; If you wanted to have all of your headers to look the same, each one had to be styled manually.&nbsp; This also meant if you wanted to make a change, every one had to be updated.
 
-The only real tool available for creating a layout was to abuse the <TABLE>.&nbsp; Nesting tables inside tables inside tables was the really only way to achieve anything more than text and images on the page.&nbsp; I&#8217;m not sure how many times I lost entire sections of content due to missing a closing row or cell tag.
+The only real tool available for creating a layout was to abuse the &lt;TABLE&gt;.&nbsp; Nesting tables inside tables inside tables was the really only way to achieve anything more than text and images on the page.&nbsp; I&#8217;m not sure how many times I lost entire sections of content due to missing a closing row or cell tag.
 
 Now that all of the major browser are CSS compliant-ish, these hacks are no longer necessary (I know there now a whole new set of CSS hacks).&nbsp; You can now remove all styling information from the HTML markup, leaving it to what is good at.&nbsp; Providing semantic meaning and structure to your documents and putting the style into a separate document that can be applied to all pages on your site.
 
@@ -30,7 +30,7 @@ Now it is possible to remove everything from the html markup except for what is 
 <span style="color: #0000ff">&lt;</span><span style="color: #800000">font</span> <span style="color: #ff0000">size</span><span style="color: #0000ff">="1"</span><span style="color: #0000ff">&gt;</span>Widget X is the greatest things since sliced bread.<span style="color: #0000ff">&lt;/</span><span style="color: #800000">font</span><span style="color: #0000ff">&gt;</span></pre>
 </div>
 
-This looks something from circa 1998, when these were our only options for putting any kind of design on our web sites.&nbsp; Hard Line breaks are being created using the <br> tags, and the <font> tag is being used for styling the text.
+This looks something from circa 1998, when these were our only options for putting any kind of design on our web sites.&nbsp; Hard Line breaks are being created using the &lt;br&gt; tags, and the &lt;font&gt; tag is being used for styling the text.
 
 Moving to a semantic only would look something like this:
 
@@ -41,7 +41,7 @@ Moving to a semantic only would look something like this:
 <span style="color: #0000ff">&lt;/</span><span style="color: #800000">div</span><span style="color: #0000ff">&gt;</span></pre>
 </div>
 
-Now the html is used purely to denote the differences in the meaning of the text.&nbsp; Using a <h3> and <p> tags to describe function, not it&#8217;s visual appearance.&nbsp; You know have free reign or the layout and appearance of the content.
+Now the html is used purely to denote the differences in the meaning of the text.&nbsp; Using a &lt;h3&gt; and &lt;p&gt; tags to describe function, not it&#8217;s visual appearance.&nbsp; You know have free reign or the layout and appearance of the content.
 
 ## Separating Behavior from Content
 

@@ -24,9 +24,9 @@ Ok so yesterday I was setting up a publicly accessible build server, that was no
 
 4) once hudson-slave.xml is open look for the arguments line and make the following changes (replace user:pass with whatever your username and password is that has rights).
 
-> before: <arguments>-Xrs -jar "%BASE%slave.jar" -jnlpUrl <http://yourserver:8080/computer/yourslave/slave-agent.jnlp</arguments>>
+> before: `<arguments>-Xrs -jar "%BASE%slave.jar" -jnlpUrl http://yourserver:8080/computer/yourslave/slave-agent.jnlp</arguments>`
 > 
-> after:&#160;&#160;&#160; <arguments>-Xrs -jar "%BASE%slave.jar" -jnlpUrl <http://yourserver:8080/computer/yourslave/slave-agent.jnlp> -jnlpCredentials user:pass -auth user:pass</arguments>
+> after: `<arguments>-Xrs -jar "%BASE%slave.jar" -jnlpUrl http://yourserver:8080/computer/yourslave/slave-agent.jnlp -jnlpCredentials user:pass -auth user:pass</arguments>`
 
 5) restart your hudson slave service and after a page refresh on your build server you should now have an up and reporting node!
 

@@ -16,67 +16,46 @@ In our example here, we are working with input parameters that may possibly be n
 <div class="csharpcode-wrapper">
   <div class="csharpcode">
     <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> CashRegister</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> TotalOrder(IEnumerable&lt;Product&gt; products, Customer customer)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   4:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   5:</span>         <span class="kwrd">decimal</span> orderTotal = products.Sum(product =&gt; product.Price);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   6:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   7:</span>         customer.Balance += orderTotal;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   8:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   9:</span>         <span class="kwrd">return</span> orderTotal;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  10:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  11:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -91,115 +70,78 @@ In our example here, we are working with input parameters that may possibly be n
       <div class="csharpcode-wrapper">
         <div class="csharpcode">
           <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> CashRegister</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> TotalOrder(IEnumerable&lt;Product&gt; products, Customer customer)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   4:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   5:</span>         <span class="kwrd">if</span> (customer == <span class="kwrd">null</span>)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   6:</span>             <span class="kwrd">throw</span> <span class="kwrd">new</span> ArgumentNullException(<span class="str">"customer"</span>, <span class="str">"Customer cannot be null"</span>);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   7:</span>         <span class="kwrd">if</span> (products.Count() == 0)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   8:</span>             <span class="kwrd">throw</span> <span class="kwrd">new</span> ArgumentException(<span class="str">"Must have at least one product to total"</span>, <span class="str">"products"</span>);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   9:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  10:</span>         <span class="kwrd">decimal</span> orderTotal = products.Sum(product =&gt; product.Price);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  11:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  12:</span>         customer.Balance += orderTotal;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  13:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  14:</span>         <span class="kwrd">if</span> (orderTotal == 0)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  15:</span>             <span class="kwrd">throw</span> <span class="kwrd">new</span> ArgumentOutOfRangeException(<span class="str">"orderTotal"</span>, <span class="str">"Order Total should not be zero"</span>);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  16:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  17:</span>         <span class="kwrd">return</span> orderTotal;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  18:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  19:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

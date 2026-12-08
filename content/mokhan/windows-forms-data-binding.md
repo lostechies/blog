@@ -66,7 +66,7 @@ Each of our controls are prefixed with "ux". What we did was bind different type
         TypeOfDomainObject InstanceToBindTo { <span>get</span>; }
     }</pre>
 
-The implementation of the BindToProperty method takes in an input argument of type Expression<Func<TypeOfDomainObject>>. This allows us to inspect the expression to parse out the name of the property the binding is for. It&#8217;s like treating code as data. The IControlBinder implements two interfaces. One that&#8217;s issued to client components (IBinding) which restricts what they can do with the type. (see above in the Create class) The second interface exposes enough information for extension methods to pull from to build bindings for specific windows forms controls.
+The implementation of the BindToProperty method takes in an input argument of type Expression<Func&lt;TypeOfDomainObject&gt;>. This allows us to inspect the expression to parse out the name of the property the binding is for. It&#8217;s like treating code as data. The IControlBinder implements two interfaces. One that&#8217;s issued to client components (IBinding) which restricts what they can do with the type. (see above in the Create class) The second interface exposes enough information for extension methods to pull from to build bindings for specific windows forms controls.
 
 <pre><span>public</span> <span>interface</span> <span>IControlBinder</span>&lt;TypeToBindTo&gt; : <span>IBinding</span>&lt;TypeToBindTo&gt;, <span>IBinder</span>&lt;TypeToBindTo&gt;
     {

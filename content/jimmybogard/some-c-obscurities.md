@@ -44,7 +44,7 @@ Value types have another interesting aspect, they can never have a null value.&n
 
 [](http://11011.net/software/vspaste)
 
-But not every system in the world that deals with &#8220;int&#8221; recognizes this rule.&nbsp; Databases and XML schemas are two examples where &#8220;int&#8221; values can be null.&nbsp; To handle the impedance mismatch of real-world nulls and CLR-land value types, the Nullable<T> generic value type was introduced.&nbsp; By declaring a variable to be Nullable<int>, I can now do this:
+But not every system in the world that deals with &#8220;int&#8221; recognizes this rule.&nbsp; Databases and XML schemas are two examples where &#8220;int&#8221; values can be null.&nbsp; To handle the impedance mismatch of real-world nulls and CLR-land value types, the Nullable&lt;T&gt; generic value type was introduced.&nbsp; By declaring a variable to be Nullable&lt;int&gt;, I can now do this:
 
 <pre><span style="color: #2b91af">Nullable</span>&lt;<span style="color: blue">int</span>&gt; i;
 i = <span style="color: blue">null</span>;
@@ -60,7 +60,7 @@ i = 3;
 
 [](http://11011.net/software/vspaste)
 
-Note that I have no problems assigning int values to the Nullable<int> type, as the [appropriate cast operators](https://lostechies.com/blogs/jimmy_bogard/archive/2007/12/03/dealing-with-primitive-obsession.aspx) have been defined.&nbsp; Declaring a nullable type is fairly ugly using the full generic notation, so C# has a nice shortcut:
+Note that I have no problems assigning int values to the Nullable&lt;int&gt; type, as the [appropriate cast operators](https://lostechies.com/blogs/jimmy_bogard/archive/2007/12/03/dealing-with-primitive-obsession.aspx) have been defined.&nbsp; Declaring a nullable type is fairly ugly using the full generic notation, so C# has a nice shortcut:
 
 <pre><span style="color: blue">int</span>? i;
 i = <span style="color: blue">null</span>;
@@ -68,7 +68,7 @@ i = <span style="color: blue">null</span>;
 
 [](http://11011.net/software/vspaste)
 
-There&#8217;s our friend the question mark.&nbsp; It&#8217;s telling us &#8220;I think this variable is an int, but I&#8217;m not sure?&#8221;.&nbsp; This is just another compiler trick C# uses, just like extension methods.&nbsp; At compile time, &#8220;int?&#8221; is replaced with &#8220;Nullable<int>&#8221;, so it&#8217;s really just a shorthand way of expressing nullable types.
+There&#8217;s our friend the question mark.&nbsp; It&#8217;s telling us &#8220;I think this variable is an int, but I&#8217;m not sure?&#8221;.&nbsp; This is just another compiler trick C# uses, just like extension methods.&nbsp; At compile time, &#8220;int?&#8221; is replaced with &#8220;Nullable&lt;int&gt;&#8221;, so it&#8217;s really just a shorthand way of expressing nullable types.
 
 Before nullable types, I had to use a bunch of dirty tricks to represent nulls in my entities, usually with magic numbers and values like &#8220;Double.NaN&#8221; or &#8220;DateTime.MinValue&#8221;.&nbsp; Nullable types let me bridge the gap between the nullable and non-nullable worlds.
 

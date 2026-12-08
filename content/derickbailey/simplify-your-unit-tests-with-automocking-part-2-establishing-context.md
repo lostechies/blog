@@ -27,121 +27,82 @@ Instead of having to manually call out to the MockingKernel directly, to retriev
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> when_doing_something_with_that_thing : ContextSpecification</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">protected</span> MyPresenter SUT;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> EstablishContext()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>         SUT = Get&lt;MyPresenter&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> When()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>         SUT.DoSomething();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>     [Test]</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_that_thing()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>         AssertWasCalled&lt;IMyView&gt;(v =&gt; v.ThatThing());</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  20:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -152,55 +113,38 @@ Instead of having to manually call out to the MockingKernel directly, to retriev
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> ContextSpecification&lt;T&gt;: ContextSpecification</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">protected</span> T SUT;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> EstablishContext()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>         SUT = MicroKernel.Get&lt;T&gt;();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -212,79 +156,54 @@ Instead of having to manually call out to the MockingKernel directly, to retriev
           <div>
             <div>
               <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> when_doing_something_with_that_thing : ContextSpecification&lt;MyPresenter&gt;</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   2:</span> {</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> When()</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   4:</span>     {</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   5:</span>         SUT.DoSomething();</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   6:</span>     }</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   7:</span>     </pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   8:</span>     [Test]</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   9:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_that_thing()</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  10:</span>     {</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  11:</span>         AssertWasCalled&lt;IMyView&gt;(v =&gt; v.ThatThing());</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  12:</span>     }</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  13:</span> }</pre>
-              
               <p>
                 <!--CRLF--></div> </div> 
                 
@@ -295,31 +214,22 @@ Instead of having to manually call out to the MockingKernel directly, to retriev
                 <div>
                   <div>
                     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> EstablishContext()</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   2:</span> {</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">base</span>.EstablishContext();</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   4:</span>     Get&lt;ISomeService&gt;().Stub(v =&gt; v.ThisThingIsCalled()).Return("some <span style="color: #0000ff">value</span>);</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   5:</span> }</pre>
-                    
                     <p>
                       <!--CRLF--></div> </div> 
                       
@@ -338,115 +248,78 @@ Instead of having to manually call out to the MockingKernel directly, to retriev
                       <div>
                         <div>
                           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> when_doing_something_with_that_thing : ContextSpecification&lt;MyPresenter&gt;</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   2:</span> {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> When()</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   4:</span>     {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   5:</span>         SUT.DoSomething();</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   6:</span>     }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   7:</span>     </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   8:</span>     [Test]</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   9:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_that_thing()</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  10:</span>     {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  11:</span>         AssertWasCalled&lt;IMyView&gt;(v =&gt; v.ThatThing());</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  12:</span>     }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  13:</span>&#160; </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  14:</span>     [Test]</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  15:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_the_other_thing_twice()</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  16:</span>     {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  17:</span>         AssertWasCalled&lt;IMyView&gt;(v =&gt; v.TheOtherThing(), mo =&gt; mo.Repeat.Twice());</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  18:</span>     }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  19:</span> }</pre>
-                          
                           <p>
                             <!--CRLF--></div> </div> 
                             

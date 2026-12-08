@@ -46,7 +46,7 @@ Our first order of business is to catalog the expected elements we wish to suppo
   * Time (Yes)
   * Url (Yes)
 
-And the other two input types that don’t use the <input> element, <select> and <textarea>. This is where convention-based programming and the object model of HtmlTags really shines. Instead of us needing to completely replace a template as we do in MVC, we only need to extend the individual tags, and leave everything else alone. We know that we want to have a baseline style on all of our inputs. We also want to configure this once, which our HTML conventions allow.
+And the other two input types that don’t use the &lt;input&gt; element, &lt;select&gt; and &lt;textarea&gt;. This is where convention-based programming and the object model of HtmlTags really shines. Instead of us needing to completely replace a template as we do in MVC, we only need to extend the individual tags, and leave everything else alone. We know that we want to have a baseline style on all of our inputs. We also want to configure this once, which our HTML conventions allow.
 
 So how do we want to key into our conventions? I like to follow a progression:
 

@@ -34,7 +34,7 @@ If on the other hand I generate my IDs on the server then the corresponding comm
 
 {{< gist c4a6cae8a6f707efc321 >}}
 
-As you can see, no need to pass an ID to the backend. In both cases we might want to send our command to a REST-ful endpoint, e.g. <URL>/api/applications/create. If we use ASP.NET Web API with attribute routing our controller might look like this
+As you can see, no need to pass an ID to the backend. In both cases we might want to send our command to a REST-ful endpoint, e.g. &lt;URL&gt;/api/applications/create. If we use ASP.NET Web API with attribute routing our controller might look like this
 
 {{< gist a606e062c7ad0ead3c15 >}}
 

@@ -18,7 +18,6 @@ A couple of days ago, a coworker told me to use this code for a specific situati
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> var asset = assets.FirstOrDefault().As&lt;RecordUniqueAsset&gt;();</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -37,19 +36,14 @@ A couple of days ago, a coworker told me to use this code for a specific situati
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> var asset = <span style="color: #0000ff">null</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">if</span> (assets != <span style="color: #0000ff">null</span> && assets.Count &gt; 0)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     asset = assets[0] <span style="color: #0000ff">as</span> RecordUniqueAsset;</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

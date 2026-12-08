@@ -21,55 +21,38 @@ The following code creates a rake task called “foo”, then defines a task nam
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> def foo(*args, &block)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>   Rake::Task.define_task(*args, &block)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span> foo :bar <span style="color: #0000ff">do</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>   puts <span style="color: #006080">"this is coming from the task called :bar, which is a foo task"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span> task :<span style="color: #0000ff">default</span> =&gt; [:bar] </pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -97,97 +80,66 @@ The following code creates a rake task called “foo”, then defines a task nam
     <div>
       <div>
         <pre><span style="color: #606060">   1:</span> def copy(name, src, dest, *args)</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   2:</span>   args || args = []</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   3:</span>   args.insert 0, name</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   4:</span>   </pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   5:</span>   body = proc {</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   6:</span>     FileList[src].each <span style="color: #0000ff">do</span> |f|</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   7:</span>       puts <span style="color: #006080">"Copying #{f} To #{dest}"</span></pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   8:</span>       FileUtils.cp f, dest</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">   9:</span>     end</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">  10:</span>   }</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">  11:</span>   Rake::Task.define_task(*args, &body)</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">  12:</span> end</pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">  13:</span>&#160; </pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">  14:</span> copy :copysomefiles, <span style="color: #006080">"*.rb"</span>, <span style="color: #006080">"/temp/"</span></pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">  15:</span>&#160; </pre>
-        
         <p>
           <!--CRLF-->
         </p>
-        
         <pre><span style="color: #606060">  16:</span> task :<span style="color: #0000ff">default</span> =&gt; [:copysomefiles]</pre>
-        
         <p>
           <!--CRLF--></div> </div> 
           
@@ -198,19 +150,14 @@ The following code creates a rake task called “foo”, then defines a task nam
           <div>
             <div>
               <pre><span style="color: #606060">   1:</span> copy :copyoutput =&gt; [:initialize, :build, :test], <span style="color: #006080">"**/*.rb"</span>, <span style="color: #006080">"/myproject/"</span></pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   2:</span>&#160; </pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   3:</span> task :<span style="color: #0000ff">default</span> =&gt; :copyoutput</pre>
-              
               <p>
                 <!--CRLF--></div> </div> 
                 

@@ -318,7 +318,7 @@ Fifth, due to the fact that the Visitor isn&#8217;t itself coupled to any partic
 
 There are a couple of drawbacks to this approach however: 
 
-First, what happens when the behavior is more complex?&#160; For that, we could just add an overloaded RegisterElementVisitor<T>() to accept an IVisitor<T>:
+First, what happens when the behavior is more complex?&#160; For that, we could just add an overloaded RegisterElementVisitor&lt;T&gt;() to accept an IVisitor&lt;T&gt;:
 
 &#160;
 
@@ -371,7 +371,7 @@ That addresses the issue of how we might better encapsulate the more complex beh
 
 &#160;
 
-A second approach would be to inject a state service when registering IVisitor<T> strategies: 
+A second approach would be to inject a state service when registering IVisitor&lt;T&gt; strategies: 
 
 &#160;
 

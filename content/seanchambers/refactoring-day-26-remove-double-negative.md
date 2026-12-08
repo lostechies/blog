@@ -16,145 +16,98 @@ This refactoring is pretty simple to implement although I find it in many codeba
 <div class="csharpcode-wrapper">
   <div class="csharpcode">
     <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Order</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">void</span> Checkout(IEnumerable&lt;Product&gt; products, Customer customer)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   4:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   5:</span>         <span class="kwrd">if</span> (!customer.IsNotFlagged)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   6:</span>         {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   7:</span>             <span class="rem">// the customer account is flagged</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   8:</span>             <span class="rem">// log some errors and return</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   9:</span>             <span class="kwrd">return</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  10:</span>         }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  11:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  12:</span>         <span class="rem">// normal order processing</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  13:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  14:</span> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  15:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  16:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Customer</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  17:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  18:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> Balance { get; <span class="kwrd">private</span> set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  19:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  20:</span>     <span class="kwrd">public</span> <span class="kwrd">bool</span> IsNotFlagged</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  21:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  22:</span>         get { <span class="kwrd">return</span> Balance &lt; 30m; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  23:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  24:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -165,145 +118,98 @@ This refactoring is pretty simple to implement although I find it in many codeba
       <div class="csharpcode-wrapper">
         <div class="csharpcode">
           <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Order</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">void</span> Checkout(IEnumerable&lt;Product&gt; products, Customer customer)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   4:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   5:</span>         <span class="kwrd">if</span> (customer.IsFlagged)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   6:</span>         {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   7:</span>             <span class="rem">// the customer account is flagged</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   8:</span>             <span class="rem">// log some errors and return</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   9:</span>             <span class="kwrd">return</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  10:</span>         }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  11:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  12:</span>         <span class="rem">// normal order processing</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  13:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  14:</span> }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  15:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  16:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Customer</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  17:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  18:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> Balance { get; <span class="kwrd">private</span> set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  19:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  20:</span>     <span class="kwrd">public</span> <span class="kwrd">bool</span> IsFlagged</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  21:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  22:</span>         get { <span class="kwrd">return</span> Balance &gt;= 30m; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  23:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  24:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

@@ -113,13 +113,10 @@ Get all of your changes in your current git branch committed or stashed, and cha
 <div>
   <div>
     <pre>git add –A </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>git commit –m “some description of my changes”</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -138,13 +135,10 @@ Get all of your changes in your current git branch committed or stashed, and cha
       <div>
         <div>
           <pre>git checkout master </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>svn up </pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -163,19 +157,14 @@ Get all of your changes in your current git branch committed or stashed, and cha
             <div>
               <div>
                 <pre>git add –A </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>git commit –m “update from svn” </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre>&#160;</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -198,31 +187,22 @@ Get all of your changes in your current git branch committed or stashed, and cha
                   <div>
                     <div>
                       <pre>git checkout myworkingbranch </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>git rebase master </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>git checkout master </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>git merge myworkingbranch </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre>&#160;</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -241,7 +221,6 @@ Get all of your changes in your current git branch committed or stashed, and cha
                         <div>
                           <div>
                             <pre>svn commit –m “some description of my changes”</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               

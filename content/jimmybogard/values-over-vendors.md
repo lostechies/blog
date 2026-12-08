@@ -12,7 +12,7 @@ aliases: "/blogs/jimmy_bogard/archive/2007/09/28/values-over-vendors.aspx/"
 ---
 > _This post was originally published [here](http://grabbagoft.blogspot.com/2007/09/values-over-vendors.html)._
 
-Many times when I start explaining Scrum or Agile for the first time, one of the first questions I get asked is &#8220;what tool do I use for <project function>&#8221;?&nbsp; I fully understand needing to standardize on a platform such as .NET, Java, RoR, etc.&nbsp; But **how** you deliver&nbsp;shouldn&#8217;t be&nbsp;nearly as important to the business as **what** you deliver.
+Many times when I start explaining Scrum or Agile for the first time, one of the first questions I get asked is &#8220;what tool do I use for &lt;project function&gt;&#8221;?&nbsp; I fully understand needing to standardize on a platform such as .NET, Java, RoR, etc.&nbsp; But **how** you deliver&nbsp;shouldn&#8217;t be&nbsp;nearly as important to the business as **what** you deliver.
 
 One of the most important aspects of true Agile teams is a self-organizing team, which determines how best to deliver and develop what the business needs.&nbsp; If the business can&#8217;t trust the team to choose **how**, how in the world can the business trust them to deliver anything at all?
 

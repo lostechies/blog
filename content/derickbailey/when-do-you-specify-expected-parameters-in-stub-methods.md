@@ -23,43 +23,30 @@ In this specific situation, I am taking a value from user input and using that v
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">private</span> IAssetGroupRepository GetAssetGroupRepository()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     var repo = Mock&lt;IAssetGroupRepository&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     AssetGroups = <span style="color: #0000ff">new</span> List&lt;Lookup&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     repo.Stub(r =&gt; r.GetGroupLookups(Arg&lt;<span style="color: #0000ff">int</span>&gt;.Is.Anything)).Return(AssetGroups);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">return</span> repo;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -70,43 +57,30 @@ In this specific situation, I am taking a value from user input and using that v
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> IAssetGroupRepository GetAssetGroupRepository()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     var repo = Mock&lt;IAssetGroupRepository&gt;();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     AssetGroups = <span style="color: #0000ff">new</span> List&lt;Lookup&gt;();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>     repo.Stub(r =&gt; r.GetGroupLookups(1)).Return(AssetGroups);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">return</span> repo;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

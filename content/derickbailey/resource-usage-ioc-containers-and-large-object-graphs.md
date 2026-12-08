@@ -22,56 +22,41 @@ In addition to the lazy loaded command and request handlers, though, there are o
 
 &nbsp;
 
-### Autofac And Binding To A Func<T>
+### Autofac And Binding To A Func&lt;T&gt;
 
-Joskha pointed out in the comments of the request/reply post that IoC containers like Autofac &ldquo;can auto generate Func<T> dependencies given a registration of T.&rdquo;&nbsp; The idea is to register a Func<T> that returns the instance of the object or interface. As a pseudo-code example (not for any real IoC container, just to express the intent of the idea via code):
+Joskha pointed out in the comments of the request/reply post that IoC containers like Autofac &ldquo;can auto generate Func&lt;T&gt; dependencies given a registration of T.&rdquo;&nbsp; The idea is to register a Func&lt;T&gt; that returns the instance of the object or interface. As a pseudo-code example (not for any real IoC container, just to express the intent of the idea via code):
 
 <div style="border: 1px solid silver;margin: 20px 0px 10px;padding: 4px;overflow: auto;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;cursor: text">
   <div style="border-style: none;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt">
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> ISomething { }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   2:</span>&nbsp; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   3:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SomeImplementation: ISomething { }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   4:</span>&nbsp; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   5:</span> <span style="color: #008000">//pseudo-code for an IoC container registration</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   6:</span> RegisterWithFunc&lt;ISomething&gt;(() =&gt; {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   7:</span>     <span style="color: #0000ff">return</span> <span style="color: #0000ff">new</span> SomeImplementation();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   8:</span> });</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -102,85 +87,58 @@ Joskha pointed out in the comments of the request/reply post that IoC containers
       <div style="border: 1px solid silver;margin: 20px 0px 10px;padding: 4px;overflow: auto;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;cursor: text">
         <div style="border-style: none;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt">
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> ActionClickListener: OnClickListener</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   3:</span>    Action&lt;View&gt; _action;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   4:</span>    </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   5:</span>    <span style="color: #0000ff">public</span> ActionClickListener(Action&lt;View&gt; action)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   6:</span>    {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   7:</span>           _action = action</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   8:</span>    }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   9:</span>    </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  10:</span>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> OnClick(View v)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  11:</span>    {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  12:</span>        _action(v);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  13:</span>    }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  14:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -191,37 +149,26 @@ Joskha pointed out in the comments of the request/reply post that IoC containers
             <div style="border: 1px solid silver;margin: 20px 0px 10px;padding: 4px;overflow: auto;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;cursor: text">
               <div style="border-style: none;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt">
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   1:</span> OnClickListener ocl = <span style="color: #0000ff">new</span> ActionClickListener(</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   2:</span>     <span style="color: #0000ff">delegate</span>(View v) {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   3:</span>         <span style="color: #008000">// do whatever I want to here</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   4:</span>         <span style="color: #008000">// Console.WriteLine("delegate");</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   5:</span>     }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   6:</span> );</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -232,13 +179,10 @@ Joskha pointed out in the comments of the request/reply post that IoC containers
                   <div style="border: 1px solid silver;margin: 20px 0px 10px;padding: 4px;overflow: auto;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;cursor: text">
                     <div style="border-style: none;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt">
                       <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   1:</span> <span style="color: #008000">//pseudo-code for an IoC container registration</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   2:</span> RegisterInstance&lt;OnClickListener&gt;(ocl);</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -261,403 +205,270 @@ Joskha pointed out in the comments of the request/reply post that IoC containers
                         <div style="border: 1px solid silver;margin: 20px 0px 10px;padding: 4px;overflow: auto;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;cursor: text">
                           <div style="border-style: none;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt">
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IAnotherInterface</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   2:</span> {    </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   3:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Execute();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   4:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SomethingElse();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   5:</span> }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   6:</span>&nbsp; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   7:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> MyPresenter</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   8:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">   9:</span>     <span style="color: #0000ff">private</span> IAnotherInterface _iDoSomethingSpecific;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  10:</span>     <span style="color: #0000ff">public</span> MyPresenter(IAnotherInterface iDoSomethingSpecific)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  11:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  12:</span>         _iDoSomethingSpecific = iDoSomethingSpecific;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  13:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  14:</span>     </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  15:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> DoWhatever()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  16:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  17:</span>         _iDoSomethingSpecific.Execute();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  18:</span>         _iDoSomethingSpecific.SomethingElse();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  19:</span>     }    </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  20:</span> }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  21:</span>&nbsp; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  22:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> TheProxy: IAnotherInterface</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  23:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  24:</span>     Func&lt;IAnotherInterface&gt; _lazyLoad;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  25:</span>     IAnotherInterface _something;</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  26:</span>     </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  27:</span>     <span style="color: #0000ff">public</span> SpecificCommandProxy(Func&lt;IAnotherInterface&gt; lazyLoad)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  28:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  29:</span>         _lazyLoad = lazyLoad</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  30:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  31:</span>     </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  32:</span>     <span style="color: #0000ff">private</span> IAnotherInterface EnsureSomething()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  33:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  34:</span>         <span style="color: #0000ff">if</span> (_something == <span style="color: #0000ff">null</span>)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  35:</span>         {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  36:</span>             _something = _lazyLoad();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  37:</span>         }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  38:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  39:</span>     </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  40:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Execute()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  41:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  42:</span>         EnsureSomething();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  43:</span>         <span style="color: #0000ff">return</span> _something.Execute();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  44:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  45:</span>     </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  46:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SomethingElse()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  47:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  48:</span>         EnsureSomething();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  49:</span>         <span style="color: #0000ff">return</span> _something.SomethingElse();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  50:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  51:</span> }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  52:</span>&nbsp; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  53:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> ActualImplementation: IAnotherInterface</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  54:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  55:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Execute()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  56:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  57:</span>         <span style="color: #008000">//do the real processing, here</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  58:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  59:</span>     </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  60:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SomethingElse()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  61:</span>     {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  62:</span>         <span style="color: #008000">//more processing of the real stuff goes here</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  63:</span>     }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  64:</span> }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  65:</span>&nbsp; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  66:</span> <span style="color: #008000">//pseudo-code to register with a full proxy</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;text-align: left;line-height: 12pt;background-color: white;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt"><span style="color: #606060">  67:</span> Register&lt;IAnotherInterface&gt;(<span style="color: #0000ff">new</span> TheProxy(() =&gt; {<span style="color: #0000ff">return</span> <span style="color: #0000ff">new</span> ActualImplementation(); }));</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               

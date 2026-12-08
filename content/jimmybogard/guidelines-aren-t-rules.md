@@ -32,7 +32,7 @@ Looking at [Action Filters](http://www.davidhayden.com/blog/dave/archive/2008/03
 
 In the ASP.NET MVC framework, we&#8217;re required to create a custom attribute to create action filters.&nbsp; Taking a look at the method I override, when exactly does this method get executed?&nbsp; Is it before, after or during?&nbsp; The present tense of the verb implies that it&#8217;s during, but that&#8217;s not possible.&nbsp; I have to deduce that it gets executed before the action.
 
-The naming convention here is a little strange, with &#8220;OnActionExecuting&#8221; the method for &#8220;before&#8221; and &#8220;OnActionExecuted&#8221; for &#8220;after&#8221;.&nbsp; This naming style is normally used for event raising, where you&#8217;d create protected &#8220;On<EventName>&#8221; methods that would in turn raise the event.
+The naming convention here is a little strange, with &#8220;OnActionExecuting&#8221; the method for &#8220;before&#8221; and &#8220;OnActionExecuted&#8221; for &#8220;after&#8221;.&nbsp; This naming style is normally used for event raising, where you&#8217;d create protected &#8220;On&lt;EventName&gt;&#8221; methods that would in turn raise the event.
 
 In the ActionFilterAttribute, there are no events being raised, so this guideline shouldn&#8217;t apply. That&#8217;s where more clear names like say, &#8220;**BeforeAction**&#8221; and &#8220;**AfterAction**&#8221; would be far more explicit about when these methods get called.
 

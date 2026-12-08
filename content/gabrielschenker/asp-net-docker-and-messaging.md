@@ -69,7 +69,7 @@ In this example we&#8217;re not doing really something useful but just print out
 
 {{< gist 42c6e7fff15882295754a7ed3ab65b5e >}}
 
-On line 5 we procure an instance of bus client which for simplicity we configure directly in code. Normally you would configure the settings using setting files and environment variables similar to how we did it in the API project. On line 6 an 7 we hook up the handler and then we halt execution until the user hits <enter> or the program is aborted.
+On line 5 we procure an instance of bus client which for simplicity we configure directly in code. Normally you would configure the settings using setting files and environment variables similar to how we did it in the API project. On line 6 an 7 we hook up the handler and then we halt execution until the user hits &lt;enter&gt; or the program is aborted.
 
 The `Dockerfile` for this consumer service looks nearly exactly the same as the one for the API. The only difference is that we do not need to expose a port and the definition of the `ENTRYPOINT`. Instead of `dnx web` we use the command `dnx run` since this service really is a console application and not a web application.
 

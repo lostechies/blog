@@ -13,13 +13,13 @@ aliases: "/blogs/jimmy_bogard/archive/2009/01/02/extension-methods-and-a-plea-fo
 I was having a spot of trouble the other day trying to get my extension methods to show up in my ASP.NET MVC Views.&#160; One of the issues we’ve run into is trying to make our Views (more) intelligent on the HTML they create.&#160; Our Views still _only_ work off of a Model, but they can be much more intelligent on creating the HTML for a single property, or group of properties.&#160; However, if we’re trying to extend our Views (and not that crazy HtmlHelper), there are at least 6 View types we have to deal with:
 
   * ViewUserControl
-  * ViewUserControl<TModel>
+  * ViewUserControl&lt;TModel&gt;
   * ViewPage
-  * ViewPage<TModel>
+  * ViewPage&lt;TModel&gt;
   * ViewMasterPage
-  * ViewMasterPage<TModel>
+  * ViewMasterPage&lt;TModel&gt;
 
-Now, at least the generic types inherit from their counterpart (ViewPage<TModel> inherits ViewPage).&#160; However, no real correlation exists between the six types, other than IViewDataContainer for the most part (which the ViewMasterPages do NOT implement).&#160; We noticed quite a bit of duplication in our common base behavior for each of these types.&#160; Since we couldn’t make all of these inherit from the same type, making extension methods off of a common interface seemed to make sense:
+Now, at least the generic types inherit from their counterpart (ViewPage&lt;TModel&gt; inherits ViewPage).&#160; However, no real correlation exists between the six types, other than IViewDataContainer for the most part (which the ViewMasterPages do NOT implement).&#160; We noticed quite a bit of duplication in our common base behavior for each of these types.&#160; Since we couldn’t make all of these inherit from the same type, making extension methods off of a common interface seemed to make sense:
 
 <pre><span style="color: blue">public static class </span><span style="color: #2b91af">ViewBaseExtensions
 </span>{

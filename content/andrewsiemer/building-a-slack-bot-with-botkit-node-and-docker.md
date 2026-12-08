@@ -166,7 +166,7 @@ Now that you have a Dockerfile in your app we can build a docker image.  We do 
 
 The _-t_ flag allows you to tag your image so that you can easily find it in a long list of images.
 
-<your username>: this can be anything.  I use first initial last name &#8216;asiemer&#8217;
+&lt;your username&gt;: this can be anything.  I use first initial last name &#8216;asiemer&#8217;
 
 <image name>: this can also be anything.  I use the app that I am putting in the image.  So your bots purpose is good.
 

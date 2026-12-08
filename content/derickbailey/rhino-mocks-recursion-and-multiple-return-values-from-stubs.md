@@ -26,91 +26,62 @@ This creates a nice little recursion that allows a user to flip back and forth b
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> ShowLaunchView()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     var result = AppController.RequestReply&lt;ShowLaunchView, LaunchViewResult&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">if</span> (result.Status == LaunchStatus.LoginRequested)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>       ShowLoginView();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     <span style="color: #008000">//handle other status values here</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> ShowLoginView()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     var result = AppController.RequestReply&lt;ShowLoginView, LoginViewResult&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>     <span style="color: #0000ff">if</span> (result.Status == LoginStatus.Cancelled)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>       ShowLaunchView();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>     <span style="color: #008000">//handle other status values here</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -137,19 +108,14 @@ This creates a nice little recursion that allows a user to flip back and forth b
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> var myObject = MockRepository.GenerateMock&lt;ISomeObject&gt;();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> myObject.Stub(m =&gt; m.DoSomething()).Return(someValue).Repeat.Once();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span> myObject.Stub(m =&gt; m.DoSomething()).Return(anotherValue);</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -164,37 +130,26 @@ This creates a nice little recursion that allows a user to flip back and forth b
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> var myObject = MockRepository.GenerateMock&lt;ISomeObject&gt;();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span> myObject.Stub(m =&gt; m.DoSomething()).Return(someValue).Repeat.Once();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span> myObject.Stub(m =&gt; m.DoSomething()).Return(anotherValue).Repeat.Twice();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span> myObject.Stub(m =&gt; m.DoSomething()).Return(thirdValue).Repeat.Once();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span> myObject.Stub(m =&gt; m.DoSomething()).Return(fourthValue).Repeat.Times(5);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span> myObject.Stub(m =&gt; m.DoSomething()).Return(lastValue);</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -217,109 +172,74 @@ This creates a nice little recursion that allows a user to flip back and forth b
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> [Test]</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">public</span> when_cancelling_a_login_should_show_the_launch_view()</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span> {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>     var appController = MockRepository.GenerateMock&lt;IApplicationController&gt;();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span>     </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   6:</span>     <span style="color: #008000">//setup the two launch view calls that we expect</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   7:</span>     appController.Stub(ac =&gt; ac.RequestReply&lt;ShowLaunchView, LaunchViewResult())</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   8:</span>         .Return(<span style="color: #0000ff">new</span> LaunchViewResult(LaunchStatus.LoginRequested)).Repeat.Once();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   9:</span>     appController.Stub(ac =&gt; ac.RequestReply&lt;ShowLaunchView, LaunchViewResult())</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  10:</span>         .Return(<span style="color: #0000ff">new</span> LaunchViewResult(LaunchStatus.Exit));</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  11:</span>         </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  12:</span>     <span style="color: #008000">//setup the one call to the login view we expect</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  13:</span>     appController.Stub(ac =&gt; ac.RequestReply&lt;ShowLoginView, LoginViewResult&gt;())</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  14:</span>         .Return(<span style="color: #0000ff">new</span> LoginViewResult(LoginStatus.Cancelled));</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  15:</span>         </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  16:</span>     var SUT = <span style="color: #0000ff">new</span> ApplicationStartupWorkflow(appController);</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  17:</span>     SUT.ShowLaunchView();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  18:</span> }</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         

@@ -33,46 +33,50 @@ Oh snap.&nbsp; It looks like the value of &#8220;address.Other1.Type&#8221; isn&
 
 So how should we compare strings then?&nbsp; This is where the [CLR via C#](http://www.amazon.com/CLR-via-Second-Pro-Developer/dp/0735621632/ref=pd_bbs_sr_1/002-0878740-0508014?ie=UTF8&s=books&qid=1178892880&sr=1-1) book&nbsp;comes in extra-handy.&nbsp; The answer depends on the context of comparison you want to do.&nbsp; There are three types of comparisons we can perform on a string:
 
-  * Current culture 
-      * Invariant culture 
-          * Ordinal</ul> 
-        Additionally, each comparison type has a case-insensitive option available.
-        
-        ### So what should I have used instead?
-        
-        By far most string comparisons should use the Ordinal comparison types.&nbsp; Ordinal comparisons use the UTF-16 value of the string, character by character, while oridinal case-insensitive comparisons use invariant culture rules.&nbsp; Ordinal comparisons are also much faster than culture-aware comparisons.&nbsp; By default, string comparisons use the CultureInfo.CurrentCulture settings, which can change during the course of execution, unknown to the code performing the string comparison.&nbsp; That&#8217;s why we don&#8217;t want to ever use ToUpper() when we&#8217;re not dealing with user input, since&nbsp;the underlying culture can&nbsp;change without us knowing.&nbsp; Comparisons that were equal when executed in the US are now not in France.&nbsp; This can cause major headaches when dealing with global code.&nbsp; Ordinal comparisons are good for use in:
-        
-          * Path and file names 
-              * Database object names (database, table, field, etc.) 
-                  * XML tags and attribute names 
-                      * Local constants, identifiers and &#8220;magic values&#8221;</ul> 
-                    Notice that the defect was an example of the last entry.&nbsp; Since I wanted a case-sensitive comparison, I would have used StringComparison.OrdinalIgnoreCase.&nbsp; For simplicity and ease-of-use, the .NET Framework has static and member overloads of the following methods that will take the StringComparison enumeration:
-                    
-                      * Equals 
-                          * Compare 
-                              * StartsWith 
-                                  * EndsWith</ul> 
-                                So to fix the defect, I would have changed the code snippet to:
-                                
-                                <div class="CodeFormatContainer">
-                                  <pre><span class="kwrd">if</span> (address.Other1.Type.Equals(<span class="str">"taxcode"</span>, StringComparison.OrdinalIgnoreCase))<br />
+* Current culture
+* Invariant culture
+* Ordinal
+
+Additionally, each comparison type has a case-insensitive option available.
+
+### So what should I have used instead?
+
+By far most string comparisons should use the Ordinal comparison types.&nbsp; Ordinal comparisons use the UTF-16 value of the string, character by character, while oridinal case-insensitive comparisons use invariant culture rules.&nbsp; Ordinal comparisons are also much faster than culture-aware comparisons.&nbsp; By default, string comparisons use the CultureInfo.CurrentCulture settings, which can change during the course of execution, unknown to the code performing the string comparison.&nbsp; That&#8217;s why we don&#8217;t want to ever use ToUpper() when we&#8217;re not dealing with user input, since&nbsp;the underlying culture can&nbsp;change without us knowing.&nbsp; Comparisons that were equal when executed in the US are now not in France.&nbsp; This can cause major headaches when dealing with global code.&nbsp; Ordinal comparisons are good for use in:
+
+* Path and file names
+* Database object names (database, table, field, etc.)
+* XML tags and attribute names
+* Local constants, identifiers and &#8220;magic values&#8221;
+
+Notice that the defect was an example of the last entry.&nbsp; Since I wanted a case-sensitive comparison, I would have used StringComparison.OrdinalIgnoreCase.&nbsp; For simplicity and ease-of-use, the .NET Framework has static and member overloads of the following methods that will take the StringComparison enumeration:
+
+* Equals
+* Compare
+* StartsWith
+* EndsWith
+
+So to fix the defect, I would have changed the code snippet to:
+
+<div class="CodeFormatContainer">
+<pre><span class="kwrd">if</span> (address.Other1.Type.Equals(<span class="str">"taxcode"</span>, StringComparison.OrdinalIgnoreCase))<br />
 &nbsp;&nbsp;&nbsp;&nbsp;AddInputParam(sqlCmd, <span class="str">"@tax_code"</span>, SqlDbType.Char, address.Other1.Value);<br />
 <span class="kwrd">else</span><br />
 &nbsp;&nbsp;&nbsp;&nbsp;AddInputParam(sqlCmd, <span class="str">"@tax_code"</span>, SqlDbType.Char, String.Empty);<br />
 </pre>
-                                </div>
-                                
-                                ### So how do I compare strings in the future?
-                                
-                                When I&#8217;m performing string comparisons, I really only need to ask myself two questions:
-                                
-                                  * Where did each string come from?&nbsp; (Hard-coded value, user input, etc.) 
-                                      * Do I care about the case?</ul> 
-                                    The answer of each of the questions will point me to the correct StringComparison value.&nbsp; Just to be explicit, I _never_ use the default methods for ToUpper, Equals, etc.&nbsp; When you leave out the StringComparison or other culture information, you&#8217;re more likely to introduce bugs simply because you haven&#8217;t been explicit about what kind of comparison you&#8217;d like to do, regardless whether the default implementation does what you&#8217;d want it to do.&nbsp; If you&#8217;re explicit, the next developer to look at that code will understand immediately what the intention of the comparison was instead of trying to figure out what kind of comparison it _should_ have been.
-                                    
-                                    ### For further information
-                                    
-                                      * Consult [CLR via C#](http://www.amazon.com/CLR-via-Second-Pro-Developer/dp/0735621632/ref=pd_bbs_sr_1/002-0878740-0508014?ie=UTF8&s=books&qid=1178892880&sr=1-1) 
-                                          * [Encoding and Localization](http://msdn2.microsoft.com/en-us/library/h6270d0z.aspx) on MSDN 
-                                              * [StringComparison](http://msdn2.microsoft.com/en-us/library/system.stringcomparison.aspx) documentation 
-                                                  * [String](http://msdn2.microsoft.com/en-us/library/system.string.aspx) documentation</ul>
+</div>
+
+### So how do I compare strings in the future?
+
+When I&#8217;m performing string comparisons, I really only need to ask myself two questions:
+
+* Where did each string come from?&nbsp; (Hard-coded value, user input, etc.)
+* Do I care about the case?
+
+The answer of each of the questions will point me to the correct StringComparison value.&nbsp; Just to be explicit, I _never_ use the default methods for ToUpper, Equals, etc.&nbsp; When you leave out the StringComparison or other culture information, you&#8217;re more likely to introduce bugs simply because you haven&#8217;t been explicit about what kind of comparison you&#8217;d like to do, regardless whether the default implementation does what you&#8217;d want it to do.&nbsp; If you&#8217;re explicit, the next developer to look at that code will understand immediately what the intention of the comparison was instead of trying to figure out what kind of comparison it _should_ have been.
+
+### For further information
+
+* Consult [CLR via C#](http://www.amazon.com/CLR-via-Second-Pro-Developer/dp/0735621632/ref=pd_bbs_sr_1/002-0878740-0508014?ie=UTF8&s=books&qid=1178892880&sr=1-1)
+* [Encoding and Localization](http://msdn2.microsoft.com/en-us/library/h6270d0z.aspx) on MSDN
+* [StringComparison](http://msdn2.microsoft.com/en-us/library/system.stringcomparison.aspx) documentation
+* [String](http://msdn2.microsoft.com/en-us/library/system.string.aspx) documentation

@@ -52,7 +52,7 @@ Instead of passing it around constantly (whether it’s needed or not), we can i
   * HttpContextBase
   * ControllerContext
 
-The last one is a bit tricky, as a ControllerContext is built from a Controller, so we can only supply a Func<ControllerContext>, to be used later.&#160; It might seem like a stretch, but it can be a lot easier to deal with a lazy dependency than dragging around the controller context everywhere we go.
+The last one is a bit tricky, as a ControllerContext is built from a Controller, so we can only supply a Func&lt;ControllerContext&gt;, to be used later.&#160; It might seem like a stretch, but it can be a lot easier to deal with a lazy dependency than dragging around the controller context everywhere we go.
 
 So let’s look at how we’d create our controllers now:
 
@@ -82,7 +82,7 @@ So let’s look at how we’d create our controllers now:
 
 [](http://11011.net/software/vspaste)
 
-We first create a nested container from the container passed in to our controller factory.&#160; Next, we stick the nested container instance into the HttpContext items, as we’ll need to dispose the container when we release the controller later.&#160; We build up a Func<ControllerContext> that supplies the ControllerContext from what’s built up from the ControllerBase class.&#160; Because we don’t have a good way to override that piece, I left it alone.
+We first create a nested container from the container passed in to our controller factory.&#160; Next, we stick the nested container instance into the HttpContext items, as we’ll need to dispose the container when we release the controller later.&#160; We build up a Func&lt;ControllerContext&gt; that supplies the ControllerContext from what’s built up from the ControllerBase class.&#160; Because we don’t have a good way to override that piece, I left it alone.
 
 On the other side, we want to configure the ReleaseController method to dispose of our nested container:
 
@@ -161,6 +161,6 @@ Note that third item.&#160; Because I’ve configured both RequestContext and Ro
 
 Having these request items around is nice, especially if you want to do things like generate URLs based on the current request context and routes, but don’t want to pass around the helper objects everywhere.&#160; With a nested container, you can configure items in the container that are only resolved for that container instance, giving you the ability to depend on any one of the typical context objects created during a request.
 
-This is a bit more advanced usage of a container, and you can begin to see why we can’t use things like Common Service Locator in this instance.&#160; For a while, the differentiating factor in IoC containers was their registration abilities.&#160; These days, even object resolution is different among containers, with things like nested/child containers, instance swapping, auto-factories, Lazy<T> and Owned<T> support, Func<T> support and so on.
+This is a bit more advanced usage of a container, and you can begin to see why we can’t use things like Common Service Locator in this instance.&#160; For a while, the differentiating factor in IoC containers was their registration abilities.&#160; These days, even object resolution is different among containers, with things like nested/child containers, instance swapping, auto-factories, Lazy&lt;T&gt; and Owned&lt;T&gt; support, Func&lt;T&gt; support and so on.
 
 Next, we’ll look at some of the other items the Controller class new’s up and completely remove the service location/opaque dependencies inherent in the design of the ControllerBase class.

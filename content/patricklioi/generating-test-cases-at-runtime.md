@@ -20,7 +20,7 @@ Without a custom convention, Fixie fails to invoke the parameterized test:
 
 {{< gist 6894235 >}}
 
-Let&#8217;s define a custom convention which considers single-argument test methods. For a test method that takes in some type T, it will find all the static methods returning IEnumerable<T>, call them all, and pass in the many T objects into the test method one at a time:
+Let&#8217;s define a custom convention which considers single-argument test methods. For a test method that takes in some type T, it will find all the static methods returning IEnumerable&lt;T&gt;, call them all, and pass in the many T objects into the test method one at a time:
 
 {{< gist 6894324 >}}
 

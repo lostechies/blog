@@ -12,7 +12,7 @@ I ended my last post, [Generating Test Cases at Runtime](https://lostechies.com/
 
 ## Reproducing the Issue
 
-At the end of the last post, we had a working test class and a convention which could match up a static IEnumerable<T> generator with a test accepting a T. Each value yielded by the IEnumerable<T> would be passed to the test as a single pass-or-fail-result. It worked just fine for that example: TestWithNoParameters() was called once, and TestWithInterestingParameter(Person) was called once for every Person yielded by the static Person-generating methods.
+At the end of the last post, we had a working test class and a convention which could match up a static IEnumerable&lt;T&gt; generator with a test accepting a T. Each value yielded by the IEnumerable&lt;T&gt; would be passed to the test as a single pass-or-fail-result. It worked just fine for that example: TestWithNoParameters() was called once, and TestWithInterestingParameter(Person) was called once for every Person yielded by the static Person-generating methods.
 
 If we add a third test method, though, one whose incoming T type doesn&#8217;t happen to match any input-generating static methods, something weird happens:
 

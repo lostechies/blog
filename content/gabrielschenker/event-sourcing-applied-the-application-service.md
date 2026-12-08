@@ -44,7 +44,7 @@ Having this recurring pattern we can refactor our service a bit and introduce a 
 
 {{< gist 4f7acc3ff86572ada994 >}}
 
-As we can see the method expects the ID of the aggregate we are dealing with to be passed as a first parameter. The second argument is an action<T> where T is the type of the aggregate and in this case the LoanApplicationAggregate. Then the method uses the repository and the passed id to re-hydrate the aggregate. It then applies the action to the aggregate and finally uses the repository again to save the modified aggregate. This is simple right? And indeed it is. It always and always again positively surprises me how simple and elegant code is and looks who is based on sound (architectural) patterns!
+As we can see the method expects the ID of the aggregate we are dealing with to be passed as a first parameter. The second argument is an action&lt;T&gt; where T is the type of the aggregate and in this case the LoanApplicationAggregate. Then the method uses the repository and the passed id to re-hydrate the aggregate. It then applies the action to the aggregate and finally uses the repository again to save the modified aggregate. This is simple right? And indeed it is. It always and always again positively surprises me how simple and elegant code is and looks who is based on sound (architectural) patterns!
 
 Now we can refactor our service and it will look like this
 

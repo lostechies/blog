@@ -74,7 +74,7 @@ And my edit handler:
 
 {{< gist 7214283 >}}
 
-Queryable extensions project at the LINQ level, meaning it alters the actual query at the ORM layer (and eventually the SQL layer). I don’t return tracked entities, I project directly from SQL into a DTO. The Project().To<Foo> methods alter the expression tree created by IQueryable to include AutoMapper projections. Cool stuff!
+Queryable extensions project at the LINQ level, meaning it alters the actual query at the ORM layer (and eventually the SQL layer). I don’t return tracked entities, I project directly from SQL into a DTO. The Project().To&lt;Foo&gt; methods alter the expression tree created by IQueryable to include AutoMapper projections. Cool stuff!
 
 Our controller actions are now small, and somewhat uniform:
 

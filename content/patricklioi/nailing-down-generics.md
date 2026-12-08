@@ -55,7 +55,7 @@ Lets narrow things down, each time we want to call the method via reflection. _J
 
 {{< gist 7944850 >}}
 
-This time, thankfully, we get the same output as the original plain calls to GenericMethod<T>(T). As with the original example, we know _exactly which 3_ of the _infinite_ methods are being called.
+This time, thankfully, we get the same output as the original plain calls to GenericMethod&lt;T&gt;(T). As with the original example, we know _exactly which 3_ of the _infinite_ methods are being called.
 
 ## Generic Test Methods
 

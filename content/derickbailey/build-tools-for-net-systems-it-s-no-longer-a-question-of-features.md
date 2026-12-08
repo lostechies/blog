@@ -35,43 +35,30 @@ Nant was originally a copy of the Java Ant build tool but quickly took its own d
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">&lt;</span><span style="color: #800000">target</span> <span style="color: #ff0000">name</span><span style="color: #0000ff">="compile"</span><span style="color: #0000ff">&gt;</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>        <span style="color: #0000ff">&lt;</span><span style="color: #800000">echo</span> <span style="color: #ff0000">message</span><span style="color: #0000ff">="Build my solution!"</span> <span style="color: #0000ff">/&gt;</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>        <span style="color: #0000ff">&lt;</span><span style="color: #800000">msbuild</span> <span style="color: #ff0000">project</span><span style="color: #0000ff">="src/mysolution.sln"</span><span style="color: #0000ff">&gt;</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>               <span style="color: #0000ff">&lt;</span><span style="color: #800000">arg</span> <span style="color: #ff0000">value</span><span style="color: #0000ff">="/property:Configuration=release"</span> <span style="color: #0000ff">/&gt;</span>                                  </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>               <span style="color: #0000ff">&lt;</span><span style="color: #800000">arg</span> <span style="color: #ff0000">value</span><span style="color: #0000ff">="/t:Rebuild"</span> <span style="color: #0000ff">/&gt;</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>        <span style="color: #0000ff">&lt;/</span><span style="color: #800000">msbuild</span><span style="color: #0000ff">&gt;</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span> <span style="color: #0000ff">&lt;/</span><span style="color: #800000">target</span><span style="color: #0000ff">&gt;</span></pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -155,85 +142,58 @@ Nant was originally a copy of the Java Ant build tool but quickly took its own d
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">&lt;</span><span style="color: #800000">Project</span> <span style="color: #ff0000">DefaultTargets</span><span style="color: #0000ff">="Clean"</span> <span style="color: #ff0000">xmlns</span><span style="color: #0000ff">="http://schemas.microsoft.com/developer/msbuild/2003"</span> <span style="color: #ff0000">ToolsVersion</span><span style="color: #0000ff">="3.5"</span><span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span>   <span style="color: #0000ff">&lt;</span><span style="color: #800000">Import</span> <span style="color: #ff0000">Project</span><span style="color: #0000ff">="$(MSBuildExtensionsPath)MSBuildCommunityTasksMSBuild.Community.Tasks.Targets"</span><span style="color: #0000ff">/&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>  </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>   <span style="color: #0000ff">&lt;</span><span style="color: #800000">PropertyGroup</span><span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">&lt;</span><span style="color: #800000">ApplicationName</span><span style="color: #0000ff">&gt;</span>MySolutionApplicationName<span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">&lt;</span><span style="color: #800000">SolutionFile</span><span style="color: #0000ff">&gt;</span>..$(ApplicationName).slnSolutionFile<span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>   PropertyGroup<span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>   <span style="color: #0000ff">&lt;</span><span style="color: #800000">Target</span> <span style="color: #ff0000">Name</span><span style="color: #0000ff">="Clean"</span><span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>     <span style="color: #0000ff">&lt;</span><span style="color: #800000">MSBuild</span> <span style="color: #ff0000">Targets</span><span style="color: #0000ff">="Clean"</span> <span style="color: #ff0000">Projects</span><span style="color: #0000ff">="$(SolutionFile)"</span><span style="color: #0000ff">/&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>   Target<span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>   <span style="color: #0000ff">&lt;</span><span style="color: #800000">Target</span> <span style="color: #ff0000">Name</span><span style="color: #0000ff">="Build"</span> <span style="color: #ff0000">DependsOnTargets</span><span style="color: #0000ff">="Clean;"</span> <span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>     <span style="color: #0000ff">&lt;</span><span style="color: #800000">MSBuild</span> <span style="color: #ff0000">Targets</span><span style="color: #0000ff">="Rebuild"</span> <span style="color: #ff0000">Projects</span><span style="color: #0000ff">="$(SolutionFile)"</span> <span style="color: #ff0000">Properties</span><span style="color: #0000ff">="Configuration=Release;"</span> <span style="color: #0000ff">/&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>   Target<span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span> <span style="color: #0000ff">&lt;/</span><span style="color: #800000">Project</span><span style="color: #0000ff">&gt;</span></pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -268,55 +228,38 @@ Nant was originally a copy of the Java Ant build tool but quickly took its own d
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> task <span style="color: #0000ff">default</span> -depends Build</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span> task Build -depends Clean{</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>   msbuild <span style="color: #006080">"C:UsersAlanCodePowerShellpsakeHelloWorldHelloWorld.sln"</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span> task Clean {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span>   msbuild <span style="color: #006080">"C:UsersAlanCodePowerShellpsakeHelloWorldHelloWorld.sln"</span> /t:clean</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -359,31 +302,22 @@ Nant was originally a copy of the Java Ant build tool but quickly took its own d
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> task :<span style="color: #0000ff">default</span> <span style="color: #0000ff">do</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span>   msbuild = <span style="color: #006080">"C:/Windows/Microsoft.NET/Framework/v3.5/msbuild.exe"</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>   return_code = system <span style="color: #006080">"#{msbuild} src/example.sln /p:configuration=release /target:clean;build /asdfasdf"</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>   fail <span style="color: #006080">"msbuild failed!"</span> unless return_code == 0</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span> end</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -426,85 +360,58 @@ Nant was originally a copy of the Java Ant build tool but quickly took its own d
                         <div>
                           <div>
                             <pre><span style="color: #606060">   1:</span> require <span style="color: #006080">'albacore'</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   2:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   3:</span> task :<span style="color: #0000ff">default</span> =&gt; [:build, :unittests]</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   4:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   5:</span> msbuild :build <span style="color: #0000ff">do</span> |msb|</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   6:</span>   msb.solution = <span style="color: #006080">"src/example.sln"</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   7:</span>   msb.targets :clean, :build</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   8:</span>   msb.properties :configuration =&gt; :release</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   9:</span> end</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  10:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  11:</span> nunit :unittests <span style="color: #0000ff">do</span> |nunit|</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  12:</span>   nunit.path_to_command = <span style="color: #006080">"nunit/nunit-console.exe"</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  13:</span>   nunit.assemblies <span style="color: #006080">"src/tests/bin/release/tests.dll"</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  14:</span> end</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               
@@ -547,37 +454,26 @@ Nant was originally a copy of the Java Ant build tool but quickly took its own d
                               <div>
                                 <div>
                                   <pre><span style="color: #606060">   1:</span> target compile:</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   2:</span>   msbuild(file: <span style="color: #006080">"path/to/somefile.sln"</span>, configuration: <span style="color: #006080">"release"</span>)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   3:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   4:</span> target test:</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   5:</span>   test_assemblies = (<span style="color: #006080">"path/to/testassembly.dll"</span>, <span style="color: #006080">"path/to/AnotherTestAssembly.dll"</span>)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   6:</span>   nunit(assemblies: test_assemblies, toolpath: <span style="color: #006080">"path/to/nunit.console.exe"</span> })</pre>
-                                  
                                   <p>
                                     <!--CRLF--></div> </div> 
                                     
@@ -616,67 +512,46 @@ Nant was originally a copy of the Java Ant build tool but quickly took its own d
                                     <div>
                                       <div>
                                         <pre><span style="color: #606060">   1:</span> (* define test dlls *)</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   2:</span> let testDlls = !+ (testDir + <span style="color: #006080">@"/Test.*.dll"</span>) |&gt; Scan</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   3:</span>  </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   4:</span> Target? NUnitTest &lt;-</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   5:</span>     fun _ -&gt; </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   6:</span>         testDlls</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   7:</span>           |&gt; NUnit (fun p -&gt; </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   8:</span>                       {p with </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   9:</span>                          ToolPath = nunitPath; </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">  10:</span>                          DisableShadowCopy = <span style="color: #0000ff">true</span>; </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">  11:</span>                          OutputFile = testDir + <span style="color: #006080">"TestResults.xml"</span>})</pre>
-                                        
                                         <p>
                                           <!--CRLF--></div> </div> 
                                           

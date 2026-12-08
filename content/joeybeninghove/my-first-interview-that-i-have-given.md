@@ -15,7 +15,7 @@ Today I was asked to give&nbsp;a technical interview to a candidate which is kin
   
 of a new thing for me.&nbsp; He had already been screened on the &#8220;what&#8217;s an abstract
   
-class and how do you do <insert something here /> in ASP.NET&#8221; kind of
+class and how do you do &lt;insert something here /&gt; in ASP.NET&#8221; kind of
   
 questions.&nbsp; So I got to have fun and go through some more interesting
   

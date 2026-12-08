@@ -25,235 +25,158 @@ Below is a very verbose version of the test class using NUnit. The actual tests 
 <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
   <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">[TestFixture]</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> Tests</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">{</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">private</span> IEmailService emailService;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    [SetUp]</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetUp()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        emailService = MockRepository.GenerateMock&lt;IEmailService&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    [Test]</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Notify_should_contain_OrderNumber_and_CustomerNumber_if_Order_NeedsShippingQuote()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #0000ff">const</span> <span style="color: #0000ff">int</span> customerNumber = 1337;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #0000ff">const</span> <span style="color: #0000ff">int</span> orderNumber = 2401;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        var order = MockRepository.GenerateMock&lt;IOrder&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        order.Stub(x =&gt; x.OrderNumber).Return(orderNumber);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        order.Stub(x =&gt; x.CustomerNumber).Return(customerNumber);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        order.Stub(x =&gt; x.NeedsShippingQuote).Return(<span style="color: #0000ff">true</span>);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        var notifier = GetNotifier();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        notifier.Notify(order);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        emailService.AssertWasCalled(x =&gt; x.SendOrderReceived(</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            Arg&lt;<span style="color: #0000ff">string</span>&gt;.Is.Anything, </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            Arg&lt;<span style="color: #0000ff">string</span>&gt;.Matches(body =&gt; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">                body.Contains(<span style="color: #006080">"This order needs a shipping quote."</span>) &&</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">                body.Contains(customerNumber.ToString()) &&</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">                body.Contains(orderNumber.ToString())</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            )));</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">public</span> CustomerServiceNotifier GetNotifier()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #0000ff">return</span> <span style="color: #0000ff">new</span> CustomerServiceNotifier(emailService);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">}</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -272,157 +195,106 @@ Below is a very verbose version of the test class using NUnit. The actual tests 
       <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
         <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> CustomerServiceNotifier</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">{</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">private</span> <span style="color: #0000ff">readonly</span> IEmailService emailService;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">private</span> <span style="color: #0000ff">const</span> <span style="color: #0000ff">string</span> ORDER_NOTES_FORMAT = <span style="color: #006080">"{0}{1}"</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">private</span> <span style="color: #0000ff">const</span> <span style="color: #0000ff">string</span> SHIPPING_QUOTE_FORMAT = </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #006080">"&lt;br /&gt;This order needs a shipping quote:&lt;br /&gt;Order #: {0}&lt;br /&gt;Cust #:{1}"</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">public</span> CustomerServiceNotifier(IEmailService emailService)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #0000ff">this</span>.emailService = emailService;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Notify(IOrder order)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        var emailBuilder = <span style="color: #0000ff">new</span> StringBuilder();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #0000ff">if</span> (order.HasNotes)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            emailBuilder.AppendFormat(ORDER_NOTES_FORMAT, order.OrderNumber, order.OrderNotes);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #0000ff">if</span> (order.NeedsShippingQuote)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            emailBuilder.AppendFormat(SHIPPING_QUOTE_FORMAT, order.OrderNumber, order.CustomerNumber);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">&nbsp;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        <span style="color: #0000ff">if</span>(emailBuilder.Length &gt; 0)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            emailService.SendOrderReceived(order.EmailAddress, emailBuilder.ToString());</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">}</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -447,43 +319,30 @@ Below is a very verbose version of the test class using NUnit. The actual tests 
             <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
               <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">[SetUp]</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetUp()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">{</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    emailService = MockRepository.GenerateMock&lt;IEmailService&gt;();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    emailService.Stub(x =&gt; x.SendOrderReceived(<span style="color: #0000ff">null</span>, <span style="color: #0000ff">null</span>)).IgnoreArguments()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        .WhenCalled(x =&gt; Console.WriteLine(x.Arguments[1]));</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">}</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -524,43 +383,30 @@ Below is a very verbose version of the test class using NUnit. The actual tests 
                   <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
                     <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">scheduleResolver.Stub(x =&gt; x.GetCurrentSchedule(<span style="color: #0000ff">null</span>))</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">    .IgnoreArguments().WhenCalled(a =&gt;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            var fakeSchedule = MockRepository.GenerateMock&lt;ISchedule&gt;();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            fakeSchedule.Stub(x =&gt; x.IsValid((IClock) a.Arguments[0]));</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">            a.ReturnValue = fakeSchedule;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">        });</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         

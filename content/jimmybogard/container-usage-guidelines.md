@@ -55,7 +55,7 @@ Most containers allow defining the lifecycle of components, and StructureMap is 
 
 **√ DO** use the container to configure component lifecycle. 
 
-Avoid creating custom factories or builder methods for component lifecycles. Your custom factory for building a singleton component is probably broken, and lifecycles in containers have undergone extensive testing and usage over many years. Additionally, building factories solely for controlling lifecycles leaks implementation and environment concerns to services consuming lifecycle-controlled components. In the case where instantiation needs to be deferred or lifecycle needs to be explicitly managed (for example, instantiating in a using block), depending on a Func<IService> or an abstract factory is appropriate. 
+Avoid creating custom factories or builder methods for component lifecycles. Your custom factory for building a singleton component is probably broken, and lifecycles in containers have undergone extensive testing and usage over many years. Additionally, building factories solely for controlling lifecycles leaks implementation and environment concerns to services consuming lifecycle-controlled components. In the case where instantiation needs to be deferred or lifecycle needs to be explicitly managed (for example, instantiating in a using block), depending on a Func&lt;IService&gt; or an abstract factory is appropriate. 
 
 **√ CONSIDER** using child containers for per-request instances instead of HttpContext or similar scopes. 
 
@@ -77,7 +77,7 @@ Much of the negativity around DI containers arises from their encapsulation of b
 
 Large object graphs are difficult to understand, but easy to create with DI containers. Instead of a strict top-down design, identify cross-cutting concerns and build generic abstractions around them. Procedural code is perfectly acceptable, and many design patterns and refactoring techniques exist to address complicated procedural code. The behavioral design patterns can be especially helpful, combined with refactorings dealing with long/complicated code can be especially helpful. Starting with the [Transaction Script](http://martinfowler.com/eaaCatalog/transactionScript.html) pattern keeps the number of structures low until the code exhibits enough design smells to warrant refactoring. 
 
-**√ CONSIDER** building generic abstractions around concepts, such as IRequestHandler<T>, IValidator<T>. 
+**√ CONSIDER** building generic abstractions around concepts, such as IRequestHandler&lt;T&gt;, IValidator&lt;T&gt;. 
 
 When designs do become unwieldy, breaking down components into multiple services often leads to service-itis, where a system contains numerous services but each only used in one context or execution path. Instead, behavioral patterns such as the Mediator, Command, Chain of Responsibility and Strategy are especially helpful in creating abstractions around concepts. Common concepts include: 
 
@@ -132,7 +132,7 @@ When designs do become unwieldy, breaking down components into multiple services
                                 
                                 Web API creates a child container per request and caches this scoped container within the request message. If the framework does not provide a scoped instance, store the current container in an appropriately scoped object, such as HttpContext.Items for web requests. Occasionally, you might need to depend on a service but need to explicitly decouple or control its lifecycle. In those cases, containers support depending directly on a Func. 
                                 
-                                ****√ CONSIDER**** depending on a Func<IService> for late-bound services. 
+                                ****√ CONSIDER**** depending on a Func&lt;IService&gt; for late-bound services. 
                                 
                                 For cases where known types need to be resolved dynamically, instead of trying to build special caching/resolution services, you can instead depend on a constructor function in the form of a Func. This separates wiring of dependencies from instantiation, allowing client code to have explicit construction without depending directly on a container. 
                                 

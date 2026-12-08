@@ -20,32 +20,25 @@ After working on the [Ninject.RhinoMocks automocking container](https://lostechi
 
 &#160;
 
-### From “MockingKernel.Get<T>()” To “Get<T>()”
+### From “MockingKernel.Get&lt;T&gt;()” To “Get&lt;T&gt;()”
 
-I got tired of calling MockingKernel.Get<MyClass>() all over the place, so I created a helper method in my base ContextSpecification class called Get<T>(). This method does nothing more than forward calls to the MockingKernel.Get method, but it could easily be enhanced to do something more – like caching the object retrieved, so that the IoC container is not always resolving (even though it resolves to a singleton).
+I got tired of calling MockingKernel.Get&lt;MyClass&gt;() all over the place, so I created a helper method in my base ContextSpecification class called Get&lt;T&gt;(). This method does nothing more than forward calls to the MockingKernel.Get method, but it could easily be enhanced to do something more – like caching the object retrieved, so that the IoC container is not always resolving (even though it resolves to a singleton).
 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">protected</span> T Get&lt;T&gt;()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">return</span> MockingKernel.Get&lt;T&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -56,31 +49,22 @@ I got tired of calling MockingKernel.Get<MyClass>() all over the place, so I cre
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> [Test]</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_that_thing()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     MockingKernel.Get&lt;IMyView&gt;().AssertWasCalled(v =&gt; v.ThatThing());</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -91,31 +75,22 @@ I got tired of calling MockingKernel.Get<MyClass>() all over the place, so I cre
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> [Test]</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_that_thing()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>     Get&lt;IMyView&gt;().AssertWasCalled(v =&gt; v.ThatThing());</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -138,67 +113,46 @@ I got tired of calling MockingKernel.Get<MyClass>() all over the place, so I cre
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">protected</span> <span style="color: #0000ff">void</span> AssertWasCalled&lt;T&gt;(Action&lt;T&gt; action)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span> {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>     T mock = Get&lt;T&gt;();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>     mock.AssertWasCalled(action);</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span> }</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   6:</span>     </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   7:</span> <span style="color: #0000ff">protected</span> <span style="color: #0000ff">void</span> AssertWasCalled&lt;T&gt;(Action&lt;T&gt; action, Action&lt;IMethodOptions&lt;<span style="color: #0000ff">object</span>&gt;&gt; methodOptions)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   8:</span> {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   9:</span>     T mock = Get&lt;T&gt;();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  10:</span>     mock.AssertWasCalled(action, methodOptions);</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  11:</span> }</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -209,67 +163,46 @@ I got tired of calling MockingKernel.Get<MyClass>() all over the place, so I cre
                         <div>
                           <div>
                             <pre><span style="color: #606060">   1:</span> [Test]</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_that_thing()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   3:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   4:</span>     AssertWasCalled&lt;IMyView&gt;(v =&gt; v.ThatThing());</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   5:</span> }</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   6:</span>&#160; </pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   7:</span> [Test]</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   8:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_the_other_thing_twice()</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   9:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  10:</span>     AssertWasCalled&lt;IMyView&gt;(v =&gt; v.TheOtherThing(), mo =&gt; mo.Repeat.Twice());</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">  11:</span> }</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               
@@ -293,157 +226,106 @@ I got tired of calling MockingKernel.Get<MyClass>() all over the place, so I cre
                             <div>
                               <div>
                                 <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> when_doing_something_with_that_thing : ContextSpecification</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   2:</span> {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">protected</span> MyPresenter SUT;</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   4:</span>     </pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> EstablishContext()</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   6:</span>     {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   7:</span>         SUT = Get&lt;MyPresenter&gt;();</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   8:</span>     }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">   9:</span>     </pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> When()</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  11:</span>     {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  12:</span>         SUT.DoSomething();</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  13:</span>     }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  14:</span>     </pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  15:</span>     [Test]</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_that_thing()</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  17:</span>     {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  18:</span>         AssertWasCalled&lt;IMyView&gt;(v =&gt; v.ThatThing());</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  19:</span>     }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  20:</span>&#160; </pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  21:</span>     [Test]</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  22:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> it_should_do_the_other_thing_twice()</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  23:</span>     {</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  24:</span>         AssertWasCalled&lt;IMyView&gt;(v =&gt; v.TheOtherThing(), mo =&gt; mo.Repeat.Twice());</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  25:</span>     }</pre>
-                                
                                 <p>
                                   <!--CRLF-->
                                 </p>
-                                
                                 <pre><span style="color: #606060">  26:</span> }</pre>
-                                
                                 <p>
                                   <!--CRLF--></div> </div> 
                                   

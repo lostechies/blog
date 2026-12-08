@@ -12,7 +12,7 @@ One of the design goals I had in mind with MediatR was to limit the 3rd party de
 
 {{< gist 04345b1e8bed22513107 >}}
 
-But that wasn’t quite enough. I also wanted to support child/nested containers, which meant I didn’t want a single instance of the IServiceLocator. Typically, when you want a component’s lifetime decided by a consumer, you depend on Func<Foo>. It turns out though that CSL already defines a delegate to provide a service locator, aptly named ServiceLocatorProvider:
+But that wasn’t quite enough. I also wanted to support child/nested containers, which meant I didn’t want a single instance of the IServiceLocator. Typically, when you want a component’s lifetime decided by a consumer, you depend on Func&lt;Foo&gt;. It turns out though that CSL already defines a delegate to provide a service locator, aptly named ServiceLocatorProvider:
 
 {{< gist bc71ea350f0ddf176cbf >}}
 

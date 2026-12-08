@@ -15,7 +15,7 @@ If you already know the answer, then why hadn&#8217;t you told me? Could&#8217;v
 
 ## First, a story
 
-I had the opportunity to contribute to the [HtmlTags](https://github.com/DarthFubuMVC/htmltags) open-source project<super>[1](#footnote1)</super>. They needed some unit test coverage, and I <3 unit testing and wanted to try my hand at contributing to open-source software. As I got my bearings, I got more confident and started to reach beyond the unit test project into refactoring the application code.
+I had the opportunity to contribute to the [HtmlTags](https://github.com/DarthFubuMVC/htmltags) open-source project&lt;super&gt;[1](#footnote1)&lt;/super&gt;. They needed some unit test coverage, and I <3 unit testing and wanted to try my hand at contributing to open-source software. As I got my bearings, I got more confident and started to reach beyond the unit test project into refactoring the application code.
 
 That&#8217;s when I [found the AddStyle and AddJavaScript methods](https://github.com/scichelli/htmltags/commit/f8103728490297bec21d8ccc0e27d890ad39ec98). Their friends returned an HtmlTag, but they returned void. They would be easier to test if they returned an HtmlTag, but that&#8217;s not a good justification for changing a method. But they would be more _consistent_ if they behaved like their neighbors, and that is a sufficient justification to consider it.
 
@@ -117,5 +117,5 @@ The MissingMethodException indicates that ConsoleMessager, when looking within t
 No one raked me over the coals&mdash;in fact, my intro-to-OSS experience was thoroughly positive, and I can&#8217;t wait to do more&mdash;but I know I caused some time-consuming inconvenience to my fellow devs. I have now learned that [Binary Compatibility is not the same as Source Compatibility](http://blogs.msdn.com/b/jmstall/archive/2008/03/10/binary-vs-source-compatibility.aspx). Conflating the two is like saying, &#8220;Works on _my_ machine.&#8221; I hope this write-up can help you avoid a similar goof.
 
 <p style="font-size:.8em; border-top: 1px solid #ccc">
-  <a name="footnote1"></a><super>1</super> The nice thing about open-source projects is that everyone has the opportunity to contribute. But I had the especially good fortune to have willing help from <a href="https://lostechies.com/joshuaflanagan/">Josh Flanagan</a> in finding my way through my first OSS pull request.
+  <a name="footnote1"></a>&lt;super&gt;1&lt;/super&gt; The nice thing about open-source projects is that everyone has the opportunity to contribute. But I had the especially good fortune to have willing help from <a href="https://lostechies.com/joshuaflanagan/">Josh Flanagan</a> in finding my way through my first OSS pull request.
 </p>

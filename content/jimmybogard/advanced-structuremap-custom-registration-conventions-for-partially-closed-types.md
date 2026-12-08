@@ -84,7 +84,7 @@ Now I only need to define a generic handler for this command:
 
 [](http://11011.net/software/vspaste)
 
-Up to this point, I’ve shown nothing new that I didn’t already have in that previous open generics post.&#160; The trick now is to hook up the right handler to the right message.&#160; In the [last StructureMap post](https://lostechies.com/blogs/jimmy_bogard/archive/2009/12/17/advanced-structuremap-connecting-implementations-to-open-generic-types.aspx), I showed how to hook up IHandler<T> to the concrete implementation.&#160; But in this case, I don’t have a concrete implementation.&#160; I will request an IHandler<DeleteEntityCommand<Customer>> or Order or whatever, and I need to wire up a new concrete type, DeleteEntityCommandHandler<Customer> (or Order or whatever).
+Up to this point, I’ve shown nothing new that I didn’t already have in that previous open generics post.&#160; The trick now is to hook up the right handler to the right message.&#160; In the [last StructureMap post](https://lostechies.com/blogs/jimmy_bogard/archive/2009/12/17/advanced-structuremap-connecting-implementations-to-open-generic-types.aspx), I showed how to hook up IHandler&lt;T&gt; to the concrete implementation.&#160; But in this case, I don’t have a concrete implementation.&#160; I will request an IHandler<DeleteEntityCommand&lt;Customer&gt;> or Order or whatever, and I need to wire up a new concrete type, DeleteEntityCommandHandler&lt;Customer&gt; (or Order or whatever).
 
 Because I have the issue where I don’t know the concrete type until it’s requested, I need to tell my IoC Container of choice (StructureMap) how to handle these requests.
 
@@ -130,7 +130,7 @@ Basically, we want to look for all subclasses of Entity, and register the delete
 
 [](http://11011.net/software/vspaste)
 
-First, I create some static members for all the open generic types I care about.&#160; Notably, the open command type, the open handler interface type, and the open command handler type.&#160; What I want to do is hook up all requests for IHandler<DeleteEntityCommand<Foo>> to the closed type DeleteEntityCommandHandler<Foo>.&#160; In the Process method, I look for all non-abstract subclasses of Entity, and close all the open types.&#160; Finally, I instruct StructureMap to wire up the closed interface (IHandler<>) to the closed implementation (DeleteEntityCommandHandler<>).
+First, I create some static members for all the open generic types I care about.&#160; Notably, the open command type, the open handler interface type, and the open command handler type.&#160; What I want to do is hook up all requests for IHandler<DeleteEntityCommand&lt;Foo&gt;> to the closed type DeleteEntityCommandHandler&lt;Foo&gt;.&#160; In the Process method, I look for all non-abstract subclasses of Entity, and close all the open types.&#160; Finally, I instruct StructureMap to wire up the closed interface (IHandler<>) to the closed implementation (DeleteEntityCommandHandler<>).
 
 ### Hooking up our custom registration convention
 

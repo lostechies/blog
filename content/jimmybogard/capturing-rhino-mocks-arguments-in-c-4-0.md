@@ -109,7 +109,7 @@ The CaptureMethod is an extension method that begins a chain for me to start cap
 
 [](http://11011.net/software/vspaste)
 
-I have to return a CaptureExpression<T> as a trick so that I don’t have to specify the stub’s type in my test.&#160; My CaptureExpression<T> then lets me capture the args:
+I have to return a CaptureExpression&lt;T&gt; as a trick so that I don’t have to specify the stub’s type in my test.&#160; My CaptureExpression&lt;T&gt; then lets me capture the args:
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">CaptureExpression</span>&lt;T&gt;
     <span style="color: blue">where </span>T : <span style="color: blue">class

@@ -17,7 +17,7 @@ I&#8217;ve been cranking out features and capabilities on [**SignalLeaf**](http:
 
 ## Basic File Info With The File API
 
-Most of the file information that I need can be gathered with the [HTML File API](http://www.w3.org/TR/FileAPI/). File name, size and content type, for example, can be pulled from this easily. The only thing you need is a <file> input element and a little bit of JavaScript (jQuery in this case).
+Most of the file information that I need can be gathered with the [HTML File API](http://www.w3.org/TR/FileAPI/). File name, size and content type, for example, can be pulled from this easily. The only thing you need is a &lt;file&gt; input element and a little bit of JavaScript (jQuery in this case).
 
 {{< gist 6670383 "fileInfo.html" >}}
 

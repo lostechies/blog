@@ -158,7 +158,7 @@ this basically tells the bootstrapper to scan the registry for a Version key in 
 
 > <font face="Courier New">HKLMSOFTWAREMicrosoftNET Framework SetupNDPv3.5</font>
 
-If we do not find this key we assume that .NET framework 3.5.1 is not installed and we want to download it from the internet. We put the following <downloaddialog> node inside our <component> node
+If we do not find this key we assume that .NET framework 3.5.1 is not installed and we want to download it from the internet. We put the following &lt;downloaddialog&gt; node inside our &lt;component&gt; node
 
 <pre><span class="kwrd">&lt;</span><span class="html">downloaddialog</span> <span class="attr">dialog_caption</span><span class="kwrd">=".NET Runtime 3.5 SP1 - Download Components"</span> 
                 <span class="attr">dialog_message</span><span class="kwrd">="Press 'Start' to download the .NET Runtime 3.5 SP1"</span> 
@@ -228,7 +228,7 @@ margin: 0em;
   
 .csharpcode .lnum { color: #606060; }
 
-The important part here is the attribute sourceurl of the <download> node which should point to the correct url. This could be a location on our own server which contains the .NET framework but it is preferable to download it directly from Microsoft. The correct address can be found out by trying to manually download the said component and copying the url from the browser.
+The important part here is the attribute sourceurl of the &lt;download&gt; node which should point to the correct url. This could be a location on our own server which contains the .NET framework but it is preferable to download it directly from Microsoft. The correct address can be found out by trying to manually download the said component and copying the url from the browser.
 
 ## Creating the bootstrapper
 

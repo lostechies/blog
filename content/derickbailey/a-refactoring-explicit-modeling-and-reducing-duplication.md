@@ -19,103 +19,70 @@ Here’s a mock-up of what the original code he showed me looked like:
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> Result DoStuff(Something something, Whatever whatever, WhoCares whocares, DoesntMatter doesntMatter)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     Result result;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">if</span> ((result = GuardClause1(something) != <span style="color: #0000ff">null</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>         <span style="color: #0000ff">return</span> result;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>         </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>     <span style="color: #0000ff">if</span> ((result = GuardClause2(whatever) != <span style="color: #0000ff">null</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>         <span style="color: #0000ff">return</span> result;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">if</span> ((result = Step1(whoCares) != <span style="color: #0000ff">null</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>         <span style="color: #0000ff">return</span> result;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>     result = Step2(doesntMatter);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">return</span> result;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -157,121 +124,82 @@ Here’s a mock-up of what the original code he showed me looked like:
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> Result DoStuff(Something something, Whatever whatever, WhoCares whocares, DoesntMatter doesntMatter)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     Result result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>     result = GuardClause1(something);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">if</span> (result.Status == ResultStatus.Error)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>         <span style="color: #0000ff">return</span> result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>         </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>     result = GuardClause2(whatever);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">if</span> (result.Status == ResultStatus.Error)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>         <span style="color: #0000ff">return</span> result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>     result = Step1(whoCares);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>     <span style="color: #0000ff">if</span> (result.Status == ResultStatus.Error)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span>         <span style="color: #0000ff">return</span> result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  16:</span>         </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  17:</span>     result = Step2(doesntMatter);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  18:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  19:</span>     <span style="color: #0000ff">return</span> result;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  20:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -294,103 +222,70 @@ Here’s a mock-up of what the original code he showed me looked like:
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> Result DoStuff(Something something, Whatever whatever, WhoCares whocares, DoesntMatter doesntMatter)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>     Result result;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>     </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>     result = ProcessStep(() =&gt; GuardClause1(something));</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">if</span> (result.Status == ResultStatus.Error)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span>         <span style="color: #0000ff">return</span> result;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span>         </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span>     <span style="color: #008000">// ... other steps here</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  10:</span>         </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">return</span> result;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  12:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  13:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  14:</span> <span style="color: #0000ff">public</span> Result ProcessStep(Func&lt;Result&gt; step)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  15:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">return</span> step();    </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  17:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -401,67 +296,46 @@ Here’s a mock-up of what the original code he showed me looked like:
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> Result ProcessSteps(param func&lt;Result&gt;[] steps)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span> {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>     Result result = <span style="color: #0000ff">null</span>;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">foreach</span>(step <span style="color: #0000ff">in</span> steps)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span>     {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   6:</span>         result = step();</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   7:</span>         <span style="color: #0000ff">if</span> (result.Status == ResultStatus.Error)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   8:</span>             <span style="color: #0000ff">return</span> result;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   9:</span>     }    </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">return</span> result;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">  11:</span> }</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -472,55 +346,38 @@ Here’s a mock-up of what the original code he showed me looked like:
                         <div>
                           <div>
                             <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> Result DoStuff(Something something, Whatever whatever, WhoCares whocares, DoesntMatter doesntMatter)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   2:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">return</span> ProcessSteps(</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   4:</span>         () =&gt; GuardClause1(something),</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   5:</span>         () =&gt; GuardClause2(whatever),</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   6:</span>         () =&gt; Step1(whoCares),</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   7:</span>         () =&gt; Step2(doesntMatter)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   8:</span>     );</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   9:</span> }</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               
@@ -543,73 +400,50 @@ Here’s a mock-up of what the original code he showed me looked like:
                               <div>
                                 <div>
                                   <pre><span style="color: #606060">   1:</span> Result ProcessSteps(param func&lt;Result&gt;[] steps)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   2:</span> {</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   3:</span>     Result result = <span style="color: #0000ff">null</span>;</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">foreach</span>(step <span style="color: #0000ff">in</span> steps)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   5:</span>     {</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   6:</span>         result = step();</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   7:</span>         <span style="color: #0000ff">if</span> (result.Status == ResultStatus.Error)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   8:</span>             <span style="color: #0000ff">break</span>;</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   9:</span>     }    </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">return</span> result;</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  11:</span> }</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  12:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF--></div> </div> 
                                     

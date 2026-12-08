@@ -29,11 +29,11 @@ In my solution, I was already using the code-based mapping in NHibernate, making
 Migrating my class mappings and usage was mainly an exercise in regular expressions. One of the reasons why I’m never too worried about switching out infrastructure components who have large feature parity is you find that the differences are mainly API differences, and those are easy to switch out. I don’t like abstracting my ORM, that’s largely a waste of time, and yet it still only took me in a code base of around 60-70 entities about a day to get a compiling solution. I did replacements of:
 
   * ISession –> DbContext
-  * session.QueryOver<T> –> dbContext.Set<T>
-  * session.Query<T> –> dbContext.Set<T>
-  * Query<T>.Fetch() –> Set<T>.Include()
+  * session.QueryOver&lt;T&gt; –> dbContext.Set&lt;T&gt;
+  * session.Query&lt;T&gt; –> dbContext.Set&lt;T&gt;
+  * Query&lt;T&gt;.Fetch() –> Set&lt;T&gt;.Include()
   * session.CreateSQLQuery –> dbContext.Database.SqlQuery
-  * ClassMapping<T> –> EntityTypeConfiguration<T>
+  * ClassMapping&lt;T&gt; –> EntityTypeConfiguration&lt;T&gt;
   * etc
 
 If you can write decent regular expressions including substitutions, you can perform 90% of the migration just by simple “Find and Replace” across the entire solution. And after 3 days, the entire solution was migrated from NHibernate to EF6.

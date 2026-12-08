@@ -48,7 +48,7 @@ The IProjectionExpression objects lets me then specify a model to project to:
     <span style="color: #2b91af">IQueryable</span>&lt;TResult&gt; To&lt;TResult&gt;();
 }</pre>
 
-The idea being that I’ll be able to Project().To<MyDto>().&#160; I couldn’t do the projection in one fell swoop with Project<MyDto>().&#160; Generic type parameter inference doesn’t let you do partial parameter inference, so this chaining lets me get away with not having to redundantly specify the original type.&#160; The ProjectionExpression implementation then builds out our expression tree dynamically:
+The idea being that I’ll be able to Project().To&lt;MyDto&gt;().&#160; I couldn’t do the projection in one fell swoop with Project&lt;MyDto&gt;().&#160; Generic type parameter inference doesn’t let you do partial parameter inference, so this chaining lets me get away with not having to redundantly specify the original type.&#160; The ProjectionExpression implementation then builds out our expression tree dynamically:
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">ProjectionExpression</span>&lt;TSource&gt;
     : <span style="color: #2b91af">IProjectionExpression

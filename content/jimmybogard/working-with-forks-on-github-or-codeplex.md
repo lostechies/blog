@@ -64,15 +64,17 @@ git push origin</pre>
 
 This workflow:
 
-  1. Fetches all upstream commits 
-      * Merges our local branches (as fast-forward merges) to the upstream&#8217;s repository&#8217;s versions 
-          * Synchronizes our fork with upstream changes by pushing our local repository up.</ol> 
-        It’s a little weird that we have to work with our local repository to synchronize our fork with the upstream repository, but that’s just because it would be a little hard to try and do that directly in GitHub.
-        
-        The \*first\* thing you should do after forking a project and cloning that fork locally is add that “upstream” remote. It’s just much, much easier to have it set up early and get into the flow of fetch, merge, push for incorporating upstream changes.
-        
-        To review, working with forks on GitHub and CodePlex is easy if we do two things:
-        
-          * Create an “upstream” remote to represent the repository our fork originated from 
-              * Always work in named local and remote branches for any commits we do in our fork</ul> 
-            For more info, check out [GitHub’s help pages](http://help.github.com/).
+1. Fetches all upstream commits 
+2. Merges our local branches (as fast-forward merges) to the upstream&#8217;s repository&#8217;s versions 
+3. Synchronizes our fork with upstream changes by pushing our local repository up.
+
+It’s a little weird that we have to work with our local repository to synchronize our fork with the upstream repository, but that’s just because it would be a little hard to try and do that directly in GitHub.
+
+The \*first\* thing you should do after forking a project and cloning that fork locally is add that “upstream” remote. It’s just much, much easier to have it set up early and get into the flow of fetch, merge, push for incorporating upstream changes.
+
+To review, working with forks on GitHub and CodePlex is easy if we do two things:
+
+* Create an “upstream” remote to represent the repository our fork originated from 
+* Always work in named local and remote branches for any commits we do in our fork
+
+For more info, check out [GitHub’s help pages](http://help.github.com/).

@@ -13,7 +13,7 @@ This is mostly a rant, so feel free to skip this one.&nbsp; Really.
 
 (Most folks are probably already enjoying the holiday weekend anyways&#8230;)
 
-<rant>
+&lt;rant&gt;
 
 I&#8217;ve recently started a new project on which I have to use the [dreaded VS Testing framework](http://joeydotnet.com/blog/archive/2006/12/25/15.aspx) again, or as I call it, the &#8220;Microsoft&nbsp;Visual Studio&nbsp;Enterprise Unit Testing Framework, um, Block&#8221;.&nbsp; Gotta have that word &#8220;enterprise&#8221; and &#8220;block&#8221; in there somewhere, right?&nbsp; 😛
 
@@ -25,7 +25,7 @@ This, along with the [ExpectedException debacle](http://weblogs.asp.net/rosherov
 
 Guess that&#8217;s what happens when you re-invent only 95% of NUnit.&nbsp; :O
 
-</rant>
+&lt;/rant&gt;
 
 Ok, \*now\* I can start the weekend.&nbsp; 🙂&nbsp; And, if you made it this far, you have a good weekend as well!&nbsp; 
 

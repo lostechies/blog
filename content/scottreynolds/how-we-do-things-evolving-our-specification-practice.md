@@ -59,7 +59,7 @@ There is no substitute for a certain amount of domain expertise being resident i
 
 Lean has a concept of the [gemba attitude](http://en.wikipedia.org/wiki/Gemba) and [genchi genbutsu](http://en.wikipedia.org/wiki/Genchi_Genbutsu), essentially, being in the place where the action happens. Developers and business analysts have to work with the domain experts, in the place where the work happens, and observe the true workflows in place before hoping to design a system to support them. You cannot get this information from sit down meetings and emails with domain experts. You must go and see for yourself, or you will miss things.
 
-In the next post we will talk specifically about the tools and techniques we use to specify work, and how we combine them to form complete pictures of a system (spoiler alert: it ain&#8217;t just stories).</div> 
+In the next post we will talk specifically about the tools and techniques we use to specify work, and how we combine them to form complete pictures of a system (spoiler alert: it ain&#8217;t just stories). 
 
 <!-- Technorati Tags Start -->
 

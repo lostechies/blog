@@ -18,7 +18,7 @@ One pattern we’re starting to see more and more is the idea of connecting mess
 
 [](http://11011.net/software/vspaste)
 
-Now, if we weren’t doing IoC, and we needed a specific FooService for some type T, we’d have to know which type to get.&#160; But you might start to see situations where you need an IFooService<T>, but you don’t really care about the T specifically:
+Now, if we weren’t doing IoC, and we needed a specific FooService for some type T, we’d have to know which type to get.&#160; But you might start to see situations where you need an IFooService&lt;T&gt;, but you don’t really care about the T specifically:
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">SomethingThatUsesFoo</span>&lt;T&gt;
 {
@@ -63,7 +63,7 @@ Now the trick is, how do we instruct our Inversion of Control container to locat
 
 ### Configuring StructureMap
 
-Because we’re using StructureMap, we’ll be using a custom Registry to do our configuration.&#160; To connect implementations, we want to make sure that any time we ask StructureMap for an IHandler<T>, it finds the concrete type of handler T.&#160; In the above example, our common message routing code will ask for an IHandler<OrderCanceledMessage>, and the type located needs to be OrderCanceledEvent, because OrderCanceledEvent implements the IHandler<OrderCanceledMessage>.
+Because we’re using StructureMap, we’ll be using a custom Registry to do our configuration.&#160; To connect implementations, we want to make sure that any time we ask StructureMap for an IHandler&lt;T&gt;, it finds the concrete type of handler T.&#160; In the above example, our common message routing code will ask for an IHandler&lt;OrderCanceledMessage&gt;, and the type located needs to be OrderCanceledEvent, because OrderCanceledEvent implements the IHandler&lt;OrderCanceledMessage&gt;.
 
 Our Registry winds up being very simple:
 
@@ -82,7 +82,7 @@ Our Registry winds up being very simple:
 
 [](http://11011.net/software/vspaste)
 
-To connect implementations to our open generic type of IHandler<T>, we use the ConnectImplementationsToTypesClosing method.&#160; The other two are just directions telling StructureMap where to look for my handlers.&#160; Typically, my registration code lives in the same assembly as the actual interfaces I’m registering, but you can also register by name.
+To connect implementations to our open generic type of IHandler&lt;T&gt;, we use the ConnectImplementationsToTypesClosing method.&#160; The other two are just directions telling StructureMap where to look for my handlers.&#160; Typically, my registration code lives in the same assembly as the actual interfaces I’m registering, but you can also register by name.
 
 But that’s it!&#160; Very simple, one line to connect all of the handlers to their implementations.&#160; I can verify this with a simple test:
 
@@ -111,6 +111,6 @@ This test passes, and all is well in IoC land.
 
 At some point, users of IoC learn to stop caring and love the <strike>bomb</strike> container.&#160; In our system, we have no less than _ten_ usages of this method, meaning we have refactored a lot of common plumbing and coordinators into our infrastructure layer.&#160; We can easily add new handlers, mappers, repositories, providers, commands, builders, invokers, etc., all with one line of configuration for each open type (NOT one per derived type/implementation).&#160; It certainly opens the doors to new possibilities of separation of concerns between different pieces, we just happen to lean on the type system to route our information around.
 
-Something to note here is that at no time did I need to describe the implementors.&#160; StructureMap’s scanner merely found implementations of types closing IHandler<T>, and connected that concrete type to the requested type of IHandler<SpecificType>.&#160; I’ve taken a look at the other containers, and frankly, I haven’t found any that match this level of simplicity in configuration.&#160; But I’m not an expert on the other containers, so I’d love to be proven wrong!
+Something to note here is that at no time did I need to describe the implementors.&#160; StructureMap’s scanner merely found implementations of types closing IHandler&lt;T&gt;, and connected that concrete type to the requested type of IHandler&lt;SpecificType&gt;.&#160; I’ve taken a look at the other containers, and frankly, I haven’t found any that match this level of simplicity in configuration.&#160; But I’m not an expert on the other containers, so I’d love to be proven wrong!
 
 Regardless, I absolutely love this pattern of usage in IoC.&#160; It promotes a level of SOLID design that’s pretty tough to beat.&#160; When folks talk about IoC only being useful in large or complex projects, I just don’t understand it.&#160; Usages like this give me Separation of Concerns from the get-go, at almost zero cost.&#160; If only [other frameworks](http://www.asp.net/mvc/) were [built with this in mind](http://code.google.com/p/fubumvc/)…

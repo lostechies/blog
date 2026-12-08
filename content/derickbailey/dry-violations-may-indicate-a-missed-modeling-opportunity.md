@@ -29,73 +29,50 @@ This is a simplified implementation of the process, but reflects my code very ac
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">private</span> <span style="color: #0000ff">void</span> AssetTypeSelected(Lookup assetTypeLookup)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     AssetType assetType = <span style="color: #0000ff">null</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">if</span> (assetTypeLookup.Value != selectOne.Value)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>         assetType = assetTypeRepository.GetById(assetTypeLookup.Value);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>         var productCodes = productCodeRepository.GetByAssetType(assetType);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>         <span style="color: #0000ff">if</span> (productCodes.Count == 1)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>           appController.Raise(<span style="color: #0000ff">new</span> AssetClassified(productCodes[0]));</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     appController.Raise(<span style="color: #0000ff">new</span> AssetClassified(assetType));</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -122,115 +99,78 @@ This is a simplified implementation of the process, but reflects my code very ac
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">private</span> <span style="color: #0000ff">void</span> AssetTypeSelected(Lookup assetTypeLookup)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     AssetType assetType = <span style="color: #0000ff">null</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     AssetClassified assetClassified = <span style="color: #0000ff">null</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">if</span> (assetTypeLookup.Value != selectOne.Value)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>         assetType = assetTypeRepository.GetById(assetTypeLookup.Value);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>         assetClassified = <span style="color: #0000ff">new</span> AssetClassified(assetType);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>         var productCodes = productCodeRepository.GetByAssetType(assetType);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>         <span style="color: #0000ff">if</span> (productCodes.Count == 1)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>           assetClassified = <span style="color: #0000ff">new</span> AssetClassified(productCodes[0]);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>     <span style="color: #0000ff">else</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  16:</span>         assetClassified = <span style="color: #0000ff">new</span> AssetClassified(assetType);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  17:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  18:</span>     appController.Raise(assetClassified);    </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  19:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -262,121 +202,82 @@ This is a simplified implementation of the process, but reflects my code very ac
           <div>
             <div>
               <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">private</span> <span style="color: #0000ff">void</span> AssetTypeSelected(Lookup assetTypeLookup)</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   2:</span> {</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">if</span> (assetTypeLookup.Value != selectOne.Value)</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   4:</span>     {</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   5:</span>         AssetClassified assetClassified = <span style="color: #0000ff">null</span>;</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   6:</span>         </pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   7:</span>         var assetType = assetTypeRepository.GetById(assetTypeLookup.Value);</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   8:</span>         assetClassified = <span style="color: #0000ff">new</span> AssetClassified(assetType);</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   9:</span>&#160; </pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  10:</span>         var productCodes = productCodeRepository.GetByAssetType(assetType);</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  11:</span>         <span style="color: #0000ff">if</span> (productCodes.Count == 1)</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  12:</span>           assetClassified = <span style="color: #0000ff">new</span> AssetClassified(productCodes[0]);</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  13:</span>           </pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  14:</span>         appController.Raise(assetClassified);</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  15:</span>     }</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">else</span></pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  17:</span>     {</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  18:</span>         appController.Raise(<span style="color: #0000ff">new</span> AssetDeclassified());</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  19:</span>     }</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">  20:</span> }</pre>
-              
               <p>
                 <!--CRLF--></div> </div> 
                 

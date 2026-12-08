@@ -15,7 +15,7 @@ Yesterday I put together a simple POC app for my team lead who needed to see [Sp
 
 I had a very basic scenario I focused on; adding and retrieving employees with a first and last name.&nbsp; I started out with a basic web app, service and repository.&nbsp; I just created a simple EmployeeService class that took in an implementation of IEmployeeRepository via its constructor.&nbsp; I ended up creating 4 different implementations of an IEmployeeRepository, for testing out different scenarios and used Spring.NET to inject the appropriate one into my service.&nbsp; 
 
-I started out with no help from Spring.NET or NHibernate regarding repositories&nbsp;and just created a simple in-memory repository implementation which just stored the data in a private IList<T>.&nbsp; Simple stuff.&nbsp; But I didn&#8217;t want to really jump to a full blown SQL Server 2005 repository just yet.&nbsp; I wanted something a bit more portable, but still with the ability to store the data in a relational database.
+I started out with no help from Spring.NET or NHibernate regarding repositories&nbsp;and just created a simple in-memory repository implementation which just stored the data in a private IList&lt;T&gt;.&nbsp; Simple stuff.&nbsp; But I didn&#8217;t want to really jump to a full blown SQL Server 2005 repository just yet.&nbsp; I wanted something a bit more portable, but still with the ability to store the data in a relational database.
 
 #### In&nbsp;Comes SQL Server CE
 

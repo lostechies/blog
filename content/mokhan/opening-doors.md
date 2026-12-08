@@ -14,7 +14,7 @@ aliases: "/blogs/mokhan/archive/2008/11/04/opening-doors.aspx/"
 
 _"&#8230; Can you talk about the Application Context and IKey stuff a little in a future post?"_
 
-The IKey<T> interface defines a contract for different keys that are put into a dictionary. It depends on the implementation of the key to know how to parse its value out of the dictionary.
+The IKey&lt;T&gt; interface defines a contract for different keys that are put into a dictionary. It depends on the implementation of the key to know how to parse its value out of the dictionary.
 
 <pre><span style="color: blue">public interface </span><span style="color: #2b91af">IKey</span>&lt;T&gt;
 {
@@ -24,7 +24,7 @@ The IKey<T> interface defines a contract for different keys that are put into a 
     <span style="color: blue">void </span>add_value_to(<span style="color: #2b91af">IDictionary </span>items, T value);
 }</pre>
 
-[](http://11011.net/software/vspaste)An implementation of the key that we used for shoving an ISession into the HttpContext.Items collection is the TypedKey<T>. It creates a unique key based on type T.
+[](http://11011.net/software/vspaste)An implementation of the key that we used for shoving an ISession into the HttpContext.Items collection is the TypedKey&lt;T&gt;. It creates a unique key based on type T.
 
 <pre><span style="color: blue">internal class </span><span style="color: #2b91af">TypedKey</span>&lt;T&gt; : <span style="color: #2b91af">IKey</span>&lt;T&gt;
 {

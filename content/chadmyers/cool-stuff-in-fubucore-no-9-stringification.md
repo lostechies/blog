@@ -29,11 +29,11 @@ But this post is about FubuCore. So let’s assume you’re not using FubuMVC bu
 {
     [Description("This is an example date time value")]
     public DateTime? ExampleDateTime { get; set; }
-
+<span></span>
     public void FullExample()
     {
         ExampleDateTime = DateTime.Now;
-
+<span></span>
         // [1, 2] Setup stringifier and DisplayConversionRegistry
         var stringifier = new Stringifier();
         var registry = new DisplayConversionRegistry();
@@ -47,13 +47,13 @@ But this post is about FubuCore. So let’s assume you’re not using FubuMVC bu
 
 <pre class="brush:csharp">// [4] Dump the conventions to Stringifier
         registry.Configure(stringifier);
-            
+<span></span>
         // [5] Setup display formatter
         var locator = new StructureMapServiceLocator(ObjectFactory.Container);
         var formatter = new DisplayFormatter(locator, stringifier);
         var accessor = ReflectionHelper.GetAccessor&lt;StringifierExample&gt;(
             s =&gt; s.ExampleDateTime);
-
+<span></span>
         // [6] Perform the conversion
         Console.WriteLine("Unconverted: {0}", ExampleDateTime);
         Console.WriteLine("Converted: {0}", 
@@ -66,38 +66,39 @@ Now, normally you wouldn’t be doing this all in one class. Parts of it would b
 
 Let’s break that code sample down:
 
-  1. First, set up the Stringifier 
-      * Second, new up a DisplayConversionRegistry to help you register your conventions with Stringifier (you don’t have to do this, but it makes it easier unless you want to write your own API for doing convention registration). 
-          * Then we explain our conventions to the registry. In this case, I’m using a silly example of grabbing the text of the “Description” attribute hanging off the property. I chose to do it this way to show you your conventions can do more than just grab the value of the property. They can work with the type metadata and not just the value itself. A quick aside: When you here us Fubu guys going on and on about making the most of static typing while we’re using a statically typed language, this is the kind of stuff we’re talking about. 
-              * Next we have the registry dump all its conventions into Stringifier. This would normally be done during app start-up/config time. 
-                  * New up a DisplayFormatter and satisfy its dependencies. Also use ReflectionHelper to get a [static reflection reference](https://lostechies.com/chadmyers/2011/06/01/cool-stuff-in-fubucore-no-3-static-reflection/) to the property. Normally HtmlTags does this for you in a web app situation. I would recommend if you’re using a web app to use HtmlTags, otherwise, make sure to bake IDisplayFormatter into whatever framework you’re using. 
-                      * Perform the actual conversion. You’ll notice what I did her. I print out the simple ToString() value, and then I print out what DisplayFormatter did.</ol> 
-                    Here are the console output results:
-                    
-                    <font face="Courier New">Unconverted: 6/10/2011 4:52:30 PM<br />Converted: This is an example date time value</font>
-                    
-                    ## In practice, huge pay-off
-                    
-                    If you bake Stringifier and IDisplayFormatter into your app, and use DisplayConversionRegistry to registry all your conventions in your app configuration/bootstrapping, you can achieve a consistent, conventional approach to displaying values throughout your app. You can stop worrying about which method to call to convert this date/time into whichever format you need it in in a given context.
-                    
-                    One really cool effect this has is that now your display formatting is also \*PLUGGABLE\*.&nbsp; For us, this is huge since our customers like to customize our app significantly. Some want to display Cases this way and Date/Time’s that way and so on and so forth.&nbsp; We can very easily register different conventions into StructureMap for each individual customer to achieve different formatting strategies according to their whims. Try to do \*that\* in \*your\* app without using conventions and IoC container pluggability 🙂
-                    
-                    ## Some other ideas
-                    
-                    Before I leave you, I wanted to mention a few other conventions that we use that I thought were cool and might help you to grok the power of stringification.
-                    
-                    On our domain entities, we have some properties of type DateTime that we only really use the Date portion. For example, contract expiration date. We generally don’t care about the time, just the day.&nbsp; We established a convention in our domain that if a property is of type DateTime and the property ends in the word “Date” (for example “ExpirationDate”), then it’s a date-only property.&nbsp; When we display these, we use a custom DateTime format that only displays the Date portion.&nbsp; Likewise, if the property ends in the word “DateTime”, then it’s a date and a time (for example, “CreatedDateTime”).
-                    
-                    We also had another problem in that we wanted dates on this one portion of a page to be displayed in a certain format (long date/time, “Friday June 10, 2011 5:09 PM”).&nbsp; The portion of the page happened to be a FubuMVC partial with an input model (because partials in FubuMVC are also “[one model in, one model out](http://codebetter.com/jeremymiller/2008/10/23/our-opinions-on-the-asp-net-mvc-introducing-the-thunderdome-principle/)”).&nbsp; So what we did is to bind a convention to type DateTime but only if the property was on a specific view model. Here’s the code:
-                    
-                    <pre class="brush:csharp">IfPropertyMatches&lt;DateTime&gt;(p =&gt; 
-    p.DeclaringType == typeof(LogSeparatorDateViewModel))
+1. First, set up the Stringifier 
+2. Second, new up a DisplayConversionRegistry to help you register your conventions with Stringifier (you don’t have to do this, but it makes it easier unless you want to write your own API for doing convention registration). 
+3. Then we explain our conventions to the registry. In this case, I’m using a silly example of grabbing the text of the “Description” attribute hanging off the property. I chose to do it this way to show you your conventions can do more than just grab the value of the property. They can work with the type metadata and not just the value itself. A quick aside: When you here us Fubu guys going on and on about making the most of static typing while we’re using a statically typed language, this is the kind of stuff we’re talking about. 
+4. Next we have the registry dump all its conventions into Stringifier. This would normally be done during app start-up/config time. 
+5. New up a DisplayFormatter and satisfy its dependencies. Also use ReflectionHelper to get a [static reflection reference](https://lostechies.com/chadmyers/2011/06/01/cool-stuff-in-fubucore-no-3-static-reflection/) to the property. Normally HtmlTags does this for you in a web app situation. I would recommend if you’re using a web app to use HtmlTags, otherwise, make sure to bake IDisplayFormatter into whatever framework you’re using. 
+6. Perform the actual conversion. You’ll notice what I did her. I print out the simple ToString() value, and then I print out what DisplayFormatter did.
+
+Here are the console output results:
+
+<font face="Courier New">Unconverted: 6/10/2011 4:52:30 PM<br />Converted: This is an example date time value</font>
+
+## In practice, huge pay-off
+
+If you bake Stringifier and IDisplayFormatter into your app, and use DisplayConversionRegistry to registry all your conventions in your app configuration/bootstrapping, you can achieve a consistent, conventional approach to displaying values throughout your app. You can stop worrying about which method to call to convert this date/time into whichever format you need it in in a given context.
+
+One really cool effect this has is that now your display formatting is also \*PLUGGABLE\*.&nbsp; For us, this is huge since our customers like to customize our app significantly. Some want to display Cases this way and Date/Time’s that way and so on and so forth.&nbsp; We can very easily register different conventions into StructureMap for each individual customer to achieve different formatting strategies according to their whims. Try to do \*that\* in \*your\* app without using conventions and IoC container pluggability 🙂
+
+## Some other ideas
+
+Before I leave you, I wanted to mention a few other conventions that we use that I thought were cool and might help you to grok the power of stringification.
+
+On our domain entities, we have some properties of type DateTime that we only really use the Date portion. For example, contract expiration date. We generally don’t care about the time, just the day.&nbsp; We established a convention in our domain that if a property is of type DateTime and the property ends in the word “Date” (for example “ExpirationDate”), then it’s a date-only property.&nbsp; When we display these, we use a custom DateTime format that only displays the Date portion.&nbsp; Likewise, if the property ends in the word “DateTime”, then it’s a date and a time (for example, “CreatedDateTime”).
+
+We also had another problem in that we wanted dates on this one portion of a page to be displayed in a certain format (long date/time, “Friday June 10, 2011 5:09 PM”).&nbsp; The portion of the page happened to be a FubuMVC partial with an input model (because partials in FubuMVC are also “[one model in, one model out](http://codebetter.com/jeremymiller/2008/10/23/our-opinions-on-the-asp-net-mvc-introducing-the-thunderdome-principle/)”).&nbsp; So what we did is to bind a convention to type DateTime but only if the property was on a specific view model. Here’s the code:
+
+<pre class="brush:csharp">IfPropertyMatches&lt;DateTime&gt;(p =&gt; 
+p.DeclaringType == typeof(LogSeparatorDateViewModel))
 .ConvertWith&lt;IDateTimeFormatter&gt;(
-    (formatter, date) =&gt; formatter.Format(date, "{0:D}"));
+(formatter, date) =&gt; formatter.Format(date, "{0:D}"));
 </pre>
-                    
-                    &nbsp;
-                    
-                    (IDateTimeFormatter is a class we have that encapsulates all the DateTime / TimeZone handling logic)
-                    
-                    This gave us tons of flexibility to keep our views and controllers nice and trim and not having to call a bunch of crazy extension methods to do one-off formatting all the time. All our conventions (even one-offs) are in ONE PLACE – easy to look at and, more importantly, easy to test!
+
+&nbsp;
+
+(IDateTimeFormatter is a class we have that encapsulates all the DateTime / TimeZone handling logic)
+
+This gave us tons of flexibility to keep our views and controllers nice and trim and not having to call a bunch of crazy extension methods to do one-off formatting all the time. All our conventions (even one-offs) are in ONE PLACE – easy to look at and, more importantly, easy to test!

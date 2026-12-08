@@ -25,115 +25,78 @@ Here’s a small sample of what a rakefile might look like, using the csc task:
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> csc :build <span style="color: #0000ff">do</span> |csc|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>   csc.command = <span style="color: #006080">"csc.exe"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>   csc.compile FileList[<span style="color: #006080">"src/**/*.cs"</span>].exclude(<span style="color: #006080">"src/**/*Specs.cs"</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>   csc.output = <span style="color: #006080">"myproject.dll"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>   csc.target = :library</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span> csc :build_tests =&gt; [:build] <span style="color: #0000ff">do</span> |csc|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>   csc.command = <span style="color: #006080">"csc.exe"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>   csc.compile FileList[<span style="color: #006080">"src/**/*Specs.cs"</span>]</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>   csc.output = <span style="color: #006080">"myproject.specs.dll"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>   csc.target = :library</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>   csc.references <span style="color: #006080">"myproject.dll"</span>, <span style="color: #006080">"nunit.framework.dll"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span> end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span> nunit :test =&gt; [:build_tests] <span style="color: #0000ff">do</span> |nunit|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span>   nunit.command = <span style="color: #006080">"nunit-console.exe"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>   nunit.assemblies <span style="color: #006080">"myproject.specs.dll"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span> end</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

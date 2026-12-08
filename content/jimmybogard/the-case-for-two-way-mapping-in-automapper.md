@@ -32,7 +32,7 @@ So what are we using AutoMapper for?&#160; Our five profiles include:
 
 There is no two-way mapping because we never need two-way mapping.&#160; There was a point very early on where we were at a critical junction, and could decide to do two-way mapping.&#160; **But we didn’t**.&#160; Why?&#160; Because then our mapping layer would influence our domain model.&#160; I strongly believe in POCOs, and a very writeable domain model meant that POCOs were out.&#160; What exactly would two-way mapping do to our domain layer?
 
-  * Force mutable, public collection , like “public EntitySet<Category> Categories { get; }” <- NO.
+  * Force mutable, public collection , like “public EntitySet&lt;Category&gt; Categories { get; }” <- NO.
   * Make testing much, much harder, as we only ever wanted to update a portion of a domain model
   * Force our domain model to be mutable everywhere
 

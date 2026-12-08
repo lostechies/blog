@@ -33,7 +33,7 @@ The first version is a different type of lambda: the expression lambda.&nbsp; So
 
 [](http://11011.net/software/vspaste)
 
-Predicate<T> is a delegate type, so how does the &#8220;book.Author.Contains&#8221; part of the first lambda get converted to a delegate?
+Predicate&lt;T&gt; is a delegate type, so how does the &#8220;book.Author.Contains&#8221; part of the first lambda get converted to a delegate?
 
 It turns out that the C# compiler is really smart.&nbsp; Smart enough to see an expression that returns a boolean, which matches the signature of the Predicate delegate.&nbsp; At compile time, it creates an anonymous delegate from the expression, as confirmed by Reflector.&nbsp; So we couldn&#8217;t do something like this:
 
@@ -74,14 +74,14 @@ I tried to use a lambda statement (the bracket business) where a lambda expressi
 
 [](http://11011.net/software/vspaste)
 
-This looks exactly like our original Find example above, but this time I&#8217;m using the LINQ query extension method, instead of the List<T>.Find method.&nbsp; But LINQ query expressions (the SQL-like from..where..select) requires expressions, not statements.
+This looks exactly like our original Find example above, but this time I&#8217;m using the LINQ query extension method, instead of the List&lt;T&gt;.Find method.&nbsp; But LINQ query expressions (the SQL-like from..where..select) requires expressions, not statements.
 
 ### 
 
 ### Why do I care?
 
-Well, 99.999% of the time, you won&#8217;t.&nbsp; Most folks won&#8217;t develop any APIs that use Expression<T> (the actual type behind the expression trees).&nbsp; Unless you&#8217;re someone like [Oren](http://ayende.com/) or [Jeremy](http://codebetter.com/blogs/jeremy.miller/) of course.
+Well, 99.999% of the time, you won&#8217;t.&nbsp; Most folks won&#8217;t develop any APIs that use Expression&lt;T&gt; (the actual type behind the expression trees).&nbsp; Unless you&#8217;re someone like [Oren](http://ayende.com/) or [Jeremy](http://codebetter.com/blogs/jeremy.miller/) of course.
 
-But if you happen to _use_ an API that works with Expression<T> instead of Func (delegates), you&#8217;ll need to care. For example, LINQ to SQL, LINQ to NHibernate and Entity Framework all deal with Expressions, not Funcs.&nbsp; So you&#8217;ll need to use the lambda expressions instead of the lambda statements.&nbsp; **No brackets allowed!**
+But if you happen to _use_ an API that works with Expression&lt;T&gt; instead of Func (delegates), you&#8217;ll need to care. For example, LINQ to SQL, LINQ to NHibernate and Entity Framework all deal with Expressions, not Funcs.&nbsp; So you&#8217;ll need to use the lambda expressions instead of the lambda statements.&nbsp; **No brackets allowed!**
 
 So if you&#8217;re dealing with LINQ query expressions (the &#8220;from..where..select&#8221; business), you&#8217;ll have to go out of your way to do LINQ query statements with brackets.&nbsp; But using other APIs, you&#8217;ll get a strange compile error.&nbsp; If you see this compile error, just use an expression instead of a statement, and you&#8217;ll be set.

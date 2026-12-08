@@ -51,7 +51,7 @@ Only just recently [Gary Sherman](http://blogs.dovetailsoftware.com/blogs/gsherm
 
 Ever have someone come up to you with a good idea, but something you didn’t want to, or didn’t think you could deal with it right now and so you said, “Yes, that’s a good idea, we should definitely do that?”&#160; Now consider how many times whatever that idea was _actually_ got done.&#160; In my observation, those “we should do that” ideas usually end up in the scrap pile of forgotten ideas.
 
-As a leader, your response should be “Yes, do it” or “Yes, great idea, <so and so> can you do this right now?”&#160; or “Yes, I will do it right now or right after my current task”.&#160; At the very least, you should schedule it to be done, assign the task to someone for the future, or put it into the queue of things that will \*actually\* get done.&#160; Either do it or don’t do it. \*Never\* say “we should…” because that just means it’ll never get done.
+As a leader, your response should be “Yes, do it” or “Yes, great idea, &lt;so and so&gt; can you do this right now?”&#160; or “Yes, I will do it right now or right after my current task”.&#160; At the very least, you should schedule it to be done, assign the task to someone for the future, or put it into the queue of things that will \*actually\* get done.&#160; Either do it or don’t do it. \*Never\* say “we should…” because that just means it’ll never get done.
 
 You’ll hate me and Gary now for this because you will start seeing and hearing it everywhere. It’s systemic in our leader-weak society. Don’t believe me? Check this video out:
 

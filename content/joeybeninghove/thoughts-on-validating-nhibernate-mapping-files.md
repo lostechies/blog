@@ -17,7 +17,7 @@ If you haven&#8217;t already, you&#8217;ll want to [enable intellisense for your
 
 [<img alt="nh_mapping_missingkey" src="http://static.flickr.com/199/512954001_c9be9a21b0.jpg" border="0" />](http://www.flickr.com/photos/74595743@N00/512954001/ "nh_mapping_missingkey")
 
-Doh!&nbsp; I forgot to add the <key /> element.&nbsp; No worries&#8230;&nbsp; 🙂
+Doh!&nbsp; I forgot to add the &lt;key /&gt; element.&nbsp; No worries&#8230;&nbsp; 🙂
 
 [<img alt="nh_mapping_intellisense" src="http://static.flickr.com/193/512926306_714a6a3c7f.jpg" border="0" />](http://www.flickr.com/photos/74595743@N00/512926306/ "nh_mapping_intellisense")
 
@@ -33,7 +33,7 @@ So this is one more way&nbsp;you can make sure you don&#8217;t have errors in yo
 
 #### Are The Properties In My Mapping File Valid?
 
-Schema validation and a configuration UI are great for making sure your mapping file is in the correct format.&nbsp; But one thing it won&#8217;t catch, for instance, is a <property /> mapping that points to a non-existing property on the specified class.&nbsp; One quick and dirty&nbsp;way to catch these is to load up your mapping files into the NHQA and &#8220;build the project&#8221;.&nbsp; 
+Schema validation and a configuration UI are great for making sure your mapping file is in the correct format.&nbsp; But one thing it won&#8217;t catch, for instance, is a &lt;property /&gt; mapping that points to a non-existing property on the specified class.&nbsp; One quick and dirty&nbsp;way to catch these is to load up your mapping files into the NHQA and &#8220;build the project&#8221;.&nbsp; 
 
 [<img alt="nhqa_main_ui" src="http://static.flickr.com/212/512937090_b6b6fafac0.jpg" border="0" />](http://www.flickr.com/photos/74595743@N00/512937090/ "nhqa_main_ui")
 

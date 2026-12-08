@@ -63,7 +63,6 @@ The picture of the wave at any given time allows us to make decisions about what
 ### The Roadmap
 
 The sections farthest to the right are our next quarter/next year roadmap. This is where we would understand longer-running strategic initiatives or targets that we will ideally get to if, and only if, <em>current conditions remain the same.</em> This includes items from both the corporate initiatives roadmap, and our internal project roadmap. This could be anything from &#8220;In Q4 we are likely going to introduce a new product line&#8221; to &#8220;we&#8217;d really like to replace our hand-rolled data access with NHibernate.&#8221; We put this stuff on the roadmap to serve as the mile markers for where we (the organization, not just the developers) want to take our software.
-</div>
 
 Some items on the roadmap will very likely get implemented, and we may know it well in advance, but their priority or maybe external dependencies aren&#8217;t such that we could reliably be planning this work yet, so it goes out here to the right for the time being.
 

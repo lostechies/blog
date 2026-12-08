@@ -16,49 +16,34 @@ This refactoring is useful when you have methods on a base class that are not sh
 <div class="csharpcode-wrapper">
   <div class="csharpcode">
     <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Registration</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> NonRegistrationAction Action { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   4:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> RegistrationTotal { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Notes { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   6:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Description { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   7:</span>     <span class="kwrd">public</span> DateTime RegistrationDate { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   8:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -69,73 +54,50 @@ This refactoring is useful when you have methods on a base class that are not sh
       <div class="csharpcode-wrapper">
         <div class="csharpcode">
           <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Registration</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">decimal</span> RegistrationTotal { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   4:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Description { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> DateTime RegistrationDate { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   6:</span> }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   7:</span>&nbsp; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   8:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> NonRegistration : Registration</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   9:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  10:</span>     <span class="kwrd">public</span> NonRegistrationAction Action { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  11:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Notes { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  12:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

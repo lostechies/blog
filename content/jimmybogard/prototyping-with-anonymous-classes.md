@@ -33,7 +33,7 @@ It looks like a rather pointless bit of code that I would write.&#160; As [Jerem
     <span style="color: blue">return </span>item;
 }</pre>
 
-I can only return the anonymous object as a return type.&#160; However, that’s not always the case.&#160; With generic inference, the entire LINQ set of extension methods is built around the idea of using anonymous types for the “T” in IEnumerable<T>:
+I can only return the anonymous object as a return type.&#160; However, that’s not always the case.&#160; With generic inference, the entire LINQ set of extension methods is built around the idea of using anonymous types for the “T” in IEnumerable&lt;T&gt;:
 
 <pre><span style="color: blue">var </span>item = <span style="color: blue">new
 </span>{
@@ -90,6 +90,6 @@ The trick is just to build a generic method that accepts a the item as one of it
     <span style="color: blue">return </span>expr;
 }</pre>
 
-Imagine that I could build a List<T>, Dictionary, etc.&#160; Any kind of real generic method can be now called by wrapping it in an overload that takes the prototype object as an argument.
+Imagine that I could build a List&lt;T&gt;, Dictionary, etc.&#160; Any kind of real generic method can be now called by wrapping it in an overload that takes the prototype object as an argument.
 
 It has the tendency to obfuscate a little, but it’s a handy trick to reduce a lot of the dummy classes I wind up creating in tests.

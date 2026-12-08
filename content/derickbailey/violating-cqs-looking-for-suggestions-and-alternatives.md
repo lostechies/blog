@@ -16,187 +16,126 @@ When doing simple input validation on forms, I often end up writing a lot of cod
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SaveRequested()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>{</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">bool</span> descriptionIsValid = ValidateDescription();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">bool</span> abbreviationIsValid = ValidateAbbreviation();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">bool</span> isValid = (descriptionIsValid && abbreviationIsValid);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">if</span> (isValid)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   VisitType visitType = <span style="color: #0000ff">new</span> VisitType(Description, Abbreviation);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   VisitTypeRepository.Save(visitType);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #0000ff">private</span> <span style="color: #0000ff">bool</span> ValidateAbbreviation()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>{</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">bool</span> isValid = !<span style="color: #0000ff">string</span>.IsNullOrEmpty(Abbreviation);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">if</span> (isValid)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   View.HideAbbreviationRequiredMessage();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">else</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   View.ShowAbbreviationRequiredMessage();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">return</span> isValid;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #0000ff">private</span> <span style="color: #0000ff">bool</span> ValidateDescription()</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>{</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">bool</span> isValid = !<span style="color: #0000ff">string</span>.IsNullOrEmpty(Description);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">if</span> (isValid)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   View.HideDescriptionRequiredMessage();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">else</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   View.ShowDescriptionRequiredMessage();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">return</span> isValid;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>}</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

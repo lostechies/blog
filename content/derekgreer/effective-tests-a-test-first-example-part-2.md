@@ -230,7 +230,7 @@ Since our game is choosing positions sequentially, something easy we can do is t
 <div style="background-color: #FFFFF;border: 1px solid black;border-collapse: collapse;color: black;float: none;font-family: Consolas, 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace;font-size: 12px;font-style: normal;font-variant: normal;font-weight: normal;line-height: 20px;padding: 5px;text-align: left;vertical-align: baseline">
   When_the_player_attempts_to_select_an_occupied_position
   Failed	it_should_tell_the_player_the_position_is_occupied
-  Assert.AreEqual failed. Expected:<That spot is taken!>. Actual:<>. 	
+  Assert.AreEqual failed. Expected:&lt;That spot is taken!&gt;. Actual:<>. 	
 </div>
 
 <p>
@@ -270,7 +270,7 @@ Since our game is choosing positions sequentially, something easy we can do is t
 <div style="background-color: #FFFFF;border: 1px solid black;border-collapse: collapse;color: black;float: none;font-family: Consolas, 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace;font-size: 12px;font-style: normal;font-variant: normal;font-weight: normal;line-height: 20px;padding: 5px;text-align: left;vertical-align: baseline">
   When_the_player_gets_three_in_a_row
   Failed	it_should_announce_the_player_as_the_winner
-  Assert.AreEqual failed. Expected:<Player wins!>. Actual:<>. 	
+  Assert.AreEqual failed. Expected:&lt;Player wins!&gt;. Actual:<>. 	
 </div>
   
  Our target test passed, but our changes broke one of the previous tests. The failing test was the one that checks that the player wins when getting three in a row. For our context setup, we just selected the first three positions without worrying about whether the positions were occupied or not. This was our third test and at that point we weren't concerned with how the game was going to determine its moves, but it seems this decision wasn't without some trade-offs. For now, we can just avoid the first three positions, but I'm starting to wonder if another strategy is in order. Perhaps a solution will reveal itself in time. To avoid the conflict, we'll select positions from the middle row:
@@ -397,7 +397,7 @@ Time to run the tests:
 <div style="background-color: #FFFFF;border: 1px solid black;border-collapse: collapse;color: black;float: none;font-family: Consolas, 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace;font-size: 12px;font-style: normal;font-variant: normal;font-weight: normal;line-height: 20px;padding: 5px;text-align: left;vertical-align: baseline">
   When_the_player_attempts_to_select_an_invalid_position
   Failed	it_should_tell_the_player_the_position_is_invalid	
-  Assert.AreEqual failed. Expected:<That spot is invalid!>. Actual:<>. 	
+  Assert.AreEqual failed. Expected:&lt;That spot is invalid!&gt;. Actual:<>. 	
 </div>
       
 <p>
@@ -672,7 +672,7 @@ In order for our GetTokenFor() method to assign a token conditionally, it will n
 </p>
         
 <pre class="code">
-  Dictionary<string, char> _tokenAssignments = new Dictionary<string, char>();
+  Dictionary&lt;string, char&gt; _tokenAssignments = new Dictionary&lt;string, char&gt;();
   
   char GetTokenFor(string player)
   {
@@ -865,8 +865,8 @@ Here's what we have so far:
   public class Game
   {
     readonly char[] _layout = new char[9];
-    readonly Dictionary<Player, char> _tokenAssignments =
-      new Dictionary<Player, char>();
+    readonly Dictionary&lt;Player, char&gt; _tokenAssignments =
+      new Dictionary&lt;Player, char&gt;();
 
     readonly string[] _winningPatterns = new[]
     {

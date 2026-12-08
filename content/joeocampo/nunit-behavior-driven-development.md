@@ -141,7 +141,7 @@ aliases: "/blogs/joe_ocampo/archive/2007/03/05/nunit-behavior-driven-development
   <FONT face="Calibri" color="#000000" size="3">So I came up with the following test.</FONT>
 </P>
 
-<SPAN><SPAN><br /> 
+<br /> 
 
 <P class="MsoNormal">
   <SPAN>namespace</SPAN><SPAN><FONT color="#000000"> Domain.Tests.Stack</FONT></SPAN>
@@ -264,10 +264,10 @@ aliases: "/blogs/joe_ocampo/archive/2007/03/05/nunit-behavior-driven-development
 <br /> 
 
 <P>
-  <IMG src="http://blog.agilejoe.com/content/binary/nunitbdd.jpg" /></SPAN></SPAN>
+  <IMG src="http://blog.agilejoe.com/content/binary/nunitbdd.jpg" />
 </P>
 
-<SPAN><br /> 
+<br /> 
 
 <P>
   <FONT size="3"><FONT face="Calibri"><SPAN>Lets talk about the above code.<SPAN>&nbsp; </SPAN>Lets talk old school, Red, Green, Refactor.<SPAN>&nbsp; </SPAN>The concepts still apply but for the sake of this post I am already in the green state so you missed the most important part of the BDD experience.<SPAN>&nbsp;&nbsp; </SPAN>Remember I mentioned earlier about “</SPAN>expressive test names”, well when the test first failed this was the error message in the Test Runner.</FONT></FONT>
@@ -727,4 +727,4 @@ aliases: "/blogs/joe_ocampo/archive/2007/03/05/nunit-behavior-driven-development
 
 <P>
   <BR />&nbsp;
-</P></SPAN></p>
+</P>

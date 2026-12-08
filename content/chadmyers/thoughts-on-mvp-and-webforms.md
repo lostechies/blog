@@ -18,7 +18,7 @@ So, here goes:
 
 > First, there’s a few points of clarification/context that you should know about my advice:
 > 
->   1. It’s fairly well established that there is no good pattern for dealing with ASP.NET WebForms (i.e. <form runat=server>) that won’t break down after significant use. 
+>   1. It’s fairly well established that there is no good pattern for dealing with ASP.NET WebForms (i.e. &lt;form runat=server&gt;) that won’t break down after significant use. 
 >       * If you’re writing internal/intranet line-of-business type apps and you can get away with lower quality and poor usability, WebForms are good enough because you can bang out apps pretty fast without as much emphasis on quality as you might need to have with a public-facing or shipping premise product&#160;&#160; 
 >       * The alternative would be ASP.NET MVC (all the good stuff about ASP.NET without the form runat=server), MonoRail, or even a home-grown MVC framework. Just about anything is better than WebForms at this point. 
 >   2. Given #1, MVP is about the best you can do for yourself if you’re stuck in WebForms land, but keep in mind that it’s not a great solution and it’ll wear thin and cause problems at various points.&#160; 
@@ -46,14 +46,14 @@ So, here goes:
 > 
 > <div class="csharpcode-wrapper">
 >   <pre><span class="kwrd">public</span> <span class="kwrd">interface</span> IUserPreferencesView
-{
-    <span class="rem">// first page, or maybe ever page_load, regardless of postback</span>
-    <span class="kwrd">event</span> EventHandler ViewInitialized; 
-    <span class="kwrd">event</span> ResetPasswordHandler ResetPasswordClicked;
-    <span class="kwrd">event</span> SavePreferencesHandler SavePreferencesClicked;
-    <span class="kwrd">event</span> CancelHandler CancelClicked;
-    <span class="kwrd">void</span> UpdateYourself( UserPreferencesPresentationModel model );
-}</pre></p>
+> {
+>     <span class="rem">// first page, or maybe ever page_load, regardless of postback</span>
+>     <span class="kwrd">event</span> EventHandler ViewInitialized; 
+>     <span class="kwrd">event</span> ResetPasswordHandler ResetPasswordClicked;
+>     <span class="kwrd">event</span> SavePreferencesHandler SavePreferencesClicked;
+>     <span class="kwrd">event</span> CancelHandler CancelClicked;
+>     <span class="kwrd">void</span> UpdateYourself( UserPreferencesPresentationModel model );
+> }</pre>
 > </div>
 > 
 > The event handlers would have only the information that the view gained from the user action (such as the current password, the new password, and the new-password-entered-twice-for-comparison values).
@@ -64,39 +64,39 @@ So, here goes:
 > 
 > <div class="csharpcode-wrapper">
 >   <pre><span class="kwrd">public</span> <span class="kwrd">class</span> UserPreferencesPresentationModel
-{
-    <span class="rem">// maybe not all users are allowed to reset their password? These are contrived examples, bear with me</span>
-    <span class="kwrd">public</span> <span class="kwrd">bool</span> ResetPasswordAllowed{ get; set; }                    
-
-    <span class="kwrd">public</span> <span class="kwrd">string</span> Username{ get; set; }
-    <span class="kwrd">public</span> <span class="kwrd">string</span> EmailAddress{ get; set; }
-
-    <span class="rem">// Note that you can do some formatting (a form of logic) here instead of in the view</span>
-    <span class="kwrd">public</span> <span class="kwrd">string</span> CurrentDateFormatted{ get; set; }
-
-    <span class="kwrd">public</span> <span class="kwrd">bool</span> ChangeManagerAllowed{ get; set; }
-    <span class="kwrd">public</span> <span class="kwrd">string</span> ManagerName{ get; set; }
-    <span class="kwrd">public</span> <span class="kwrd">int</span> ManagerID{ get; set; }    
-
-    <span class="kwrd">public</span> <span class="kwrd">bool</span> UserWantsToBeNotifiedViewEmail { get; set; }
-
-    <span class="rem">// HTML, plain text, etc</span>
-    <span class="kwrd">private</span> EmailType _emailType = EmailType.Default;
-
-    <span class="rem">// Note that you can have some logic here</span>
-    <span class="kwrd">public</span> EmailType PreferredEmailType 
-    {
-        get
-        { 
-            <span class="kwrd">return</span> UserWantsToBeNotifiedViaEmail 
-                    ? _emailType
-                    :  EmailType.None;
-        }
-        set{ _emailType = <span class="kwrd">value</span>; }
-    }
-
-    <span class="rem">// etc, etc, etc.</span>
-}</pre></p>
+> {
+>     <span class="rem">// maybe not all users are allowed to reset their password? These are contrived examples, bear with me</span>
+>     <span class="kwrd">public</span> <span class="kwrd">bool</span> ResetPasswordAllowed{ get; set; }                    
+> <span></span>
+>     <span class="kwrd">public</span> <span class="kwrd">string</span> Username{ get; set; }
+>     <span class="kwrd">public</span> <span class="kwrd">string</span> EmailAddress{ get; set; }
+> <span></span>
+>     <span class="rem">// Note that you can do some formatting (a form of logic) here instead of in the view</span>
+>     <span class="kwrd">public</span> <span class="kwrd">string</span> CurrentDateFormatted{ get; set; }
+> <span></span>
+>     <span class="kwrd">public</span> <span class="kwrd">bool</span> ChangeManagerAllowed{ get; set; }
+>     <span class="kwrd">public</span> <span class="kwrd">string</span> ManagerName{ get; set; }
+>     <span class="kwrd">public</span> <span class="kwrd">int</span> ManagerID{ get; set; }    
+> <span></span>
+>     <span class="kwrd">public</span> <span class="kwrd">bool</span> UserWantsToBeNotifiedViewEmail { get; set; }
+> <span></span>
+>     <span class="rem">// HTML, plain text, etc</span>
+>     <span class="kwrd">private</span> EmailType _emailType = EmailType.Default;
+> <span></span>
+>     <span class="rem">// Note that you can have some logic here</span>
+>     <span class="kwrd">public</span> EmailType PreferredEmailType 
+>     {
+>         get
+>         { 
+>             <span class="kwrd">return</span> UserWantsToBeNotifiedViaEmail 
+>                     ? _emailType
+>                     :  EmailType.None;
+>         }
+>         set{ _emailType = <span class="kwrd">value</span>; }
+>     }
+> <span></span>
+>     <span class="rem">// etc, etc, etc.</span>
+> }</pre>
 > </div>
 > 
 > Now, the Controller is responsible for assembling all the data together to fill in all the properties (i.e. ManagerName which may come from the Manager table, Username which comes from the user table, etc).
@@ -105,35 +105,35 @@ So, here goes:
 > 
 > <div class="csharpcode-wrapper">
 >   <pre>[TestFixture]
-<span class="kwrd">public</span> <span class="kwrd">class</span> UserPreferencesPresentationModelTester
-{
-    [Test]
-    <span class="kwrd">public</span> <span class="kwrd">void</span>  email_type_should_be_none_when_email_notify_preference_is_false()
-    {
-        var model = UserPreferencesPresentationModel
-        {
-            UserWantsToBeNotifiedViewEmail = <span class="kwrd">false</span>;
-        };
-
-        Assert.That( model.PreferredEmailType, Is.EqualTo( EmailType.None ) );
-    }
-}</pre></p>
+> <span class="kwrd">public</span> <span class="kwrd">class</span> UserPreferencesPresentationModelTester
+> {
+>     [Test]
+>     <span class="kwrd">public</span> <span class="kwrd">void</span>  email_type_should_be_none_when_email_notify_preference_is_false()
+>     {
+>         var model = UserPreferencesPresentationModel
+>         {
+>             UserWantsToBeNotifiedViewEmail = <span class="kwrd">false</span>;
+>         };
+> <span></span>
+>         Assert.That( model.PreferredEmailType, Is.EqualTo( EmailType.None ) );
+>     }
+> }</pre>
 > </div>
 > 
 > Also, using the PresentationModel object allows your View to databind directly to these properties without having a lot of “this.that.something.or.another” databind properties. Binding the view is very simple, now.
 > 
 > <div class="csharpcode-wrapper">
 >   <pre><span class="rem">// Meanwhile, in the view…</span>
-<span class="kwrd">public</span> <span class="kwrd">void</span>  UpdateYourself(UserPreferencesPresentationModel model )
-{
-    ResetPasswordTab.Visible = model. ResetPasswordAllowed;
-    
-    EmailNotifyCheckbox.Checked = model. UserWantsToBeNotifiedViewEmail;
-    
-    UsernameTextBox.Text = model.Username;
-
-    <span class="rem">// etc, etc, etc</span>
-}</pre></p>
+> <span class="kwrd">public</span> <span class="kwrd">void</span>  UpdateYourself(UserPreferencesPresentationModel model )
+> {
+>     ResetPasswordTab.Visible = model. ResetPasswordAllowed;
+> <span></span>
+>     EmailNotifyCheckbox.Checked = model. UserWantsToBeNotifiedViewEmail;
+> <span></span>
+>     UsernameTextBox.Text = model.Username;
+> <span></span>
+>     <span class="rem">// etc, etc, etc</span>
+> }</pre>
 > </div>
 > 
 > Also, testing the views can get a lot simpler now because all you have to do is pass in a PresentationModel set up the way you expect and you can use something like WatiN to verify that the HTML comes out the way you expect.

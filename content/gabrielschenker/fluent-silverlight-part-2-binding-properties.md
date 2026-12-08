@@ -23,7 +23,6 @@ We want to be able to bind specific properties of a Silverlight control to a pro
 
 <div>
   <pre><span style="color: #0000ff">this</span>.WithTextBox(txtUsername)</pre>
-  
   <pre>    .Text(m =&gt; m.UserName)</pre>
 </div>
 
@@ -34,25 +33,15 @@ But not only business relevant data can or will be bound to controls like this b
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">void</span> Initialize()</pre>
-    
     <pre>{</pre>
-    
     <pre>    plainText = <span style="color: #0000ff">this</span>.TextBoxFor(m =&gt; m.TextAnswer)</pre>
-    
     <pre>        .Interactable(m =&gt; m.TextAnswerInteractable)</pre>
-    
     <pre>        .Visible(m =&gt; m.TextAnswerVisible)</pre>
-    
     <pre>        .Watermark(m =&gt; m.TextAnswerWatermark)</pre>
-    
     <pre>        .VerticalAlignment.Top()</pre>
-    
     <pre>        .HorizontalAlignment.Stretch();</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    Content = plainText;</pre>
-    
     <pre>}</pre></p>
   </div>
 </div>
@@ -70,61 +59,33 @@ To create a custom value converter we have to implement a class that implements 
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> BooleanToVisibilityConverter : IValueConverter</pre>
-    
     <pre>{</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">object</span> Convert(<span style="color: #0000ff">object</span> <span style="color: #0000ff">value</span>, Type targetType, <span style="color: #0000ff">object</span> parameter, CultureInfo culture)</pre>
-    
     <pre>    {</pre>
-    
     <pre>        <span style="color: #0000ff">if</span>(<span style="color: #0000ff">value</span> == <span style="color: #0000ff">null</span>) <span style="color: #0000ff">throw</span> <span style="color: #0000ff">new</span> ArgumentException(<span style="color: #006080">"Cannot convert a null value to a visibility!"</span>);</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>        var sourceType = <span style="color: #0000ff">value</span>.GetType();</pre>
-    
     <pre>        <span style="color: #0000ff">if</span> (!(sourceType.Equals(<span style="color: #0000ff">typeof</span>(<span style="color: #0000ff">bool</span>)) && targetType.Equals(<span style="color: #0000ff">typeof</span>(Visibility))))</pre>
-    
     <pre>            <span style="color: #0000ff">throw</span> <span style="color: #0000ff">new</span> ArgumentException(</pre>
-    
     <pre>                <span style="color: #0000ff">string</span>.Format(<span style="color: #006080">"Cannot convert type '{0}' to '{1}'. Only can convert boolean to Visibility."</span>, </pre>
-    
     <pre>                              sourceType.Name, targetType.Name));</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>        <span style="color: #0000ff">return</span> (<span style="color: #0000ff">bool</span>) <span style="color: #0000ff">value</span> ? Visibility.Visible : Visibility.Collapsed;</pre>
-    
     <pre>        </pre>
-    
     <pre>    }</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">object</span> ConvertBack(<span style="color: #0000ff">object</span> <span style="color: #0000ff">value</span>, Type targetType, <span style="color: #0000ff">object</span> parameter, CultureInfo culture)</pre>
-    
     <pre>    {</pre>
-    
     <pre>        <span style="color: #0000ff">if</span>(<span style="color: #0000ff">value</span> == <span style="color: #0000ff">null</span>) <span style="color: #0000ff">throw</span> <span style="color: #0000ff">new</span> ArgumentException(<span style="color: #006080">"Cannot back convert a null value to a boolean!"</span>);</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>        var sourceType = <span style="color: #0000ff">value</span>.GetType();</pre>
-    
     <pre>        <span style="color: #0000ff">if</span> (!(sourceType.Equals(<span style="color: #0000ff">typeof</span>(Visibility)) && targetType.Equals(<span style="color: #0000ff">typeof</span>(<span style="color: #0000ff">bool</span>))))</pre>
-    
     <pre>            <span style="color: #0000ff">throw</span> <span style="color: #0000ff">new</span> ArgumentException(</pre>
-    
     <pre>                <span style="color: #0000ff">string</span>.Format(<span style="color: #006080">"Cannot convert type '{0}' to '{1}'. Only can convert Visibility to boolean."</span>, </pre>
-    
     <pre>                              sourceType.Name, targetType.Name));</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>        <span style="color: #0000ff">return</span> (Visibility) <span style="color: #0000ff">value</span> == Visibility.Visible;</pre>
-    
     <pre>    }</pre>
-    
     <pre>}</pre></p>
   </div>
 </div>
@@ -152,9 +113,7 @@ The above class can now used to e.g. bind the property UserNameIsVisible (bool) 
 <div>
   <div>
     <pre>var binding = <span style="color: #0000ff">new</span> Binding(<span style="color: #006080">"UserNameIsVisible"</span>) { Mode = BindingMode.OneTime };</pre>
-    
     <pre>binding.Converter = <span style="color: #0000ff">new</span> BooleanToVisibilityConverter();</pre>
-    
     <pre>element.SetBinding(UIElement.Visibility, binding);                </pre></p>
   </div>
 </div>
@@ -172,11 +131,8 @@ This leads us to the following method signature
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetBinding(Expression&lt;Func&lt;TModel, <span style="color: #0000ff">object</span>&gt;&gt; expression, </pre>
-    
     <pre>                       DependencyProperty property, </pre>
-    
     <pre>                       BindingMode bindingMode)</pre>
-    
     <pre>{...}</pre></p>
   </div>
 </div>
@@ -186,13 +142,9 @@ The first parameter is a lambda expression and defines the name of the view mode
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetBinding(Expression&lt;Func&lt;TModel, <span style="color: #0000ff">object</span>&gt;&gt; expression, </pre>
-    
     <pre>                       DependencyProperty property,</pre>
-    
     <pre>                       BindingMode bindingMode, </pre>
-    
     <pre>                       IValueConverter valueConverter)</pre>
-    
     <pre>{...}</pre></p>
   </div>
 </div>
@@ -202,63 +154,34 @@ The former method will call the latter one and just pass null at the place of th
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> PropertyBinder&lt;TModel&gt; <span style="color: #0000ff">where</span> TModel : <span style="color: #0000ff">class</span></pre>
-    
     <pre>{</pre>
-    
     <pre>    <span style="color: #0000ff">private</span> <span style="color: #0000ff">readonly</span> FrameworkElement element;</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> PropertyBinder(FrameworkElement element)</pre>
-    
     <pre>    {</pre>
-    
     <pre>        <span style="color: #0000ff">this</span>.element = element;</pre>
-    
     <pre>    }</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetBinding(Expression&lt;Func&lt;TModel, <span style="color: #0000ff">object</span>&gt;&gt; expression, DependencyProperty property)</pre>
-    
     <pre>    {</pre>
-    
     <pre>        SetBinding(expression, property, BindingMode.OneWay);</pre>
-    
     <pre>    }</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetBinding(Expression&lt;Func&lt;TModel, <span style="color: #0000ff">object</span>&gt;&gt; expression, DependencyProperty property, BindingMode bindingMode)</pre>
-    
     <pre>    {</pre>
-    
     <pre>        SetBinding(expression, property, bindingMode, <span style="color: #0000ff">null</span>);</pre>
-    
     <pre>    }</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetBinding(Expression&lt;Func&lt;TModel, <span style="color: #0000ff">object</span>&gt;&gt; expression, DependencyProperty property,</pre>
-    
     <pre>                           BindingMode bindingMode, IValueConverter valueConverter)</pre>
-    
     <pre>    {</pre>
-    
     <pre>        var accessor = ReflectionHelper.GetAccessor(expression);</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>        var binding = <span style="color: #0000ff">new</span> Binding(accessor.Name) { Mode = bindingMode };</pre>
-    
     <pre>        <span style="color: #0000ff">if</span> (valueConverter != <span style="color: #0000ff">null</span>) binding.Converter = valueConverter;</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>        element.SetBinding(property, binding);</pre>
-    
     <pre>    }</pre>
-    
     <pre>}</pre></p>
   </div>
 </div>
@@ -274,35 +197,20 @@ Now that we have discussed the goals and paved the ground by defining the necess
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> TextBoxBinder&lt;TModel&gt; : ControlBinder&lt;TextBoxBinder&lt;TModel&gt;, TextBox, TModel&gt; </pre>
-    
     <pre>    <span style="color: #0000ff">where</span> TModel : <span style="color: #0000ff">class</span></pre>
-    
     <pre>{</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> TextBoxBinder(TModel model, TextBox control)</pre>
-    
     <pre>        : <span style="color: #0000ff">base</span>(model, control)</pre>
-    
     <pre>    {</pre>
-    
     <pre>    }</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> TextBoxBinder&lt;TModel&gt; Text(Expression&lt;Func&lt;TModel, <span style="color: #0000ff">object</span>&gt;&gt; expression)</pre>
-    
     <pre>    {</pre>
-    
     <pre>        propertyBinder.SetBinding(expression, TextBox.TextProperty, BindingMode.TwoWay);</pre>
-    
     <pre>        <span style="color: #0000ff">return</span> <span style="color: #0000ff">this</span>;</pre>
-    
     <pre>    }</pre>
-    
     <pre>&#160;</pre>
-    
     <pre>    <span style="color: #008000">// rest of code omitted for brevity...</span></pre>
-    
     <pre>}</pre></p>
   </div>
 </div>
@@ -319,43 +227,24 @@ The code behind of a XAML based user control looks similar to this
   <div>
     <div>
       <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">partial</span> <span style="color: #0000ff">class</span> SampleView : IOpinionatedControl&lt;SampleViewModel&gt;</pre>
-      
       <pre>{</pre>
-      
       <pre>    <span style="color: #0000ff">public</span> SampleView()</pre>
-      
       <pre>    {</pre>
-      
       <pre>        InitializeComponent();</pre>
-      
       <pre>    }</pre>
-      
       <pre>&#160;</pre>
-      
       <pre>    <span style="color: #0000ff">public</span> SampleViewModel Model</pre>
-      
       <pre>    {</pre>
-      
       <pre>        get { <span style="color: #0000ff">return</span> DataContext <span style="color: #0000ff">as</span> SampleViewModel; }</pre>
-      
       <pre>    }</pre>
-      
       <pre>&#160;</pre>
-      
       <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> SetModel(IViewModel viewModel)</pre>
-      
       <pre>    {</pre>
-      
       <pre>        DataContext = viewModel;</pre>
-      
       <pre>    }</pre>
-      
       <pre>&#160;</pre>
-      
       <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Initialize()</pre>
-      
       <pre>    {...}</pre>
-      
       <pre>}</pre></p>
     </div></p>
   </div>
@@ -365,22 +254,17 @@ In the **Initialize**() method one would normally implement the code to bind the
 
 <div>
   <pre><span style="color: #0000ff">this</span>.WithTextBox(txtUsername)</pre>
-  
   <pre>    .Text(m =&gt; m.UserName)</pre>
 </div>
 
-Note that the user control (or let’s just call it view in the future) implements the generic interface **IOpinionatedControl<TModel>** where in this case the generic parameter **TModel** is equal to the view model **SampleViewModel**. This interface is defined as follows
+Note that the user control (or let’s just call it view in the future) implements the generic interface **IOpinionatedControl&lt;TModel&gt;** where in this case the generic parameter **TModel** is equal to the view model **SampleViewModel**. This interface is defined as follows
 
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IOpinionatedControl&lt;TModel&gt; : IOpinionatedControl</pre>
-    
     <pre>    <span style="color: #0000ff">where</span> TModel : <span style="color: #0000ff">class</span></pre>
-    
     <pre>{</pre>
-    
     <pre>    TModel Model { get; }</pre>
-    
     <pre>}</pre></p>
   </div>
 </div>
@@ -390,13 +274,9 @@ and it inherits from this interface
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IOpinionatedControl</pre>
-    
     <pre>{</pre>
-    
     <pre>    <span style="color: #0000ff">void</span> SetModel(IViewModel viewModel);</pre>
-    
     <pre>    <span style="color: #0000ff">void</span> Initialize();</pre>
-    
     <pre>}</pre></p>
   </div>
 </div>
@@ -405,24 +285,17 @@ which is its non generic variant.
 
 ### Extension methods for the view
 
-To permit us to easily create a TextBoxBinder instance for a given TextBox we now define extension methods for our views. Since all of our views implement the generic interface **IOpinionatedControl<TModel>** described above we will write the extension methods for objects which implement this interface.
+To permit us to easily create a TextBoxBinder instance for a given TextBox we now define extension methods for our views. Since all of our views implement the generic interface **IOpinionatedControl&lt;TModel&gt;** described above we will write the extension methods for objects which implement this interface.
 
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> <span style="color: #0000ff">class</span> ControlBinderViewExtensions</pre>
-    
     <pre>{</pre>
-    
     <pre>    <span style="color: #0000ff">public</span> <span style="color: #0000ff">static</span> TextBoxBinder&lt;TModel&gt; WithTextBox&lt;TModel&gt;(<span style="color: #0000ff">this</span> IOpinionatedControl&lt;TModel&gt; view, TextBox control)</pre>
-    
     <pre>        <span style="color: #0000ff">where</span> TModel : <span style="color: #0000ff">class</span></pre>
-    
     <pre>    {</pre>
-    
     <pre>        <span style="color: #0000ff">return</span> <span style="color: #0000ff">new</span> TextBoxBinder&lt;TModel&gt;(view.Model, control);</pre>
-    
     <pre>    }</pre>
-    
     <pre>}</pre></p>
   </div>
 </div>

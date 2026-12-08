@@ -34,7 +34,7 @@ If I employ the DIP and interface-based design, what exactly am I isolating my c
 
 When I use Rhino Mocks in the new AAA syntax, I wind up using only three techniques/methods in 99% of cases:
 
-  * MockRepository.GenerateMock<T> to supply my class under test with any dependencies it needs to work
+  * MockRepository.GenerateMock&lt;T&gt; to supply my class under test with any dependencies it needs to work
   * Stub extension method to control indirect inputs
   * AssertWasCalled extension method to verify indirect outputs
 

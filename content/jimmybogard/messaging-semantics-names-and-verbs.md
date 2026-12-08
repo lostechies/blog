@@ -38,7 +38,7 @@ Examples:
 
 Replies often describe the result of a command, and are usually tied 1:1 with a specific command. Or, a more general result can be used.
 
-So if you Bus.Send a message that is worded in past tense, or Bus.Publish a message that seems rather bossy (Bus.Publish<UpdateCache>) then your interaction and semantics are off.
+So if you Bus.Send a message that is worded in past tense, or Bus.Publish a message that seems rather bossy (Bus.Publish&lt;UpdateCache&gt;) then your interaction and semantics are off.
 
 Next up – ownership.
 

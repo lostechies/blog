@@ -363,7 +363,7 @@ This anonymous function is discovered and output as follows
 
 [<img style="border-right-width: 0px;border-top-width: 0px;border-bottom-width: 0px;border-left-width: 0px" border="0" alt="image" src="https://lostechies.com/content/gabrielschenker/uploads/2011/03/image_thumb_5DC93338.png" width="286" height="57" />](https://lostechies.com/content/gabrielschenker/uploads/2011/03/image_251E892B.png) 
 
-The first part of the name <PublicVoidFunction> is taken from the method that contains the anonymous function definition.
+The first part of the name &lt;PublicVoidFunction&gt; is taken from the method that contains the anonymous function definition.
 
 ## Second step – Injecting instrumentation code
 

@@ -39,43 +39,30 @@ If I were writing ruby and rspec tests, I wouldn’t have this problem. I could 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> describe <span style="color: #006080">"when something is happening here"</span> <span style="color: #0000ff">do</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>   it <span style="color: #006080">"should do this thing"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>   </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>   it <span style="color: #006080">"should do that thing"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>   </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>   it <span style="color: #006080">"should do some other thing"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span> end</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -106,31 +93,22 @@ If I were writing ruby and rspec tests, I wouldn’t have this problem. I could 
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> [Test]</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> some_test_that_i_will_care_about_soon()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>   Assert.NotYetImplemented();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

@@ -16,24 +16,24 @@ I&#8217;ve always thought that the [using statement](http://msdn2.microsoft.com/
 <pre><span style="color: blue">public string </span>GetFileTextForParsing(<span style="color: blue">string </span>path)
 {
     <span style="color: blue">string </span>contents = <span style="color: blue">null</span>;
-
+<span></span>
     <span style="color: blue">using</span>(<span style="color: #2b91af">StreamReader </span>reader = <span style="color: #2b91af">File</span>.OpenText(path))
     {
         contents = reader.ReadToEnd();
     }
-
+<span></span>
     <span style="color: blue">return </span>contents;
 }
 </pre>
 
 [](http://11011.net/software/vspaste)
 
-The using statement allows me to create scope for a variable, ensuring any expensive resources are cleaned up at the end of the using block.&nbsp; To be able to take advantage of the using statement, the variable created inside the &#8220;using (<object instantiated>)&#8221; must implement the [IDisposable](http://msdn2.microsoft.com/en-us/library/aax125c9.aspx) interface.
+The using statement allows me to create scope for a variable, ensuring any expensive resources are cleaned up at the end of the using block.&nbsp; To be able to take advantage of the using statement, the variable created inside the &#8220;using (&lt;object instantiated&gt;)&#8221; must implement the [IDisposable](http://msdn2.microsoft.com/en-us/library/aax125c9.aspx) interface.
 
 At a recent presentation of the new ASP.NET MVC framework, I saw a rather strange use of the using statement that bordered on abuse.&nbsp; It&#8217;s from the [MVC Toolkit](http://go.microsoft.com/fwlink/?LinkID=106001&clcid=0x409), which [Rob Conery](http://blog.wekeroad.com/) introduced [a while back](http://blog.wekeroad.com/2007/12/05/aspnet-mvc-preview-using-the-mvc-ui-helpers/).&nbsp; The UI helpers are very nice, but it introduced a rather interesting way of creating HTML form elements:
 
 <pre><span style="background: #ffee62">&lt;%</span> <span style="color: blue">using </span>(Html.Form&lt;HomeController&gt;(action=&gt;action.Index())) { <span style="background: #ffee62">%&gt;
-
+<span></span>
 </span><span style="color: blue">&lt;</span><span style="color: #a31515">input </span><span style="color: red">type</span><span style="color: blue">="text" </span><span style="color: red">id</span><span style="color: blue">="search" /&gt;
 
 &lt;</span><span style="color: #a31515">input </span><span style="color: red">type</span><span style="color: blue">="button" </span><span style="color: red">value</span><span style="color: blue">="Submit" /&gt;
@@ -65,7 +65,7 @@ Figuring out if I can use the using statement with a given object or method call
 Additionally, there&#8217;s nothing stopping me from _not_ using the using statement.&nbsp; For example, in the ASP.NET example above, let&#8217;s try removing the using statement:
 
 <pre><span style="background: #ffee62">&lt;%</span> Html.Form&lt;<span style="color: #2b91af">HomeController</span>&gt;(action=&gt;action.Index()); <span style="background: #ffee62">%&gt;
-
+<span></span>
 </span><span style="color: blue">&lt;</span><span style="color: #a31515">input </span><span style="color: red">type</span><span style="color: blue">="text" </span><span style="color: red">id</span><span style="color: blue">="search" /&gt;
 
 &lt;</span><span style="color: #a31515">input </span><span style="color: red">type</span><span style="color: blue">="button" </span><span style="color: red">value</span><span style="color: blue">="Submit" /&gt;
