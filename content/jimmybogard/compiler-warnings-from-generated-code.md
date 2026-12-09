@@ -25,8 +25,9 @@ Shadowing warnings aren&#8217;t new to me, but this one is especially strange si
 
 But how can I get rid of the other one?&nbsp; I tried all sorts of magic:
 
-  * Shadowing and exposing as virtual (the [subclass and override method](https://lostechies.com/blogs/jimmy_bogard/archive/2007/08/31/legacy-code-testing-techniques-subclass.aspx)) 
-      * Shadowing and preventing overriding by using the new and sealed modifiers on that property</ul> 
+* Shadowing and exposing as virtual (the [subclass and override method](https://lostechies.com/blogs/jimmy_bogard/archive/2007/08/31/legacy-code-testing-techniques-subclass.aspx))
+* Shadowing and preventing overriding by using the new and sealed modifiers on that property
+
     Nothing worked.&nbsp; No matter what, the Profile property would get created.&nbsp; What does that code file actually look like?&nbsp; Here&#8217;s the more interesting part:
     
     <div class="CodeFormatContainer">

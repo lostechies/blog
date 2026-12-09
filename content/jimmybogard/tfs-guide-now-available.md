@@ -21,18 +21,20 @@ This document was put out by the [Microsoft Patterns and Practices](http://msdn2
 
 The book is laid out into separate parts:
 
-  * Fundamentals 
-      * Source Control 
-          * Builds 
-              * Large Project Consideration 
-                  * Project Management 
-                      * Process Templates 
-                          * Reporting 
-                              * Setting Up and Maintaining</ul> 
-                            It finishes out with a list of:
-                            
-                              * Guidelines 
-                                  * Practices 
-                                      * Questions and Answers 
-                                          * How Tos</ul> 
-                                        All in all, a pretty nice reference, and something I really wish I had a year ago.
+* Fundamentals
+* Source Control
+* Builds
+* Large Project Consideration
+* Project Management
+* Process Templates
+* Reporting
+* Setting Up and Maintaining
+
+It finishes out with a list of:
+
+* Guidelines
+* Practices
+* Questions and Answers
+* How Tos
+
+All in all, a pretty nice reference, and something I really wish I had a year ago.

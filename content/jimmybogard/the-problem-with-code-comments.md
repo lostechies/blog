@@ -41,13 +41,15 @@ If I can&#8217;t test a code comment, I can&#8217;t verify it.&nbsp; Untested or
 
 So if code comments are bad (there are exceptions of course), what should I do instead?
 
-  * Refactor code so that it is soluble 
-      * Refactor code so that it is testable 
-          * Use intention-revealing names for classes and members 
-              * Use intention-revealing names for tests</ul> 
-            There are always exceptions to the rule, and some scenarios where code comments are appropriate&nbsp;could be:
-            
-              * Explaining third-party libraries, like MSMQ, etc.&nbsp;(that should be hidden behind interfaces anyway) 
-                  * Explaining test results (rare) 
-                      * Explaining usage of a third-party framework like ASP.NET where your code is intimate with their framework</ul> 
-                    I&#8217;d say 99 times out of 100, when I encounter a code comment, I just&nbsp;use [Extract Method](http://www.refactoring.com/catalog/extractMethod.html) on&nbsp;the block being commented with a name that might include some of the comment.&nbsp; Tools like [ReSharper](http://www.jetbrains.com/resharper/) will actually examine your code comments and suggest a good name.&nbsp; When&nbsp;the code comment block is extracted in a method, it&#8217;s testable, and now I can enforce the behavior through a test, eliminating the need for the comment.&nbsp;
+* Refactor code so that it is soluble
+* Refactor code so that it is testable
+* Use intention-revealing names for classes and members
+* Use intention-revealing names for tests
+
+There are always exceptions to the rule, and some scenarios where code comments are appropriate&nbsp;could be:
+
+* Explaining third-party libraries, like MSMQ, etc.&nbsp;(that should be hidden behind interfaces anyway)
+* Explaining test results (rare)
+* Explaining usage of a third-party framework like ASP.NET where your code is intimate with their framework
+
+I&#8217;d say 99 times out of 100, when I encounter a code comment, I just&nbsp;use [Extract Method](http://www.refactoring.com/catalog/extractMethod.html) on&nbsp;the block being commented with a name that might include some of the comment.&nbsp; Tools like [ReSharper](http://www.jetbrains.com/resharper/) will actually examine your code comments and suggest a good name.&nbsp; When&nbsp;the code comment block is extracted in a method, it&#8217;s testable, and now I can enforce the behavior through a test, eliminating the need for the comment.&nbsp;

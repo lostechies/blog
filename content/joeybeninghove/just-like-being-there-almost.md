@@ -12,10 +12,11 @@ Unfortunately I haven&#8217;t been able to make it to any of the jazzy conferenc
 
 So for those of you, like me, who for whatever reason can&#8217;t make it to some of these conferences, here are a few good places to start:
 
-  * [Confreaks](http://www.confreaks.com/) (these guys do an awesome job, giving you widescreen videos with the slides/code side by side with the presenter) 
-      * [ScribeMedia](http://www.scribemedia.org/category/web-20/) (where I originally watched the RailsConf 2006 stuff) 
-          * [Parleys](http://www.parleys.com/display/PARLEYS/Home) (saw an awesome DDD video here once) 
-              * [Google Videos](http://video.google.com/) (of course) </ul> 
-            I&#8217;m sure there are many more, so leave a comment with some more good post-conference resources if you know of any.
-            
-            (Hopefully my ability to join in the conference goodness will be a bit better in the coming year)
+* [Confreaks](http://www.confreaks.com/) (these guys do an awesome job, giving you widescreen videos with the slides/code side by side with the presenter)
+* [ScribeMedia](http://www.scribemedia.org/category/web-20/) (where I originally watched the RailsConf 2006 stuff)
+* [Parleys](http://www.parleys.com/display/PARLEYS/Home) (saw an awesome DDD video here once)
+* [Google Videos](http://video.google.com/) (of course)
+
+I&#8217;m sure there are many more, so leave a comment with some more good post-conference resources if you know of any.
+
+(Hopefully my ability to join in the conference goodness will be a bit better in the coming year)

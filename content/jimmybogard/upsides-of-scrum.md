@@ -14,12 +14,13 @@ Scrum is a bit of the same. It has the potential, in some scenarios, to work rea
 
 Scrum does have its upsides:
 
-  * Forces iterative development 
-      * Forces regular feedback 
-          * Forces business participation 
-              * Forces a single voice of direction (product owner)</ul> 
-            In some situations, especially large IT organizations, I’ve seen Scrum work really well. These are scenarios where you might have disparate organizations with no common authority in their HR hierarchy. **We could** **measure our success on participation of other business units by their distance away from us on the org chart**, following chains of command. In fact, there’s probably a PhD thesis out there talking about effectiveness of teams given their distance as plotted on a directed graph.
-            
-            Organizations and divisions that don’t have a common goal or have competing interests and conflicting schedules can benefit from an outside force to ensure that regular delivery happens. Often, I’ve seen places where constraints are lifted on regular delivery through sprints and measured productivity and delivery drops precipitously. **Sprints tended to force apparent dysfunction into some level of stasis and a modicum of collaboration.**
-            
-            While not always fun or ideal, these externally forced heartbeats act as sort of a pacemaker to the value delivery system. Remove the pacemaker, and the patient suffers or potentially dies. Apply the pacemaker, and although the patient isn’t going to run a marathon, they can lead much more normal life. The team might not ever get any better at delivery until they break the bonds of Scrum’s ceremony, but in some cases, **Scrum is as good as it’s ever going to get**.
+* Forces iterative development
+* Forces regular feedback
+* Forces business participation
+* Forces a single voice of direction (product owner)
+
+In some situations, especially large IT organizations, I’ve seen Scrum work really well. These are scenarios where you might have disparate organizations with no common authority in their HR hierarchy. **We could** **measure our success on participation of other business units by their distance away from us on the org chart**, following chains of command. In fact, there’s probably a PhD thesis out there talking about effectiveness of teams given their distance as plotted on a directed graph.
+
+Organizations and divisions that don’t have a common goal or have competing interests and conflicting schedules can benefit from an outside force to ensure that regular delivery happens. Often, I’ve seen places where constraints are lifted on regular delivery through sprints and measured productivity and delivery drops precipitously. **Sprints tended to force apparent dysfunction into some level of stasis and a modicum of collaboration.**
+
+While not always fun or ideal, these externally forced heartbeats act as sort of a pacemaker to the value delivery system. Remove the pacemaker, and the patient suffers or potentially dies. Apply the pacemaker, and although the patient isn’t going to run a marathon, they can lead much more normal life. The team might not ever get any better at delivery until they break the bonds of Scrum’s ceremony, but in some cases, **Scrum is as good as it’s ever going to get**.

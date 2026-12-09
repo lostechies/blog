@@ -52,13 +52,13 @@ Strong knowledge of:
 
 Knowledge in any of the following areas is a plus: 
 
-  * C++ 
-      * Java 
-          * MSSQL 2000/2005 
-              * IIS 
-                  * Windows Share point Services 
-                      * Windows Server 2003 
-                          * WSE (Web Service Enhancements) 
-                              * Large development projects and system architecture 
-                                  * ASP 
-                                      * COM+ </ul>
+* C++
+* Java
+* MSSQL 2000/2005
+* IIS
+* Windows Share point Services
+* Windows Server 2003
+* WSE (Web Service Enhancements)
+* Large development projects and system architecture
+* ASP
+* COM+

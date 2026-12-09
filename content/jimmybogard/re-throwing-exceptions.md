@@ -170,10 +170,11 @@ Note that when I threw a different exception, I passed in the original exception
 
 Without a proper stack trace, you can be absolutely lost in trying to debug an exception.&nbsp; To keep your sanity and potentially your health (from getting thrashed by other developers), just follow a couple easy guidelines:
 
-  * When re-throwing exceptions, use &#8220;throw;&#8221; instead of &#8220;throw ex;&#8221; 
-      * When wrapping exceptions, use a constructor that takes the inner exception</ul> 
-    I didn&#8217;t get into swallowing exceptions, that&#8217;s an even worse nightmare.&nbsp; I&#8217;ll save that one for a future post.
-    
-    ### For IL buffs
-    
-    The difference between &#8220;throw;&#8221; and &#8220;throw ex;&#8221; is actually in the IL.&nbsp; Two different IL instructions are used, &#8220;rethrow&#8221; and &#8220;throw&#8221; respectively.&nbsp; This functionality isn&#8217;t magic, it&#8217;s built into the Framework at the IL level.
+* When re-throwing exceptions, use &#8220;throw;&#8221; instead of &#8220;throw ex;&#8221;
+* When wrapping exceptions, use a constructor that takes the inner exception
+
+I didn&#8217;t get into swallowing exceptions, that&#8217;s an even worse nightmare.&nbsp; I&#8217;ll save that one for a future post.
+
+### For IL buffs
+
+The difference between &#8220;throw;&#8221; and &#8220;throw ex;&#8221; is actually in the IL.&nbsp; Two different IL instructions are used, &#8220;rethrow&#8221; and &#8220;throw&#8221; respectively.&nbsp; This functionality isn&#8217;t magic, it&#8217;s built into the Framework at the IL level.

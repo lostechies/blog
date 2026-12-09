@@ -30,5 +30,5 @@ I might consider doing a TDD 101 the day before the next CodingDojo for folks wh
 
 Anyhow, thanks for everyone who attended/participated/contributed, sorry for everyone who couldn&#8217;t. Below are some links from the event in case you were curious:
 
-  * [Assembla Project page](http://www.assembla.com/wiki/show/austintddcodingdojo) 
-      * [Flickr Photo Set](http://www.flickr.com/photos/15936983@N04/sets/72157603883173852/)</ul>
+* [Assembla Project page](http://www.assembla.com/wiki/show/austintddcodingdojo)
+* [Flickr Photo Set](http://www.flickr.com/photos/15936983@N04/sets/72157603883173852/)

@@ -17,29 +17,31 @@ Here&#8217;s a list of things that I installed for both OS&#8217;s
 
 Apple
 
-  * Ruby on Rails Environment already installed on Leopard! 
-      * TextMate 
-          * FireFox with FireBug (definately a must) 
-              * Freemind (Mind mapping software for notes and brainstorming) 
-                  * Cord (Remote Desktop software) 
-                      * Colloquy (IRC channel so I can hang out in #alt.net on freenode) 
-                          * svnX (svn is installed on leopard by default, but I like having a GUI sometimes) 
-                              * Mac OSX Software Updates (to get Boot Camp)</ul> 
-                            Windows
-                            
-                              * Windows Updates (like 36 of em) 
-                                  * Visual Studio 2005 
-                                      * VisualSVN 
-                                          * ReSharper for Visual Studio 
-                                              * TortoiseSVN 
-                                                  * SQL Server Management Studio 
-                                                      * Windows Live Writer</ul> 
-                                                    When setting up the development environment on the Apple I was going to install MySQL to use for RoR development but after some searching I found out that MySQL has not yet released an install for MySQL on Leopard yet. This didn&#8217;t matter though because RoR uses Sqlite by default.
-                                                    
-                                                    So the first step was to transfer files from my old macbook to my new MBP. If you are migrating from an old mac and have the benefit of coming from leopard then the easiest path would be to perform a backup to an external hdd and then use migration assistant to restore to your new macbook with time machine. In my instance I didn&#8217;t have enough data to justify this so I simply just backed everything up to dvd and popped it in my new macbook pro.
-                                                    
-                                                    Next task was to get Bootcamp installed. A couple of coworkers and myself experimented with VMWare Fusion in a couple of different configurations in the past and the best performance is to install windows on a bootcamp partition and then run the bootcamp partition within vmware. I created a 15gb partition and I was off.
-                                                    
-                                                    After installed Bootcamp and Windows XP, I then rebooted into Leopard and installed VMWare Fusion. When fusion was finished installing the Bootcamp Partition will automatically show up under the list of available virtual machines too boot from.
-                                                    
-                                                    The rest is pretty much self explanatory. Enjoy!
+* Ruby on Rails Environment already installed on Leopard!
+* TextMate
+* FireFox with FireBug (definately a must)
+* Freemind (Mind mapping software for notes and brainstorming)
+* Cord (Remote Desktop software)
+* Colloquy (IRC channel so I can hang out in #alt.net on freenode)
+* svnX (svn is installed on leopard by default, but I like having a GUI sometimes)
+* Mac OSX Software Updates (to get Boot Camp)
+
+Windows
+
+* Windows Updates (like 36 of em)
+* Visual Studio 2005
+* VisualSVN
+* ReSharper for Visual Studio
+* TortoiseSVN
+* SQL Server Management Studio
+* Windows Live Writer
+
+When setting up the development environment on the Apple I was going to install MySQL to use for RoR development but after some searching I found out that MySQL has not yet released an install for MySQL on Leopard yet. This didn&#8217;t matter though because RoR uses Sqlite by default.
+
+So the first step was to transfer files from my old macbook to my new MBP. If you are migrating from an old mac and have the benefit of coming from leopard then the easiest path would be to perform a backup to an external hdd and then use migration assistant to restore to your new macbook with time machine. In my instance I didn&#8217;t have enough data to justify this so I simply just backed everything up to dvd and popped it in my new macbook pro.
+
+Next task was to get Bootcamp installed. A couple of coworkers and myself experimented with VMWare Fusion in a couple of different configurations in the past and the best performance is to install windows on a bootcamp partition and then run the bootcamp partition within vmware. I created a 15gb partition and I was off.
+
+After installed Bootcamp and Windows XP, I then rebooted into Leopard and installed VMWare Fusion. When fusion was finished installing the Bootcamp Partition will automatically show up under the list of available virtual machines too boot from.
+
+The rest is pretty much self explanatory. Enjoy!

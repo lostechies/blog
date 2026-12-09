@@ -21,14 +21,15 @@ From what I understand, several major insurance carriers are starting to [cover 
 
 **Benefits of cord blood:** 
 
-  * There is very little risk to the donor. 
-      * Since cord blood immune cells are less mature, they are more easily accepted by the patient when used in transplantation. As a result, patients with a less than perfect immune match can now be treated 
-          * There are fewer immune complications after transplantation. 
-              * Since cord blood is banked and ready to use, it is immediately available when a patient needs it. </ul> 
-            **Some of the diseases currently treated with cord blood:** 
-            
-              * Leukemia & other blood cancers 
-                  * Aplastic anemia 
-                      * Lymphoma 
-                          * Deficiencies of the immune system 
-                              * Genetic disorders such as sickle cell anemia </ul>
+* There is very little risk to the donor.
+* Since cord blood immune cells are less mature, they are more easily accepted by the patient when used in transplantation. As a result, patients with a less than perfect immune match can now be treated
+* There are fewer immune complications after transplantation.
+* Since cord blood is banked and ready to use, it is immediately available when a patient needs it.
+
+**Some of the diseases currently treated with cord blood:** 
+
+* Leukemia & other blood cancers
+* Aplastic anemia
+* Lymphoma
+* Deficiencies of the immune system
+* Genetic disorders such as sickle cell anemia

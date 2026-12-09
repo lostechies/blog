@@ -78,6 +78,7 @@ Now it&#8217;s fairly clear to Joe that&nbsp;there is&nbsp;a requirement to log 
 
 So when should we swallow exceptions?
 
-  * When execution needs to continue despite an error 
-      * The expected behavior of the system is to continue operating and not to crash</ul> 
-    By following these guidelines, you&#8217;d probably notice that 99 times out of 100, you&#8217;ll always re-throw the exception.&nbsp; And when you do swallow exceptions, it&#8217;s&nbsp;usually in the top level modules of a system.&nbsp; So be kind, don&#8217;t swallow exceptions, and some day Joe will thank you for it.
+* When execution needs to continue despite an error
+* The expected behavior of the system is to continue operating and not to crash
+
+By following these guidelines, you&#8217;d probably notice that 99 times out of 100, you&#8217;ll always re-throw the exception.&nbsp; And when you do swallow exceptions, it&#8217;s&nbsp;usually in the top level modules of a system.&nbsp; So be kind, don&#8217;t swallow exceptions, and some day Joe will thank you for it.

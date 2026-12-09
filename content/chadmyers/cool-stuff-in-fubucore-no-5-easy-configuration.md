@@ -95,14 +95,15 @@ That’s pretty much it. Wire up the scanner, wire up an ISettingsProvider imple
 
 Hopefully you can see a bunch of possibilities with the ISettingsProvider. We’ve imagined doing all sorts of things which should be possible:
 
-  * Loading settings from the Database 
-      * Loading settings from an encrypted storage source 
-          * Loading settings dynamically every time they’re requested (allowing for runtime setting changes without needing to restart the app) 
-              * Loading settings from multiple config sources (some in the DB, some in config files, some in encrypted storage)</ul> 
-            (the more observant among you probably noticed our imagination of the future does not involve System.Configuration if we can help it).
-            
-            In fact, the Bottles deployment stuff that Jeremy and Dru are doing that I mentioned in the last post involves a multi-config source settings provider that provides a lot of flexibility in configuration and deployment. Keep an eye out for that in the near future from either [Jeremy](http://codebetter.com/jeremymiller) or [Dru](http://codebetter.com/drusellers/).
-            
-            ## Summary
-            
-            Hopefully you got some useful ideas and practical next steps from this post. If you come up with any cool ISettingsProviders in your usage, please let us know and contribute them back if they’re not “secret sauce” for you.
+* Loading settings from the Database
+* Loading settings from an encrypted storage source
+* Loading settings dynamically every time they’re requested (allowing for runtime setting changes without needing to restart the app)
+* Loading settings from multiple config sources (some in the DB, some in config files, some in encrypted storage)
+
+(the more observant among you probably noticed our imagination of the future does not involve System.Configuration if we can help it).
+
+In fact, the Bottles deployment stuff that Jeremy and Dru are doing that I mentioned in the last post involves a multi-config source settings provider that provides a lot of flexibility in configuration and deployment. Keep an eye out for that in the near future from either [Jeremy](http://codebetter.com/jeremymiller) or [Dru](http://codebetter.com/drusellers/).
+
+## Summary
+
+Hopefully you got some useful ideas and practical next steps from this post. If you come up with any cool ISettingsProviders in your usage, please let us know and contribute them back if they’re not “secret sauce” for you.

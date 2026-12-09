@@ -13,23 +13,24 @@ aliases: "/blogs/joe_ocampo/archive/2007/09/04/nbehave-story-authoring.aspx/"
 
 Some of the new features include:
 
-  * Pending scenarios 
-      * Console runner 
-          * Decorate your tests with &#8220;Theme&#8221; and &#8220;Story&#8221; attributes 
-              * Scenario result totals 
-                  * Dry run output</ul> </ul> </ul> 
-            I could go on but Jimmy does a much better job at explaining the usage of NBehave.
-            
-            As with any open source project we are always looking for contributors to add to the functionality of NBehave.&nbsp; Some of the features that are on the horizon are:
-            
-              * Integration with testing/specification frameworks 
-                
-                  * The story for authoring the &#8220;Then&#8221; part of the scenario still isn&#8217;t that great
-                  * Features targeted for automated builds/CI 
-                      * XML output 
-                          * A nice XSLT formatter for XML output 
-                              * HTML output of stories in addition to raw text 
-                                  * Integration with CC.NET</ul> 
-                                  * Setup/Teardown for stories/themes, with appropriate BDD names 
-                                      * Not sure, since having everything encapsulated in the story can direct my API better</ul> </ul> 
-                                Ordo Ab Chao!
+* Pending scenarios
+* Console runner
+* Decorate your tests with &#8220;Theme&#8221; and &#8220;Story&#8221; attributes
+* Scenario result totals
+* Dry run output
+
+I could go on but Jimmy does a much better job at explaining the usage of NBehave.
+
+As with any open source project we are always looking for contributors to add to the functionality of NBehave.&nbsp; Some of the features that are on the horizon are:
+
+* Integration with testing/specification frameworks
+* The story for authoring the &#8220;Then&#8221; part of the scenario still isn&#8217;t that great
+* Features targeted for automated builds/CI
+    * XML output
+    * A nice XSLT formatter for XML output
+    * HTML output of stories in addition to raw text
+    * Integration with CC.NET
+* Setup/Teardown for stories/themes, with appropriate BDD names
+    * Not sure, since having everything encapsulated in the story can direct my API better
+
+Ordo Ab Chao!

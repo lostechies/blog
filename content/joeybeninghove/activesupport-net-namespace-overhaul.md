@@ -14,15 +14,17 @@ Figured I&#8217;d try and get this nailed down as early as possible.&nbsp; So af
 
 Instead of:
 
-  * using ActiveSupport.Core.Extensions.String;&nbsp; // containing string extensions for access, conversions, etc. 
-      * using ActiveSupport.Core.Extensions.Integer;&nbsp; // containing integer extensions for access, inflections, etc. 
-          * &#8230; </ul> 
-        > It&#8217;s now just this:
-        
-          * using ActiveSupport;&nbsp; // just basic extensions 
-              * using ActiveSupport.Access // all accessor-based extensions for ALL types 
-                  * using ActiveSupport.Conversions // all conversion-based extensions for ALL types 
-                      * &#8230; </ul> 
-                    I&#8217;m pretty much thinking the accessor based stuff will probably get used the most.&nbsp; But either way, by grouping this way, I&#8217;m hoping they&#8217;ll be a bit easier use.&nbsp; And of course when our R# 4.0 EAP shows up next (right [Ilya](http://resharper.blogspot.com/)? 🙂 all of this namespace&#8217;ry will must magically work for us.&nbsp; 🙂
-                    
-                    What do you think?&nbsp; Is this a better approach to keeping things clean and organized?
+* using ActiveSupport.Core.Extensions.String;&nbsp; // containing string extensions for access, conversions, etc.
+* using ActiveSupport.Core.Extensions.Integer;&nbsp; // containing integer extensions for access, inflections, etc.
+* &#8230;
+
+> It&#8217;s now just this:
+
+* using ActiveSupport;&nbsp; // just basic extensions
+* using ActiveSupport.Access // all accessor-based extensions for ALL types
+* using ActiveSupport.Conversions // all conversion-based extensions for ALL types
+* &#8230;
+
+I&#8217;m pretty much thinking the accessor based stuff will probably get used the most.&nbsp; But either way, by grouping this way, I&#8217;m hoping they&#8217;ll be a bit easier use.&nbsp; And of course when our R# 4.0 EAP shows up next (right [Ilya](http://resharper.blogspot.com/)? 🙂 all of this namespace&#8217;ry will must magically work for us.&nbsp; 🙂
+
+What do you think?&nbsp; Is this a better approach to keeping things clean and organized?

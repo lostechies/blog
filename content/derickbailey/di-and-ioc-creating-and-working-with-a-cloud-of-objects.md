@@ -40,16 +40,17 @@ The real beauty of this is that we no longer have to care about the implementati
 
 Now that we have our cloud of implementations and abstractions in place, we will need to reconstruct the hierarchy that we want so we can call into ThisClass and have it perform it&#8217;s operations. Here&#8217;s where Dependency Inversion meets up with Inversion of Control. 
 
-  * To create ThisClass, we need an implementation of IDoSomething 
-      * ThatClass implements IDoSomething, so we&#8217;ll instantiate it before ThisClass 
-          * ThatClass needs an instance of IWhatever 
-              * AnotherClass implements IWhatever, so we&#8217;ll instantiate it before ThatClass 
-                  * Once we have AnotherClass instantiated, we can pass it into ThatClass&#8217;s constructor 
-                      * Once we have ThatClass instantiated, we can pass it into ThisClass&#8217;s constructor</ul> 
-                    We end up with a hierarchy of objects that is instantiated in reverse order, like this:
-                    
-                    [<img style="border-top-width: 0px;border-left-width: 0px;border-bottom-width: 0px;border-right-width: 0px" height="243" alt="Reconstructing The Hierarchy Of Depdencies" src="https://lostechies.com/content/derickbailey/uploads/2011/03DependencyInversionAndTheCloudOfObjects_8D80/image_thumb_4.png" width="260" border="0" />](https://lostechies.com/content/derickbailey/uploads/2011/03DependencyInversionAndTheCloudOfObjects_8D80/image_11.png) 
-                    
-                    We have now successfully inverted our system&#8217;s construction &#8211; each implementation detail is created and passed into the the object that depends on it, re-creating our hierarchy from the bottom up. In the end, we have an instance of ThisClass that we can call into, with the same basic hierarchy of classes that we started with. The real difference is that now we can change this hierarchy at any time without worrying about breaking the functionality of the system.
-                    
-                    Once we have our Dependency Inversion and Inversion of Control in place, we can start utilizing the existing IoC frameworks to automatically create our hierarchy of objects based on the advertised dependencies (an advertised dependency is a dependency that is specified as a constructor parameter of a class). Tools like <a href="http://structuremap.sourceforge.net/Default.htm" target="_blank">StructureMap</a>, <a href="http://www.springframework.net/" target="_blank">Spring.net</a>, <a href="http://www.castleproject.org/container/index.html" target="_blank">Windsor</a>, <a href="http://ninject.org/" target="_blank">Ninject</a>, and others, all provide automagic ways of creating each dependency of the object that is requested, all the way up/down the hierarchy. Utilizing one of these IoC containers can greatly simplify our code base and eliminate the many object instantiations that would start to liter our code. As I said in my previous post, I know all about what not to do with IoC containers. Good IoC usage, though, is another subject for <a href="https://lostechies.com/blogs/jimmy_bogard/archive/2008/09/12/some-ioc-container-guidelines.aspx" target="_blank">another post</a>.
+* To create ThisClass, we need an implementation of IDoSomething
+* ThatClass implements IDoSomething, so we&#8217;ll instantiate it before ThisClass
+* ThatClass needs an instance of IWhatever
+* AnotherClass implements IWhatever, so we&#8217;ll instantiate it before ThatClass
+* Once we have AnotherClass instantiated, we can pass it into ThatClass&#8217;s constructor
+* Once we have ThatClass instantiated, we can pass it into ThisClass&#8217;s constructor
+
+We end up with a hierarchy of objects that is instantiated in reverse order, like this:
+
+[<img style="border-top-width: 0px;border-left-width: 0px;border-bottom-width: 0px;border-right-width: 0px" height="243" alt="Reconstructing The Hierarchy Of Depdencies" src="https://lostechies.com/content/derickbailey/uploads/2011/03DependencyInversionAndTheCloudOfObjects_8D80/image_thumb_4.png" width="260" border="0" />](https://lostechies.com/content/derickbailey/uploads/2011/03DependencyInversionAndTheCloudOfObjects_8D80/image_11.png) 
+
+We have now successfully inverted our system&#8217;s construction &#8211; each implementation detail is created and passed into the the object that depends on it, re-creating our hierarchy from the bottom up. In the end, we have an instance of ThisClass that we can call into, with the same basic hierarchy of classes that we started with. The real difference is that now we can change this hierarchy at any time without worrying about breaking the functionality of the system.
+
+Once we have our Dependency Inversion and Inversion of Control in place, we can start utilizing the existing IoC frameworks to automatically create our hierarchy of objects based on the advertised dependencies (an advertised dependency is a dependency that is specified as a constructor parameter of a class). Tools like <a href="http://structuremap.sourceforge.net/Default.htm" target="_blank">StructureMap</a>, <a href="http://www.springframework.net/" target="_blank">Spring.net</a>, <a href="http://www.castleproject.org/container/index.html" target="_blank">Windsor</a>, <a href="http://ninject.org/" target="_blank">Ninject</a>, and others, all provide automagic ways of creating each dependency of the object that is requested, all the way up/down the hierarchy. Utilizing one of these IoC containers can greatly simplify our code base and eliminate the many object instantiations that would start to liter our code. As I said in my previous post, I know all about what not to do with IoC containers. Good IoC usage, though, is another subject for <a href="https://lostechies.com/blogs/jimmy_bogard/archive/2008/09/12/some-ioc-container-guidelines.aspx" target="_blank">another post</a>.

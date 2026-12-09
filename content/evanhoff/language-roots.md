@@ -149,9 +149,10 @@ Oh, and Modula-3 also shipped with an AST (Abstract Syntax Tree) implementation.
 
 For the interested, you can take a quick glance at the following language families:
 
-  * <a href="http://en.wikipedia.org/wiki/BCPL" target="_blank">BCPL</a> (Basic Combined Programming Language)- The family to which C and C++ belong 
-      * <a href="http://en.wikipedia.org/wiki/ALGOL" target="_blank">ALGOL</a> &#8211; The family to which Modula-3 and C#&nbsp;belong (along with&nbsp;its .NET siblings) 
-          * The mathematics based languages, such as <a href="http://en.wikipedia.org/wiki/Lisp_programming_language" target="_blank">Lisp</a></ul> 
-        It seems that a large portion of what we think of as Microsoft&#8217;s .NET was really designed by Digital (later to become Compaq, later to become HP).
-        
-        An interesting side note of Modula-3 is that simplicity was a major goal of the language.&nbsp; The designers gave themselves a mandate to produce a language which could adequately be described in 50 pages or less.
+* <a href="http://en.wikipedia.org/wiki/BCPL" target="_blank">BCPL</a> (Basic Combined Programming Language)- The family to which C and C++ belong
+* <a href="http://en.wikipedia.org/wiki/ALGOL" target="_blank">ALGOL</a> &#8211; The family to which Modula-3 and C#&nbsp;belong (along with&nbsp;its .NET siblings)
+* The mathematics based languages, such as <a href="http://en.wikipedia.org/wiki/Lisp_programming_language" target="_blank">Lisp</a>
+
+It seems that a large portion of what we think of as Microsoft&#8217;s .NET was really designed by Digital (later to become Compaq, later to become HP).
+
+An interesting side note of Modula-3 is that simplicity was a major goal of the language.&nbsp; The designers gave themselves a mandate to produce a language which could adequately be described in 50 pages or less.

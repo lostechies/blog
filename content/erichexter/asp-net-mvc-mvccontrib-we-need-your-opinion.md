@@ -45,8 +45,6 @@ Questions I need feedback on:
   
 
 
-  1. Does having the Namespaces and classes browsable in this format provide and value as a user of the mvccontrib project?&nbsp;
-  
-      * If all of the feature documentation from the CodePlex wiki was included in the help file would that make a difference to the value that this documentation provides? (The wiki docs are located here: <http://www.codeplex.com/MVCContrib/Wiki/View.aspx?title=Documentation&referringTitle=Home>)
-  
-          * Is there a better way to provide general api documentation, do you have some examples of something you like?</OL></p>
+1. Does having the Namespaces and classes browsable in this format provide and value as a user of the mvccontrib project?&nbsp;
+2. If all of the feature documentation from the CodePlex wiki was included in the help file would that make a difference to the value that this documentation provides? (The wiki docs are located here: <http://www.codeplex.com/MVCContrib/Wiki/View.aspx?title=Documentation&referringTitle=Home>)
+3. Is there a better way to provide general api documentation, do you have some examples of something you like?

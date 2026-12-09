@@ -196,112 +196,62 @@ That’s great but my team likes to estimate at a more granular level. What they
   
 
 
-  * Story: User login Screen [2 Units]
-  
-    
-  
-    
-    
-      * Tasks
-  
-        
-  
-        
-        
-          * Create html (View)of login screen **[1 Hour]**
-  
-              * Create Controller **[2 Hour]**
-  
-                  * Create User Domain Object (Model) **[1 Hour]**
-  
-                      * Create User Login Service **[1 Hour]**
-  
-                          * Create User Repository **[2 Hour]**
-  
-                              * Create User Mapper **[2 Hour]**
-  
-                                  * Create SQL for User Table **[1 Hour]**</UL></UL></UL>
-                        
-  
-                        Now that you have your task estimated lets rate them on their complexity. What do you mean by complexity? The Complexity is a subjective rating given to each task based on the teams experience level with the task and or their feelings about the complexity of a given task. To keep things simple the team gives each task a rating of **[L]**ow or {**H}**igh. Don’t make this any more complicated than it needs to be. Meaning don’t starting counting lines of code or measuring Cyclomatic complexity ratings on existing classes! Just allow the **developers** to use their best judgment.
-  
-                        
-                        
-                        
-  
-                        
-                        
-                          * Story: User login Screen [2 Units]
-  
-                            
-  
-                            
-                            
-                              * Tasks
-  
-                                
-  
-                                
-                                
-                                  * **[L]** Create html (View)of login screen [1 Hour]
-  
-                                      * **{H}** Create Controller [2 Hour]
-  
-                                          * **[L]** Create User Domain Object (Model) [1 Hour]
-  
-                                              * **{H}** Create User Login Service [1 Hour]
-  
-                                                  * **{H]** Create User Repository [2 Hour]
-  
-                                                      * **{H}** Create User Mapper [2 Hour]
-  
-                                                          * **[L]** Create SQL for User Table [1 Hour] </UL></UL></UL>
-                                                
-  
-                                                So what do the complexity ratings give us? They allow you to plan upfront on what tasks are going to need more than one programmer to insure the integrity of the system is working correctly. Yup that right tell management you planned to have two resources on that task. They also allow you to justify the person hours that are needed in order to complete each task. How? Like this.
-  
-                                                
-                                                
-                                                
-  
-                                                
-                                                
-                                                  * Story: User login Screen [2 Units]
-  
-                                                    
-  
-                                                    
-                                                    
-                                                      * Tasks
-  
-                                                        
-  
-                                                        
-                                                        
-                                                          * [L] Create … screen [1 Hour] **x 1 Developer = 1 Hour**
-  
-                                                              * {H} Create Controller [2 Hour] **x 2 Developers = 4 Hours**
-  
-                                                                  * [L] Create … (Model) [1 Hour] **x 1 Developer = 1 Hour**
-  
-                                                                      * {H} Create … Service [1 Hour] **x 2 Developers = 2 Hours**
-  
-                                                                          * {H} Create … Repository [2 Hour] **x 2 Developers = 4 Hours**
-  
-                                                                              * {H} Create … Mapper [2 Hour**] x 2 Developers = 4 Hours**
-  
-                                                                                  * [L] Create … Table [1 Hour] **x 1 Developer = 1 Hour**</UL>
-                                                                                
-  
-                                                                                  * **Total Estimated Person Hours = 17 Hours**</UL></UL>
-                                                                            
-  
-                                                                            If you are really seasoned team you can take your Total Estimated Person Hours to determine the weight of your story. **I don’t encourage this unless you are a really seasoned team.** Why? Because the purpose of the planning game is not about accuracy of estimation it is about approximation based on experience of the team with system under development. **_Velocity will be adjusted based on the team’s delivery of working software not on their estimates._** All this scale gives you&nbsp;is the equivalent of a target but that doesn’t mean&nbsp;the team will hit it nor should they be reprimanded if they don’t hit it. Team dynamics of forming, storming, norming and performing affect all these variables. All I am trying to give is options for how to justify 2 people at one keyboard to management in terms they will understand.****
-  
-                                                                            
-                                                                            
-                                                                            [<IMG height="57" alt="image" src="https://lostechies.com/content/joeocampo/uploads/2011/03ComplexityBasedProgramming_F85D/image_thumb_4.png" width="374" border="0" />](https://lostechies.com/content/joeocampo/uploads/2011/03ComplexityBasedProgramming_F85D/image_4.png)
-  
-                                                                            
-                                                                            
-                                                                            If you don’t like this approach to paired programming, you may want to consider [Alistar Cockburn’s Crystal Clear](http://www.amazon.com/Crystal-Clear-Human-Powered-Methodology-Development/dp/0201699478) approach of Side by Side programming. As Agile Teams mature they eventually end up here anyway.
+* Story: User login Screen [2 Units]
+    * Tasks
+        * Create html (View)of login screen **[1 Hour]**
+        * Create Controller **[2 Hour]**
+        * Create User Domain Object (Model) **[1 Hour]**
+        * Create User Login Service **[1 Hour]**
+        * Create User Repository **[2 Hour]**
+        * Create User Mapper **[2 Hour]**
+        * Create SQL for User Table **[1 Hour]**
+
+
+Now that you have your task estimated lets rate them on their complexity. What do you mean by complexity? The Complexity is a subjective rating given to each task based on the teams experience level with the task and or their feelings about the complexity of a given task. To keep things simple the team gives each task a rating of **[L]**ow or {**H}**igh. Don’t make this any more complicated than it needs to be. Meaning don’t starting counting lines of code or measuring Cyclomatic complexity ratings on existing classes! Just allow the **developers** to use their best judgment.
+
+
+
+
+
+
+
+* Story: User login Screen [2 Units]
+    * Tasks
+        * **[L]** Create html (View)of login screen [1 Hour]
+        * **{H}** Create Controller [2 Hour]
+        * **[L]** Create User Domain Object (Model) [1 Hour]
+        * **{H}** Create User Login Service [1 Hour]
+        * **{H]** Create User Repository [2 Hour]
+        * **{H}** Create User Mapper [2 Hour]
+        * **[L]** Create SQL for User Table [1 Hour]
+
+
+So what do the complexity ratings give us? They allow you to plan upfront on what tasks are going to need more than one programmer to insure the integrity of the system is working correctly. Yup that right tell management you planned to have two resources on that task. They also allow you to justify the person hours that are needed in order to complete each task. How? Like this.
+
+
+
+
+
+
+
+* Story: User login Screen [2 Units]
+    * Tasks
+        * [L] Create … screen [1 Hour] **x 1 Developer = 1 Hour**
+        * {H} Create Controller [2 Hour] **x 2 Developers = 4 Hours**
+        * [L] Create … (Model) [1 Hour] **x 1 Developer = 1 Hour**
+        * {H} Create … Service [1 Hour] **x 2 Developers = 2 Hours**
+        * {H} Create … Repository [2 Hour] **x 2 Developers = 4 Hours**
+        * {H} Create … Mapper [2 Hour**] x 2 Developers = 4 Hours**
+        * [L] Create … Table [1 Hour] **x 1 Developer = 1 Hour**
+    * **Total Estimated Person Hours = 17 Hours**
+
+
+If you are really seasoned team you can take your Total Estimated Person Hours to determine the weight of your story. **I don’t encourage this unless you are a really seasoned team.** Why? Because the purpose of the planning game is not about accuracy of estimation it is about approximation based on experience of the team with system under development. **_Velocity will be adjusted based on the team’s delivery of working software not on their estimates._** All this scale gives you&nbsp;is the equivalent of a target but that doesn’t mean&nbsp;the team will hit it nor should they be reprimanded if they don’t hit it. Team dynamics of forming, storming, norming and performing affect all these variables. All I am trying to give is options for how to justify 2 people at one keyboard to management in terms they will understand.****
+
+
+
+[<IMG height="57" alt="image" src="https://lostechies.com/content/joeocampo/uploads/2011/03ComplexityBasedProgramming_F85D/image_thumb_4.png" width="374" border="0" />](https://lostechies.com/content/joeocampo/uploads/2011/03ComplexityBasedProgramming_F85D/image_4.png)
+
+
+
+If you don’t like this approach to paired programming, you may want to consider [Alistar Cockburn’s Crystal Clear](http://www.amazon.com/Crystal-Clear-Human-Powered-Methodology-Development/dp/0201699478) approach of Side by Side programming. As Agile Teams mature they eventually end up here anyway.

@@ -29,9 +29,10 @@ _As I&#8217;m starting to build my first RoR application (even though it&#8217;s
 
 _**NOT ONCE&nbsp;have I had to**:_
 
-  * **_Add New Project_** 
-      * **_Add Project References_** 
-          * **_Even Compile!_**</ul> 
-        _Of course, tools like ReSharper definitely help speed things up, coding-wise.&nbsp; But you still have to muck around all of the &#8220;features&#8221; of VS 2005 like projects and references.&nbsp;&nbsp;I&#8217;m starting to imagine&nbsp;how much faster I could deliver more business value if I didn&#8217;t have to worry about stuff like this._
-        
-        </side_note>
+* **_Add New Project_**
+* **_Add Project References_**
+* **_Even Compile!_**
+
+_Of course, tools like ReSharper definitely help speed things up, coding-wise.&nbsp; But you still have to muck around all of the &#8220;features&#8221; of VS 2005 like projects and references.&nbsp;&nbsp;I&#8217;m starting to imagine&nbsp;how much faster I could deliver more business value if I didn&#8217;t have to worry about stuff like this._
+
+</side_note>
