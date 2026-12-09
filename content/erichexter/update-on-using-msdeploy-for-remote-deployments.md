@@ -34,7 +34,7 @@ The text file is then loaded into a variable called _**deploystep2**_.
 
 The reg ex parses out the Build Success or Build Failed text from the file.
 
-If build Failed is found than the _**<fail>**_ tag fails the deployment and than the rest of our reporting process works as planned.
+If build Failed is found than the _**&lt;fail&gt;**_ tag fails the deployment and than the rest of our reporting process works as planned.
 
 &#160;
 

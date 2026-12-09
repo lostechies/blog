@@ -19,7 +19,7 @@ Last night, Dru and I released version 0.3 of MassTransit. This is a pretty heft
 
   * Fault Messages
   
-    If a Consumer throws an exception, a Fault<T> message will be published. The Fault envelope will contain the exception that was thrown, along with the message that caused the exception. 
+    If a Consumer throws an exception, a Fault&lt;T&gt; message will be published. The Fault envelope will contain the exception that was thrown, along with the message that caused the exception. 
   * Loopback Endpoint
   
     To support in-process communication, a loopback endpoint was created. This is entirely in memory and does not have any persistence support. But it makes it easy to test features of the system without requiring MSMQ and also makes for some interesting application design choices for dispatching work.
@@ -28,7 +28,7 @@ Last night, Dru and I released version 0.3 of MassTransit. This is a pretty heft
     As part of the Windsor facility, the thread pool size for dispatching messages can be configured.
   * Batch Message Threading
   
-    Dispatching batch messages using Batch<T> now uses a separate thread for each batch being consumed instead of using one of the dispatcher threads. This should avoid thread starvation under heavy message loads.
+    Dispatching batch messages using Batch&lt;T&gt; now uses a separate thread for each batch being consumed instead of using one of the dispatcher threads. This should avoid thread starvation under heavy message loads.
   * Message Groups
   
     To allow messages to be grouped and sent as a single message (a coarse-grained style of messaging outlined in Fowler&#8217;s PoEAA), a new container-style MessageGroup allows a set of messages to be combined into one message and delivered. The consumer can then choose to handle the messages as a group (for unit-of-work style operations) or to split the messages out and dispatch them individually.

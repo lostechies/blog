@@ -53,7 +53,7 @@ tags:
 </p>
 
 <p id="9069">
-  In my case using the tarball this is dse-4.8.4/resources/spark/conf/logback-spark-executor.xml. In that file I just added the following inside the <configuration> element:
+  In my case using the tarball this is dse-4.8.4/resources/spark/conf/logback-spark-executor.xml. In that file I just added the following inside the &lt;configuration&gt; element:
 </p>
 
 {{< gist c1043ac25df9db068a03e1d7e1d56b4d >}}

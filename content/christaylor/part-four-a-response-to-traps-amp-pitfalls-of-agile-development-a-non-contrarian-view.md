@@ -23,7 +23,7 @@ This series is being written in response to [Sean Landis&rsquo; this blog entry]
   
 Agile can be hard on the product owner who has a lot of
   
-responsibility&#8230;<snip>&hellip;This role can become a bottleneck
+responsibility&#8230;&lt;snip&gt;&hellip;This role can become a bottleneck
   
 because it is unable to &#8220;feed&#8221; the development team fast enough.
 

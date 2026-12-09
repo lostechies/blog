@@ -227,7 +227,7 @@ I’m no longer mixing the concerns of parameter object and command execution an
 
 [](http://11011.net/software/vspaste)
 
-Now, when my IoCActionInvoker looks for an action invoker for DeleteRequestResult<TModel>, it will find my custom action invoker, instantiate it with IoC, and use its ExecuteResult method.&#160; The controller action becomes pretty small now:
+Now, when my IoCActionInvoker looks for an action invoker for DeleteRequestResult&lt;TModel&gt;, it will find my custom action invoker, instantiate it with IoC, and use its ExecuteResult method.&#160; The controller action becomes pretty small now:
 
 <pre><span style="color: blue">public </span><span style="color: #2b91af">DeleteRequestResult</span>&lt;<span style="color: #2b91af">Product</span>&gt; Delete(<span style="color: #2b91af">Product </span>productId)
 {
@@ -240,7 +240,7 @@ When I go to test this action now, I only need to make sure that the product sup
 
 ### Wrapping it up
 
-The piece I didn’t show here is how to hook up your IoC container to tell it that when it looks for an IActionResultInvoker<DeleteRequestResult<TModel>>, it loads up the DeleteRequestResultInvoker<TModel>.&#160; That code is different for every container, so I’ll go into that piece in a future post.
+The piece I didn’t show here is how to hook up your IoC container to tell it that when it looks for an IActionResultInvoker<DeleteRequestResult&lt;TModel&gt;>, it loads up the DeleteRequestResultInvoker&lt;TModel&gt;.&#160; That code is different for every container, so I’ll go into that piece in a future post.
 
 The interesting part about this pattern is that I’m able to separate the concerns of a parameter object representing the results of an action, and the actual processing of that parameter object.&#160; These two concerns usually have different reasons for change, and I’d rather not rely on things like service location for opaque dependency resolution in the execution of the ActionResult.&#160; Because our IoC registration discovers new invokers quite easily, I never really need to add any new code for new action result invokers.&#160; I merely need to create a new BetterActionResult type, define an invoker, and my IoC container does the rest.
 

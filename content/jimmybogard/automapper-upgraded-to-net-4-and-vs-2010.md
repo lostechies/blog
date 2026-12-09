@@ -52,9 +52,9 @@ $framework = &#8216;4.0&#8217;
 
 This told psake to use the .NET 4 framework.&#160; Next, I needed to tell NUnit to target the .NET 4 framework.&#160; I was able to do this by adding the “supportedRuntime” element:
 
-<startup>   
-&#160;&#160;&#160; <requiredRuntime version="v4.0.20506" />   
-</startup>
+&lt;startup&gt;   
+&#160;&#160;&#160; &lt;requiredRuntime version="v4.0.20506" /&gt;   
+&lt;/startup&gt;
 
 I stuck this in my “nunit-console-x86.exe.config” file, where it already had a commented-out section for me to edit.
 

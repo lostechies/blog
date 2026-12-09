@@ -15,55 +15,38 @@ I was playing around with [the maybe monad that I wrote in my last post](https:/
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> stuff = { </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>   :foo =&gt; {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     :bar =&gt; nil</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>   },</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>   :bar =&gt; {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     :baz =&gt; :whatever,</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>     :what =&gt; {:ever =&gt; nil }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -82,7 +65,6 @@ I was playing around with [the maybe monad that I wrote in my last post](https:/
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> stuff.to_maybe.get{|s| s[:foo].to_maybe.get{|f| f.bar }.value }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -97,25 +79,18 @@ I was playing around with [the maybe monad that I wrote in my last post](https:/
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> stuff.to_maybe.get{|s|</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span>   s[:foo].to_maybe.get{|f| f[:bar]}.value} ||</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>   s[:bar].to_maybe.get{|b| b[:baz]}.value}</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -130,43 +105,30 @@ I was playing around with [the maybe monad that I wrote in my last post](https:/
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> result = stuff.to_maybe.get{ |s| </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span>   s[:foo].to_maybe.get{ |f| f[:bar] }.value ||</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>   s[:bar].to_maybe.get{ |b| </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>     b[:baz].to_maybe.get{ |z| z}.value ||</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span>     b[:what].to_maybe.get{ |w| w[:ever]}.value</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   6:</span>   }.value</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   7:</span> }.value || <span style="color: #006080">"nothing"</span></pre>
-                      
                       <p>
                         <!--CRLF--></div> </div>
                       </p></p> 

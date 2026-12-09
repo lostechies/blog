@@ -11,7 +11,7 @@ aliases: "/blogs/jimmy_bogard/archive/2007/07/19/linq-to-reflection.aspx/"
 ---
 > _This post was originally published [here](http://grabbagoft.blogspot.com/2007/07/linq-to-reflection.html)._
 
-One of the great things about LINQ is that it allows me to query over any object that implements IEnumerable<T>.&nbsp; This includes arrays, List<T>, Collection<T>, and many others.&nbsp; Since many operations involving reflection return arrays, this means I&#8217;m open to using LINQ over those operations.&nbsp; Let&#8217;s look at a few examples.
+One of the great things about LINQ is that it allows me to query over any object that implements IEnumerable&lt;T&gt;.&nbsp; This includes arrays, List&lt;T&gt;, Collection&lt;T&gt;, and many others.&nbsp; Since many operations involving reflection return arrays, this means I&#8217;m open to using LINQ over those operations.&nbsp; Let&#8217;s look at a few examples.
 
 #### Loading up assemblies for searching
 
@@ -76,7 +76,7 @@ With LINQ magic, here&#8217;s what the same query would look like:
 </pre>
 </div>
 
-With the &#8220;assemblies&#8221; variable (which is actually IEnumerable<Assembly>), I can start performing queries over the loaded assemblies.
+With the &#8220;assemblies&#8221; variable (which is actually IEnumerable&lt;Assembly&gt;), I can start performing queries over the loaded assemblies.
 
 #### Finding generic delegates
 
@@ -118,7 +118,7 @@ System.Linq.Func`4[TArg0,TArg1,TArg2,TResult]
 System.Linq.Func`5[TArg0,TArg1,TArg2,TArg3,TResult]</pre>
 </div>
 
-Not a whole lot, but it did tell me what was already there.&nbsp; Specifically, I had been looking for alternate overloads to Action<T>, to see if there were multiple delegate declarations like there are for Func<TResult>.&nbsp; There aren&#8217;t, but it turns out [there are planned overloads for Action to match Func](http://forums.microsoft.com/MSDN/ShowPost.aspx?PostID=1503788&SiteID=1).
+Not a whole lot, but it did tell me what was already there.&nbsp; Specifically, I had been looking for alternate overloads to Action&lt;T&gt;, to see if there were multiple delegate declarations like there are for Func&lt;TResult&gt;.&nbsp; There aren&#8217;t, but it turns out [there are planned overloads for Action to match Func](http://forums.microsoft.com/MSDN/ShowPost.aspx?PostID=1503788&SiteID=1).
 
 #### Context and IDisposable
 
@@ -160,4 +160,4 @@ I left out the output that printed out all of the Context IDisposable types, as 
 
 #### Other applications
 
-LINQ provides a clean syntax to search assemblies using reflection.&nbsp; I&#8217;ve also used it to argue against read-write properties for array types (they account for only 0.6% of all collection-type properties).&nbsp; The continuations and joining lower the barrier for searching for specific types, properties, etc.&nbsp; Since the LINQ methods are extension methods for any IEnumerable<T> type, you&#8217;ll be pleasantly surprised when IntelliSense&nbsp;kicks in&nbsp;at the options available&nbsp;for querying and manipulating collections and arrays.
+LINQ provides a clean syntax to search assemblies using reflection.&nbsp; I&#8217;ve also used it to argue against read-write properties for array types (they account for only 0.6% of all collection-type properties).&nbsp; The continuations and joining lower the barrier for searching for specific types, properties, etc.&nbsp; Since the LINQ methods are extension methods for any IEnumerable&lt;T&gt; type, you&#8217;ll be pleasantly surprised when IntelliSense&nbsp;kicks in&nbsp;at the options available&nbsp;for querying and manipulating collections and arrays.

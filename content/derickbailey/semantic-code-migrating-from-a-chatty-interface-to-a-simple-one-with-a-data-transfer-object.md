@@ -17,79 +17,54 @@ I’ve worked on several C#/Compact Framework/WinForms projects for handheld dev
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IVirtualKeyboard</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">void</span> Run();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">string</span> InputText { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     KeyboardMode KeyboardMode { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     <span style="color: #0000ff">int</span> MaxInputLength { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>     <span style="color: #0000ff">bool</span> AllowSwitch { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>     <span style="color: #0000ff">bool</span> ShowCancelInsteadOfSwitch { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     <span style="color: #0000ff">string</span> SpecialCharacters { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>     KeyboardEmptyValueHandlingOptions EmptyValueHandlingOption { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">string</span> ValidationMessage { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>     ISpecification&lt;<span style="color: #0000ff">string</span>&gt; ValidationSpecification { set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -112,109 +87,74 @@ I’ve worked on several C#/Compact Framework/WinForms projects for handheld dev
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IVirtualKeyboard</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">void</span> Run();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">string</span> InputText { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>     <span style="color: #0000ff">void</span> Configure(VirtualKeyboardOptions options);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span> }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> VirtualKeyboardOptions</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>     KeyboardMode KeyboardMode { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">int</span> MaxInputLength { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>     <span style="color: #0000ff">bool</span> AllowSwitch { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>     <span style="color: #0000ff">bool</span> ShowCancelInsteadOfSwitch { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>     <span style="color: #0000ff">string</span> SpecialCharacters { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span>     KeyboardEmptyValueHandlingOptions EmptyValueHandlingOption { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  16:</span>     <span style="color: #0000ff">string</span> ValidationMessage { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  17:</span>     ISpecification&lt;<span style="color: #0000ff">string</span>&gt; ValidationSpecification { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  18:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -237,103 +177,70 @@ I’ve worked on several C#/Compact Framework/WinForms projects for handheld dev
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IVirtualKeyboard</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">string</span> GetInputWithConfiguration(VirtualKeyboardOptions options);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> VirtualKeyboardOptions</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span>     <span style="color: #0000ff">string</span> DefaultText { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span>     KeyboardMode KeyboardMode { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">int</span> MaxInputLength { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  11:</span>     <span style="color: #0000ff">bool</span> AllowSwitch { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  12:</span>     <span style="color: #0000ff">bool</span> ShowCancelInsteadOfSwitch { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  13:</span>     <span style="color: #0000ff">string</span> SpecialCharacters { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  14:</span>     KeyboardEmptyValueHandlingOptions EmptyValueHandlingOption { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  15:</span>     <span style="color: #0000ff">string</span> ValidationMessage { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  16:</span>     ISpecification&lt;<span style="color: #0000ff">string</span>&gt; ValidationSpecification { get; set; }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  17:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   

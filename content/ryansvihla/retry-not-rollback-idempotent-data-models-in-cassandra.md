@@ -90,19 +90,21 @@ e785e49a-996d-4df0-b378-4404798ce088,
   <strong>Caveats</strong>:
 </p>
 
+<ul>
 <li id="d463">
   Safe to retry a dozen times if it’s safe to retry one time
 </li>
 <li id="2661">
   Must still respect order. So if I have another update to this user_id say a last name change, it must not come AFTER the logically later name change.
 </li>
+</ul>
 
 #### Immutable {#95cf}
 
 <pre name="ac4d">CREATE TABLE my_keyspace.users (user_id uuid, ts timeuuid,
  attribute_name text, attribute_value text, 
 PRIMARY KEY(user_id, ts, attribute_name))
-
+<span></span>
 <span style="color: #222222; font-family: 'Courier 10 Pitch', Courier, monospace; line-height: 21px;">INSERT INTO my_keyspace.users ( user_id, ts, 
 attribute_name, attribute_value) values 
 ( e785e49a-996d-4df0-b378-4404798ce088, 
@@ -124,12 +126,14 @@ attribute_name, attribute_value) values
   <strong>Caveats:</strong>
 </p>
 
+<ul>
 <li id="e643">
   Your timestamps should be based on the time of the update, this will allow to retry with huge time difference and still have an accurate result.
 </li>
 <li id="c22a">
-  Must be aware of partition key width. An upcoming blog post will discuss partition sizing for now rule of thumb is limit it to 100k items and 32megs. While these are not remotely hard and fast rules and more recent versions of Cassandra are happy with a lot more, and different query styles are able to tolerate larger partitions than this, these are good guidelines to start out with if you’re new. Use nodetool cfhistograms <keyspace> <table> to get these numbers on a given node.
+  Must be aware of partition key width. An upcoming blog post will discuss partition sizing for now rule of thumb is limit it to 100k items and 32megs. While these are not remotely hard and fast rules and more recent versions of Cassandra are happy with a lot more, and different query styles are able to tolerate larger partitions than this, these are good guidelines to start out with if you’re new. Use nodetool cfhistograms &lt;keyspace&gt; &lt;table&gt; to get these numbers on a given node.
 </li>
+</ul>
 
 ### Non-idempotent Anti-Pattern Example {#22b2}
 

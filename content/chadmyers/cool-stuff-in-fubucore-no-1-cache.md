@@ -54,7 +54,7 @@ The _FillDefault_ method takes a key. If the key already exists in the dictionar
 
 We added this method because there were some Caches that we used that would occasionally have things added after start-up time.  If something was added, we needed to know about it to take action.
 
-The Cache class exposes an OnAddition property. You can set this to an Action<TValue> and it will get called every time a new value is added to the dictionary. For example:
+The Cache class exposes an OnAddition property. You can set this to an Action&lt;TValue&gt; and it will get called every time a new value is added to the dictionary. For example:
 
 <pre class="brush:csharp">cache.OnAddition = value => someService.NewItemAdded(value); 
 </pre>

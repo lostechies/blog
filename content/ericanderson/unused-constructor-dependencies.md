@@ -19,157 +19,106 @@ aliases: "/blogs/eric/archive/2009/08/12/unused-constructor-dependencies.aspx/"
 <div>
   <div style="border-style: none;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left">
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> PaymentProcessor</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   3:</span>   <span style="color: #0000ff">private</span> <span style="color: #0000ff">readonly</span> IBankInformationReader _bankInformationReader;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   4:</span>   <span style="color: #0000ff">private</span> <span style="color: #0000ff">readonly</span> IBankService _bankService;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   5:</span>   <span style="color: #0000ff">private</span> <span style="color: #0000ff">readonly</span> IUserVerification _ui;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   6:</span>&nbsp; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   7:</span>   <span style="color: #0000ff">public</span> PaymentProcessor(</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   8:</span>     IBankInformationReader bankInformationReader, </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   9:</span>     IBankService bankService, </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  10:</span>     IUserVerification ui)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  11:</span>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  12:</span>     _bankInformationReader = bankInformationReader;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  13:</span>     _bankService = bankService;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  14:</span>     _ui = ui;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  15:</span>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  16:</span>&nbsp; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  17:</span>   <span style="color: #0000ff">public</span> <span style="color: #0000ff">bool</span> ProcessPayment(<span style="color: #0000ff">double</span> amount)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  18:</span>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  19:</span>     <span style="color: #0000ff">if</span> (!_ui.VerifyAmount(amount))</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  20:</span>       <span style="color: #0000ff">return</span> <span style="color: #0000ff">false</span>;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  21:</span>&nbsp; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  22:</span>     var bankInfo = _bankInformationReader.GetBankInformation();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  23:</span>&nbsp; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  24:</span>     <span style="color: #0000ff">return</span> _bankService.RequestFunds(amount, bankInfo);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  25:</span>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  26:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -196,97 +145,66 @@ aliases: "/blogs/eric/archive/2009/08/12/unused-constructor-dependencies.aspx/"
       <div>
         <div style="border-style: none;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left">
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   1:</span> [Test]</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   2:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> should_not_charge_if_the_user_declines_the_amount()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   3:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   4:</span>   <span style="color: #0000ff">double</span> amount = 4.50;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   5:</span>&nbsp; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   6:</span>   IBankInformationReader cardReaderShouldNotBeUsed = <span style="color: #0000ff">null</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   7:</span>   IBankService bankServiceShouldNotBeUsed = <span style="color: #0000ff">null</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   8:</span>   </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   9:</span>   var ui = Stub&lt;IUserVerification&gt;();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  10:</span>   ui.Stub(x =&gt; x.VerifyAmount(amount)).Return(<span style="color: #0000ff">false</span>);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  11:</span>&nbsp; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  12:</span>   var processor = <span style="color: #0000ff">new</span> PaymentProcessor(</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  13:</span>     cardReaderShouldNotBeUsed, bankServiceShouldNotBeUsed, ui);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  14:</span>&nbsp; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  15:</span>   processor.ProcessPayment(amount).ShouldBeFalse();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  16:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -313,115 +231,78 @@ aliases: "/blogs/eric/archive/2009/08/12/unused-constructor-dependencies.aspx/"
             <div>
               <div style="border-style: none;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left">
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   1:</span> [Test]</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   2:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> should_not_charge_if_the_user_declines_the_amount()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   3:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   4:</span>   <span style="color: #0000ff">double</span> amount = 4.50;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   5:</span>&nbsp; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   6:</span>   var cardReader = Stub&lt;IBankInformationReader&gt;();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   7:</span>   var bankService = Stub&lt;IBankService&gt;();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">   8:</span>   </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">   9:</span>   var ui = Stub&lt;IUserVerification&gt;();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  10:</span>   ui.Stub(x =&gt; x.VerifyAmount(amount)).Return(<span style="color: #0000ff">false</span>);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  11:</span>&nbsp; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  12:</span>   var processor = <span style="color: #0000ff">new</span> PaymentProcessor(</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  13:</span>     cardReader, bankService, ui);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  14:</span>&nbsp; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  15:</span>   processor.ProcessPayment(amount).ShouldBeFalse();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  16:</span>   cardReader.AssertWasNotCalled(x =&gt; x.GetBankInformation());</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  17:</span>   bankService.AssertWasNotCalled(x =&gt; x.RequestFunds(0, <span style="color: #0000ff">null</span>), </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: #f4f4f4;text-align: left"><span style="color: #606060">  18:</span>     o =&gt; o.IgnoreArguments());</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;margin: 0em;padding: 0px;overflow: visible;font-size: 8pt;width: 100%;color: black;direction: ltr;line-height: 12pt;font-family: 'Courier New',courier,monospace;background-color: white;text-align: left"><span style="color: #606060">  19:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   

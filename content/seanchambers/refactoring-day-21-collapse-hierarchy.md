@@ -16,67 +16,46 @@ Yesterday we looked at extracting a subclass for moving responsibilities down if
 <div class="csharpcode-wrapper">
   <div class="csharpcode">
     <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Website</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Title { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   4:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Description { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> IEnumerable&lt;Webpage&gt; Pages { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   6:</span> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   7:</span>&nbsp; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   8:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> StudentWebsite : Website</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   9:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  10:</span>     <span class="kwrd">public</span> <span class="kwrd">bool</span> IsActive { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  11:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -87,43 +66,30 @@ Yesterday we looked at extracting a subclass for moving responsibilities down if
       <div class="csharpcode-wrapper">
         <div class="csharpcode">
           <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Website</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Title { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   4:</span>     <span class="kwrd">public</span> <span class="kwrd">string</span> Description { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> IEnumerable&lt;Webpage&gt; Pages { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   6:</span>     <span class="kwrd">public</span> <span class="kwrd">bool</span> IsActive { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   7:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

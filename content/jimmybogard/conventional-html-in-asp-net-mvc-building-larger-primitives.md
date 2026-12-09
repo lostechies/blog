@@ -50,7 +50,7 @@ Because we have our HtmlTag primitive, it’s trivial to combine elements togeth
 
 {{< gist fb93ff284d0630af99e3 >}}
 
-We create an Action<HtmlTag> for the input/validator tags. If someone wants to modify those two elements directly, instead of wonky anonymous-objects-as-dictionaries, we allow them full access to the tag via a callback, similar to jQuery. Next, we default those two modifiers to no-op if they are not supplied.
+We create an Action&lt;HtmlTag&gt; for the input/validator tags. If someone wants to modify those two elements directly, instead of wonky anonymous-objects-as-dictionaries, we allow them full access to the tag via a callback, similar to jQuery. Next, we default those two modifiers to no-op if they are not supplied.
 
 We then build up our input block, which consists of the outer div with the input tag and validator tag as children. In our view, we can replace the input block:
 

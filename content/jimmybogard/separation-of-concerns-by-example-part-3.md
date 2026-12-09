@@ -89,7 +89,7 @@ This dependency looks like a plain static dependency at first, but on closer ins
 
 Given the same arguments as the previous part in this series, it looks like we&#8217;ll choose &#8220;create a specialized interface&#8221;.&nbsp; But what should the interface look like?&nbsp; What should its responsibilities be?
 
-One really interesting thing to look at is paging.&nbsp; Should our extracted dependency be responsible for paging, or should it just return everything?&nbsp; What should the return type be, still List<T>?&nbsp; We could make our Application layer responsible for paging, and the Data Access layer be paging-ignorant.&nbsp; After all, paging is dependent on who is looking at the data, some parts of the application might care less about it.&nbsp; Paging is something that matters strictly to the user interface.
+One really interesting thing to look at is paging.&nbsp; Should our extracted dependency be responsible for paging, or should it just return everything?&nbsp; What should the return type be, still List&lt;T&gt;?&nbsp; We could make our Application layer responsible for paging, and the Data Access layer be paging-ignorant.&nbsp; After all, paging is dependent on who is looking at the data, some parts of the application might care less about it.&nbsp; Paging is something that matters strictly to the user interface.
 
 However, we don&#8217;t want to sacrifice performance at the sake of our lofty goals.&nbsp; What if there are something like 100K products, or a million?&nbsp; That can be a typical number on some established systems.&nbsp; We don&#8217;t want to pull back a million records if only ten are going to be displayed.
 
@@ -193,9 +193,9 @@ First, we&#8217;ll need to Extract Method on the LINQ query part, except for the
 
 [](http://11011.net/software/vspaste)
 
-Our extracted method only returns IEnumerable<T>, and not List<T>.&nbsp; Returning List<T> before paging means we&#8217;d lose the server-side paging goodness that LINQ to SQL provides.
+Our extracted method only returns IEnumerable&lt;T&gt;, and not List&lt;T&gt;.&nbsp; Returning List&lt;T&gt; before paging means we&#8217;d lose the server-side paging goodness that LINQ to SQL provides.
 
-Another benefit to returning IEnumerable<T> is that it better communicates the intent of our code: **we&#8217;re giving you a read-only collection of customers, don&#8217;t even try to change it**.
+Another benefit to returning IEnumerable&lt;T&gt; is that it better communicates the intent of our code: **we&#8217;re giving you a read-only collection of customers, don&#8217;t even try to change it**.
 
 Next, we&#8217;ll perform Extract Class on the FindAllCustomers method we just extracted to a new class, a CustomerRepository class.&nbsp; Why the [Repository](http://martinfowler.com/eaaCatalog/repository.html) name?&nbsp; It comes from Martin Fowler&#8217;s excellent [Patterns of Enterprise Application Architecture](http://www.amazon.com/Enterprise-Application-Architecture-Addison-Wesley-Signature/dp/0321127420) book.&nbsp; Here&#8217;s the new CustomerRepository class:
 
@@ -267,7 +267,7 @@ Of course, our CustomerFinder class no longer compiles, so we&#8217;ll change th
 
 [](http://11011.net/software/vspaste)
 
-One annoying thing left is that the return value of the FindAllCustomers betrays its intent: a read-only view of a single page of customers.&nbsp; It makes zero sense that a user of this class will add new customers to a single page of customers.&nbsp; We want to be as explicit as possible in our interface, so I&#8217;m going to change the return type to an array instead of a List<T>:
+One annoying thing left is that the return value of the FindAllCustomers betrays its intent: a read-only view of a single page of customers.&nbsp; It makes zero sense that a user of this class will add new customers to a single page of customers.&nbsp; We want to be as explicit as possible in our interface, so I&#8217;m going to change the return type to an array instead of a List&lt;T&gt;:
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">CustomerFinder
 </span>{
@@ -326,7 +326,7 @@ Of course, our original CustomerManager class no longer compiles, so we&#8217;ll
 
 [](http://11011.net/software/vspaste)
 
-Our ASP.NET page, with its data source control, does not need to change.&nbsp; It works just as well with arrays as it does with List<T>.&nbsp; Executing our original profile test with the new CustomerRepository and checking the profiler confirms that&#8230;oh wait, server-side paging is broken.&nbsp; Here&#8217;s what the profiler says:
+Our ASP.NET page, with its data source control, does not need to change.&nbsp; It works just as well with arrays as it does with List&lt;T&gt;.&nbsp; Executing our original profile test with the new CustomerRepository and checking the profiler confirms that&#8230;oh wait, server-side paging is broken.&nbsp; Here&#8217;s what the profiler says:
 
 <pre>SELECT [t0].[CustomerID], [t0].[CompanyName], [t0].[ContactName], [t0].[ContactTitle], [t0].[Address], [t0].[City], [t0].[Region], [t0].[PostalCode], [t0].[Country], [t0].[Phone], [t0].[Fax]
 FROM [dbo].[Customers] AS [t0]
@@ -334,7 +334,7 @@ ORDER BY [t0].[CustomerID] DESC</pre>
 
 [](http://11011.net/software/vspaste)
 
-So what happened?&nbsp; I&#8217;m still doing deferred query execution, but now it&#8217;s forgotten how to do server side paging?&nbsp; The culprit lies in our return type in ICustomerRepository.&nbsp; The LINQ query actually returns IOrderedQueryable<T>, which ReSharper originally did for me before I changed it.&nbsp; Bad me.
+So what happened?&nbsp; I&#8217;m still doing deferred query execution, but now it&#8217;s forgotten how to do server side paging?&nbsp; The culprit lies in our return type in ICustomerRepository.&nbsp; The LINQ query actually returns IOrderedQueryable&lt;T&gt;, which ReSharper originally did for me before I changed it.&nbsp; Bad me.
 
 So, I&#8217;ll change ICustomerRepository.FindAllCustomers to return the IOrderedQueryable interface instead of IEnumerable:
 

@@ -14,7 +14,7 @@ So I was experimenting with Twitter last night and started to use their RESTful 
 
 Why you may ask? Well sometimes I just want to tweet something quickly and I don&#8217;t want to bother with opening a client or web page.&nbsp; So I through together this simple bash script.
 
-<font face="courier new,courier">tweet()<br />&nbsp; {<br />&nbsp;&nbsp;&nbsp; curl -u <username>:<password> -d status=&#8221;$1&#8243; http://twitter.com/statuses/update.xml<br />&nbsp; } </font>
+<font face="courier new,courier">tweet()<br />&nbsp; {<br />&nbsp;&nbsp;&nbsp; curl -u &lt;username&gt;:&lt;password&gt; -d status=&#8221;$1&#8243; http://twitter.com/statuses/update.xml<br />&nbsp; } </font>
 
 Simply add this to your **.bash_profile** and you can tweet from the command line all day.
 

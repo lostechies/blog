@@ -37,7 +37,7 @@ We may try to get these services injected through our ORM or IoC container, or w
 In this snippet, we have an Order entity that is apparently responsible for calculating up-to-date tax and discount information.&#160; We’ll get back to that cluster in a second.&#160; First order of business, how do we deal with these two dependencies, the TaxService and DiscountCalculator?&#160; A few options include:
 
   * Static, opaque dependencies (seen above)
-  * Use service location, through a container or other means (ServiceLocator.GetInstance<ITaxService>())
+  * Use service location, through a container or other means (ServiceLocator.GetInstance&lt;ITaxService&gt;())
   * Pass dependencies in through the method, still using double-dispatch (CalculateTotal(ITaxService, IDiscountCalculator)
 
 Each of these has its merits, but still becomes quite annoying.&#160; In the first approach, we’re back to just plain bad code, opaque, static, hard dependencies with tight coupling and no visibility from the outside of side effects or potential gotchas.

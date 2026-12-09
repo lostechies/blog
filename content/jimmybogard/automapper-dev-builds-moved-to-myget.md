@@ -14,6 +14,6 @@ https://www.myget.org/F/automapperdev/api/v2
 
 I&#8217;ll still have pre-release builds on NuGet, but it&#8217;ll be a little less noisy having the NuGet builds be only builds from master.
 
-<eom>
+&lt;eom&gt;
 
 &nbsp;

@@ -38,7 +38,7 @@ Here, you can see that I’m running v1.8.7, with the patch level and release da
 
 ### Installing Your Gems
 
-The RubyGems system is quite amazing in both it’s simplicity and it’s functionality. It allows you to install pre-packaged scripts and binaries that provide a wealth of new functionality and capabilities for your ruby installation. To install a gem, just run “gems install <gemname>” from the same command prompt that you have open. For example, you can install Albacore like this:
+The RubyGems system is quite amazing in both it’s simplicity and it’s functionality. It allows you to install pre-packaged scripts and binaries that provide a wealth of new functionality and capabilities for your ruby installation. To install a gem, just run “gems install &lt;gemname&gt;” from the same command prompt that you have open. For example, you can install Albacore like this:
 
 &#160; <img style="border-bottom: 0px;border-left: 0px;border-top: 0px;border-right: 0px" border="0" alt="image" src="https://lostechies.com/content/derickbailey/uploads/2011/03/image_6D898158.png" width="697" height="395" />
 

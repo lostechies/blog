@@ -135,7 +135,7 @@ that is, the click event of a button with content “Login” is bound to the **
 
 ### The view model
 
-In the view model we define the LoginCommand as a public field of type DelegateCommand<T>.
+In the view model we define the LoginCommand as a public field of type DelegateCommand&lt;T&gt;.
 
 <div>
   <div>

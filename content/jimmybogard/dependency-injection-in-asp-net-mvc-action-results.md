@@ -164,9 +164,9 @@ This action method result represents the model of handling the form, plus what t
 
 [](http://11011.net/software/vspaste)
 
-In the Invoke action, I first check to see if there are any validation errors.&#160; If so, then I’ll just return the failure result continuation (that Func<ActionResult>).&#160; It’s just a callback to the originating action on how to build up the failure ActionResult.
+In the Invoke action, I first check to see if there are any validation errors.&#160; If so, then I’ll just return the failure result continuation (that Func&lt;ActionResult&gt;).&#160; It’s just a callback to the originating action on how to build up the failure ActionResult.
 
-If there are no validation errors, then I hand off the form to an individual handler, an ICommandMessageHandler<T> that is responsible for \*only\* executing the success path of a POST.&#160; Finally, I execute the SuccessContinuation callback, and return the result of that.&#160; The command message handler is a rather simple interface:
+If there are no validation errors, then I hand off the form to an individual handler, an ICommandMessageHandler&lt;T&gt; that is responsible for \*only\* executing the success path of a POST.&#160; Finally, I execute the SuccessContinuation callback, and return the result of that.&#160; The command message handler is a rather simple interface:
 
 <pre><span style="color: blue">public interface </span><span style="color: #2b91af">ICommandMessageHandler</span>&lt;T&gt;
 {
@@ -233,7 +233,7 @@ Finally, I need to configure StructureMap for all this new generic wiring:
 
 [](http://11011.net/software/vspaste)
 
-I connect all closed implementations of the invokers and handlers, as well as add a custom convention to connection the pieces needed for the IActionMethodResultInvoker<CommandMethodResult<TModel>> interface to the CommandMethodResultInvoker<TModel> implementation:
+I connect all closed implementations of the invokers and handlers, as well as add a custom convention to connection the pieces needed for the IActionMethodResultInvoker<CommandMethodResult&lt;TModel&gt;> interface to the CommandMethodResultInvoker&lt;TModel&gt; implementation:
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">CommandMessageConvention </span>: <span style="color: #2b91af">IRegistrationConvention
 </span>{

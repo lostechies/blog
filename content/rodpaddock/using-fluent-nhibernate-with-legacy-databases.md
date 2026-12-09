@@ -33,7 +33,7 @@ For this feature I created a domain object called BankInfo
 
 Now I needed to map this entity to our legacy database. Our mapping for this feature is as follows:
 
-&nbsp;&nbsp;&nbsp; public class BankInfoMap : ClassMap<BankInfo>  
+&nbsp;&nbsp;&nbsp; public class BankInfoMap : ClassMap&lt;BankInfo&gt;  
 &nbsp;&nbsp;&nbsp; {  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public BankInfoMap()  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {  

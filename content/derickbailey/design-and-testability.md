@@ -30,37 +30,26 @@ If I were writing some code in Ruby, I could easily test this:
 <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
   <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   1:</span> <span style="color: #0000ff">class</span> Foo</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   2:</span>   def bar</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   3:</span>     baz = Baz.<span style="color: #0000ff">new</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   4:</span>     baz.do_something</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   5:</span>   end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   6:</span> end</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -91,49 +80,34 @@ If I were writing some code in Ruby, I could easily test this:
       <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
         <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> Foo</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   3:</span>     <span style="color: #0000ff">public</span> void Bar()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   4:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   5:</span>         <span style="color: #0000ff">var</span> Baz = <span style="color: #0000ff">new</span> Baz();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   6:</span>         Baz.DoSomething();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   7:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   8:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -148,163 +122,110 @@ If I were writing some code in Ruby, I could easily test this:
             <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
               <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> Foo</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   2:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   3:</span>   <span style="color: #0000ff">private</span> doSomething;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   4:</span>   </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   5:</span>   <span style="color: #0000ff">public</span> Foo(IDoSomething doSomething)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   6:</span>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   7:</span>     this.doSomething = doSomething;</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   8:</span>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   9:</span>   </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  10:</span>   <span style="color: #0000ff">public</span> void Bar()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  11:</span>   {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  12:</span>     doSomething.DoSomething();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  13:</span>   }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  14:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  15:</span>&nbsp; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  16:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IDoSomething</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  17:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  18:</span>     void DoSomething();</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  19:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  20:</span>&nbsp; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  21:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> Baz: IDoSomething</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  22:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  23:</span>     <span style="color: #0000ff">public</span> void DoSomething()</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  24:</span>     {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  25:</span>       <span style="color: #008000">// ... whatever this does...</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  26:</span>     }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">  27:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -347,7 +268,6 @@ If I were writing some code in Ruby, I could easily test this:
                   <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
                     <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
                       <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   1:</span> Baz.should_receive(:do_something)</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -358,25 +278,18 @@ If I were writing some code in Ruby, I could easily test this:
                         <div style="border: 1px solid silver;text-align: left;padding: 4px;line-height: 12pt;background-color: #f4f4f4;margin: 20px 0px 10px;width: 97.5%;font-family: 'Courier New',courier,monospace;direction: ltr;font-size: 8pt;overflow: auto;cursor: text">
                           <div style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible">
                             <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   1:</span> <span style="color: #0000ff">var</span> fake = Isolate.Fake.Instance&lt;Baz&gt;();</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   2:</span> Isolate.Swap.NextInstance&lt;Baz&gt;().With(Fake);</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: white;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   3:</span> <span style="color: #008000">//... run the foo.Bar method, here</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre style="border-style: none;text-align: left;padding: 0px;line-height: 12pt;background-color: #f4f4f4;margin: 0em;width: 100%;font-family: 'Courier New',courier,monospace;direction: ltr;color: black;font-size: 8pt;overflow: visible"><span style="color: #606060">   4:</span> Isolate.Verify.WasCalledWithAnyArguments(() =&gt; fake.DoSomething());</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               

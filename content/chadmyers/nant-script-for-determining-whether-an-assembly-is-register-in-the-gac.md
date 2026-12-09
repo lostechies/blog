@@ -38,7 +38,7 @@ Next, add the GAC check in a task somewhere (NOTE: Replace the YOUR_ASSEMBLY&#82
 
 [](http://11011.net/software/vspaste)
 
-In my particular case, I added a <fail> task to fail the build if that assembly was in the GAC because it could hose the versioning of my build. Here&#8217;s how I did that:
+In my particular case, I added a &lt;fail&gt; task to fail the build if that assembly was in the GAC because it could hose the versioning of my build. Here&#8217;s how I did that:
 
 <pre><span>&lt;</span><span>fail</span><span> </span><span>if</span><span>=</span>"<span>${int::parse(foundInGac) == 0}</span>"<span> </span><span>message</span><span>=</span>"<span>The Core assembly is registered in the GAC. Please un-GAC this assembly before attempting to build the project.</span>"<span>/&gt;</span></pre>
 

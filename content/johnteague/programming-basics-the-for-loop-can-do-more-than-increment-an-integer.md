@@ -28,7 +28,7 @@ public class TimePeriod
 
 Now what I need to do is iterate over all of the days that are between these two dates.&nbsp; I was struggling with this for a while, trying get a clean implementation.&nbsp; Then I remembered that the for loop could do this for me.&nbsp; Instead of using the standard i++ of the loop action, I add a day to the iteration variable.&nbsp; Now I can get every day between the start and end date.
 
-public IEnumerable<DateTime> DaysInPeriod()  
+public IEnumerable&lt;DateTime&gt; DaysInPeriod()  
 {  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; for(var d = \_start; d <= \_end; d = d.AddDays(1))  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {  

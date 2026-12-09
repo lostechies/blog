@@ -32,7 +32,7 @@ Ok, so getting to the point of this post, here is a peek at the branches I&rsquo
   * staging (environment branch used to push to a staging site)
   * faith (feature branch for a new statement of faith page)
   * visitors (feature branch for a new visitors page)
-  * <insert other temporary branches here for one-off changes that get merged into master and deployed>
+  * &lt;insert other temporary branches here for one-off changes that get merged into master and deployed&gt;
 
 One of the things I \*really\* like about this is that I can keep work nice and isolated in feature branches and easily merge them as needed into the appropriate environment-specific branch (staging or master) when it&rsquo;s ready to be deployed. My current workflow is something like this: 
 

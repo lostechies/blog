@@ -26,7 +26,7 @@ Something that always bothered me using Expression trees for strongly-typed refl
 
 [](http://11011.net/software/vspaste)
 
-THE MOST INTERESTING CLASS IN THE WORLD.&#160; For reflection, we have a couple of choices, one where we just use Action<T> as the expression delegate type:
+THE MOST INTERESTING CLASS IN THE WORLD.&#160; For reflection, we have a couple of choices, one where we just use Action&lt;T&gt; as the expression delegate type:
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">Expr
 </span>{
@@ -38,13 +38,13 @@ THE MOST INTERESTING CLASS IN THE WORLD.&#160; For reflection, we have a couple 
 
 [](http://11011.net/software/vspaste)
 
-Inside Test<T>, we never execute the Action, but walk the expression tree to find what we’re interested in.&#160; For this to work, we still have to call the method inside our lambda with some arbitrary parameters:
+Inside Test&lt;T&gt;, we never execute the Action, but walk the expression tree to find what we’re interested in.&#160; For this to work, we still have to call the method inside our lambda with some arbitrary parameters:
 
 <pre><span style="color: #2b91af">Expr</span>.Test&lt;<span style="color: #2b91af">SomeClass</span>&gt;(x =&gt; x.SomeMethod(<span style="color: #a31515">"one"</span>, <span style="color: #a31515">"two"</span>));</pre>
 
 [](http://11011.net/software/vspaste)
 
-In many cases, I actually could care less about the values of the parameters, and I’ll often just pass in a bunch of nulls or default values to get things to work.&#160; The issue comes in with methods with a ton of parameters, which can happen sometimes in things like MVC controller actions.&#160; The other choice is to use [something like this](http://searchwindevelopment.techtarget.com/tip/0,289483,sid8_gci1273739,00.html), where instead of an Action<T>, which lets me put anything under the sun in it, I specify I want a specific Func or Action, and create a bunch of overloads to handle different return values and parameter values:
+In many cases, I actually could care less about the values of the parameters, and I’ll often just pass in a bunch of nulls or default values to get things to work.&#160; The issue comes in with methods with a ton of parameters, which can happen sometimes in things like MVC controller actions.&#160; The other choice is to use [something like this](http://searchwindevelopment.techtarget.com/tip/0,289483,sid8_gci1273739,00.html), where instead of an Action&lt;T&gt;, which lets me put anything under the sun in it, I specify I want a specific Func or Action, and create a bunch of overloads to handle different return values and parameter values:
 
 <pre><span style="color: blue">public static void </span>Method&lt;TType, T0, T1&gt;(<span style="color: #2b91af">Expression</span>&lt;<span style="color: #2b91af">Func</span>&lt;TType, T0, T1, <span style="color: blue">object</span>&gt;&gt; method)
 {

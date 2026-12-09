@@ -29,30 +29,32 @@ Imagine my surprise when I saw [this PDF whitepaper](http://handle.dtic.mil/100.
 
 > The waterfall model was based on a number of assumptions:&nbsp;&nbsp; 
 > 
->   * that all its stages could be completed in sequence 
->       * that the costs and benefits of an information system could be calculated in   
->         advance 
->           * that users knew what they wanted 
->               * that the work needed was known and could be measured 
->                   * that programs once written could be altered 
->                       * that the right answer could be produced first time </ul> 
->                     For the development of C2 systems, none of these have been shown to be true. C2   
->                     systems have proved difficult to manage because of at least two major problems   
->                     which cannot be dealt with by traditional management methods. These are (Grindley,   
->                     1993): 
->                     
->                       * the difficulty of stating what is required 
->                           * the difficulty of measuring pioneering work </ul> 
->                         The traditional life cycle approach effectively ignores these issues and developers   
->                         have been forced to consider other methods to overcome these problems. One solution   
->                         is to integrate prototyping into the user and system requirement processes.</blockquote> 
->                         
->                         ## It&#8217;s Scientific Frans, Waterfall Doesn&#8217;t Work; All Non-Agile Projects Eventually Devolve into Necessary Sub-Standard Agile
->                         
->                         Now, granted, this is only one white paper (which cites the book &#8220;[Managing IT at Board Level: The Hidden Agenda Exposed](http://www.amazon.com/Managing-Board-Level-Financial-Publishing/dp/0273613057)&#8220;), but I&#8217;m quite sure that given a few more days, I could come up with quite a few more examples.
->                         
->                         Frans, I respect you greatly and you&#8217;re a very smart guy, but I defy you to show me quantitative proof that Waterfall has led to the success of anything after the 1950&#8217;s, rather than projects succeeding in spite of the Waterfall process they started using.
->                         
->                         It has been my anecdotal experience that all projects that aren&#8217;t specifically attempting to do Agile will eventually end up there out of force of necessity, but they will do it too late and without proper methodology, thus jeopardizing the project itself, or the moral of the talent on the team.
->                         
->                         Agile, at its most basic, it concerned with managing the main, unavoidable (whatever your Waterfall books may say) constant in all projects: You (anyone) simply cannot know everything that will need to be done in order to call the project &#8216;Done&#8217;. Done is something that is eventually discovered, no matter how good the planning, experience, and knowledge of the problem is up front.
+> * that all its stages could be completed in sequence 
+> * that the costs and benefits of an information system could be calculated in   
+>   advance 
+> * that users knew what they wanted 
+> * that the work needed was known and could be measured 
+> * that programs once written could be altered 
+> * that the right answer could be produced first time 
+>
+> For the development of C2 systems, none of these have been shown to be true. C2   
+> systems have proved difficult to manage because of at least two major problems   
+> which cannot be dealt with by traditional management methods. These are (Grindley,   
+> 1993): 
+>
+> * the difficulty of stating what is required 
+> * the difficulty of measuring pioneering work 
+>
+> The traditional life cycle approach effectively ignores these issues and developers   
+> have been forced to consider other methods to overcome these problems. One solution   
+> is to integrate prototyping into the user and system requirement processes.
+
+## It&#8217;s Scientific Frans, Waterfall Doesn&#8217;t Work; All Non-Agile Projects Eventually Devolve into Necessary Sub-Standard Agile
+
+Now, granted, this is only one white paper (which cites the book &#8220;[Managing IT at Board Level: The Hidden Agenda Exposed](http://www.amazon.com/Managing-Board-Level-Financial-Publishing/dp/0273613057)&#8220;), but I&#8217;m quite sure that given a few more days, I could come up with quite a few more examples.
+
+Frans, I respect you greatly and you&#8217;re a very smart guy, but I defy you to show me quantitative proof that Waterfall has led to the success of anything after the 1950&#8217;s, rather than projects succeeding in spite of the Waterfall process they started using.
+
+It has been my anecdotal experience that all projects that aren&#8217;t specifically attempting to do Agile will eventually end up there out of force of necessity, but they will do it too late and without proper methodology, thus jeopardizing the project itself, or the moral of the talent on the team.
+
+Agile, at its most basic, it concerned with managing the main, unavoidable (whatever your Waterfall books may say) constant in all projects: You (anyone) simply cannot know everything that will need to be done in order to call the project &#8216;Done&#8217;. Done is something that is eventually discovered, no matter how good the planning, experience, and knowledge of the problem is up front.

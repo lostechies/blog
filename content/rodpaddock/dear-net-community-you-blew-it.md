@@ -52,7 +52,7 @@ from free to commercial. <span></span>In all reality RedGate paid for the rights
   * <span style="font-family: Symbol"><span><span style="font: 7pt 'Times New Roman'"> </span></span></span>First there was Hudson and Cruise Control now
   
     there is TFS
-  * <span style="font-family: Symbol"><span></span></span>First there was <put your OSS project here> Now there is <Some half baked tightly integrated products.
+  * <span style="font-family: Symbol"><span></span></span>First there was &lt;put your OSS project here&gt; Now there is <Some half baked tightly integrated products.
 
 <p class="MsoNormal" style="line-height: 150%">
   Why we as a community do this to ourselves baffles my imagination. <span> </span>Let&#8217;s<br /> take a look at what happens to a commercial vendor when they get out of line.

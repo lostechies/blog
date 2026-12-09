@@ -23,6 +23,6 @@ While poking around for LINQ extensions, I found a project on Google Code, [more
 
 And many more.&#160; For those that can’t/won’t download Reactive Extensions, which subsumes nearly all of these, morelinq is a good alternative. What’s even more valuable are a couple of branches that have a number of other really cool extensions, including one I was looking for:
 
-IEnumerable<IEnumerable<TSource>> Partition<TSource>(this IEnumerable<TSource> source, int size)
+IEnumerable<IEnumerable&lt;TSource&gt;> Partition&lt;TSource&gt;(this IEnumerable&lt;TSource&gt; source, int size)
 
 Pretty sweet…

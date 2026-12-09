@@ -45,7 +45,7 @@ public string TextBoxFor(object value);
 
 But now, it will look like this:
 
-public string TextBoxFor<T>(Expression<Func<T,object>> expression);
+public string TextBoxFor&lt;T&gt;(Expression<Func<T,object>> expression);
 
 That “Expression<>&#8221; business is the key. This tells the compiler to treat this as metadata. It doesn’t actually \*compile\* the Func<T,object>, it returns a new type of object called a [System.Linq.Expressions.Expression](http://msdn.microsoft.com/en-us/library/bb335710.aspx) that represents all the metadata the compiler had about this expression that it would’ve normally used to actually compile the code. But instead it stopped there and turned all that metadata into an “[Expression Tree](http://msdn.microsoft.com/en-us/library/bb397951.aspx)”.&nbsp; Using this, we can get all the reflection data you’d otherwise get with [Type.GetMethod](http://msdn.microsoft.com/en-us/library/system.type.getmethod.aspx) or [Type.GetProperty](http://msdn.microsoft.com/en-us/library/system.type.getproperty.aspx) using the method or property name as a string. Using static reflection is a lot faster than dynamic reflection because the compiler has already done the work of looking everything up at compile-time. There’s no parsing strings and looking through the assembly metadata to try to find the MethodInfo or PropertyInfo by name.
 

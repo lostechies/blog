@@ -14,7 +14,7 @@ To keep your classes properly encapsulated,&nbsp;I&#8217;ve learned (from others
   
 own experience)&nbsp;that it&#8217;s usually a good idea to expose collections only&nbsp;as
   
-IEnumerable<T>, until the need arises to elevate it to a higher type.&nbsp; In
+IEnumerable&lt;T&gt;, until the need arises to elevate it to a higher type.&nbsp; In
   
 keeping with this, it can sometimes make your unit tests less elegant.&nbsp; Here are
   
@@ -70,7 +70,7 @@ enough to write a little wrapper to &#8220;hide&#8221; the verbosity.
 
 Notice all I&#8217;m doing is leveraging one of MbUnit&#8217;s existing assertions
   
-(CollectionAssert) to wrap an IEnumerable<T> and perform a contains
+(CollectionAssert) to wrap an IEnumerable&lt;T&gt; and perform a contains
   
 assertion.&nbsp; Pretty simple stuff, but it can help keep your tests more
   

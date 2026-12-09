@@ -34,14 +34,14 @@ The coverage is not being collected with the new version of ncover…
 
 Here is the ugly side of Cruise Control .Net.. The xml configuration.&#160; I know it is ugly and painful to deal with… The line underlined is the new xpath selection for code coverage.
 
-<statistics >   
-&#160;&#160;&#160; <statisticList>   
+&lt;statistics &gt;   
+&#160;&#160;&#160; &lt;statisticList&gt;   
 &#160;&#160;&#160;&#160;&#160;&#160;&#160; <<font color="#ff0000"><strong>statistic</strong></font> name="Coverage"&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;   
 &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; xpath=" **<font color="#ff0000" size="4">(</font>**<a><font color="#ff0000" size="4"><strong>//trendcoveragedata/stats/@vsp</strong></font></a><font size="4"><font color="#ff0000"><strong> div ( //trendcoveragedata/stats/@vsp + //trendcoveragedata/stats/@usp ) ) * 100</strong> </font></font>"   
 &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; generateGraph="true"/>   
 &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; …   
-&#160;&#160;&#160; </statisticList>   
-</statistics> 
+&#160;&#160;&#160; &lt;/statisticList&gt;   
+&lt;/statistics&gt; 
 
 &#160;
 

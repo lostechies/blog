@@ -25,49 +25,34 @@ MSBuildTask:
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> desc <span style="color: #006080">"Run a sample build using the MSBuildTask"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> Rake::MSBuildTask.<span style="color: #0000ff">new</span>(:msbuild) <span style="color: #0000ff">do</span> |msb|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>   msb.path_to_command = <span style="color: #006080">"C:/Windows/Microsoft.Net/Framework/v3.5/MSBuild.exe"</span>  </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>   msb.properties :configuration =&gt; :Debug</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>   msb.targets [:Clean, :Build]</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>   msb.solution = <span style="color: #006080">"lib/spec/support/TestSolution/TestSolution.sln"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span> end</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -78,91 +63,62 @@ MSBuildTask:
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> desc <span style="color: #006080">"Run a sample NCover Console code coverage"</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> Rake::NCoverConsoleTask.<span style="color: #0000ff">new</span>(:ncoverconsole) <span style="color: #0000ff">do</span> |ncc|</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>   ncc.path_to_command = <span style="color: #006080">"lib/spec/support/Tools/NCover-v3.2/NCover.Console.exe"</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>   ncc.log_level = :verbose</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>   ncc.output = {:xml =&gt; <span style="color: #006080">"lib/spec/support/CodeCoverage/test-coverage.xml"</span>}</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>   ncc.working_directory = <span style="color: #006080">"lib/spec/support/CodeCoverage"</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>   nunit = NUnitTestRunner.<span style="color: #0000ff">new</span>(<span style="color: #006080">"lib/spec/support/Tools/NUnit-v2.5/nunit-console.exe"</span>)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>   nunit.log_level = :verbose</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>   nunit.assemblies &lt;&lt; <span style="color: #006080">"assemblies/TestSolution.Tests.dll"</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>   nunit.options &lt;&lt; <span style="color: #006080">'/noshadow'</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>     </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>   ncc.testrunner = nunit</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span> end</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

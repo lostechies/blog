@@ -87,7 +87,7 @@ I could then use the Test Data Objects in my test like this:
 
 There are two issues with this approach.&nbsp; The first one you probably noticed right away.&nbsp; There&#8217;s no way the same data can be used to satisfy all of your tests.&nbsp; What if I have tests that need a null value or an invalid value?&nbsp; Having the Expectations pre-defined reduce their usability to only positive tests.&nbsp; The other issue is a little more subtle, but this approach reduces the [readability](http://dannorth.net/2008/06/let-your-examples-flow) of my test.&nbsp; Now when someone wants to know what my tests are doing they have to look in two places, the test itself and the TestData objects.&nbsp; The reduces their overall usefulness in describing the behavior of the system and it&#8217;s just plain annoying.
 
-So what we need is the ability to define the values that are important to the test, but also create the objects in a valid state with default values unrelated to the test at hand.&nbsp; We can do this with an Action<T> delegate.&nbsp; Lets create the TestData with an Action<CustomerExpectations> delegate:
+So what we need is the ability to define the values that are important to the test, but also create the objects in a valid state with default values unrelated to the test at hand.&nbsp; We can do this with an Action&lt;T&gt; delegate.&nbsp; Lets create the TestData with an Action&lt;CustomerExpectations&gt; delegate:
 
 <pre><span style="color: blue">public </span>CustomerTestData(<span style="color: #2b91af">Action</span>&lt;<span style="color: #2b91af">CustomerTestData</span>.<span style="color: #2b91af">ExpectationData</span>&gt; overrideDefaultExpecations)
 {

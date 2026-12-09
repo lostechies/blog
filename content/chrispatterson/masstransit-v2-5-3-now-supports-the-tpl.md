@@ -15,7 +15,7 @@ Well, I&#8217;ve changed that. With version 2.5.3 (a prerelease version on NuGet
 
 {{< gist 3061985 "file=First.cs" >}}
 
-Shown above is a SignalR hub that sends a request message off to some service. The LocationResult handler that is added within the closure returns a Task<LocationResult>, which can be returned to SignalR allowing the server-side code to remain asynchronous. If additional work needed to be done to transform the message to another type or do perform some type of validation, a .ContinueWith() could be added to the task to return the proper result type.
+Shown above is a SignalR hub that sends a request message off to some service. The LocationResult handler that is added within the closure returns a Task&lt;LocationResult&gt;, which can be returned to SignalR allowing the server-side code to remain asynchronous. If additional work needed to be done to transform the message to another type or do perform some type of validation, a .ContinueWith() could be added to the task to return the proper result type.
 
 {{< gist 3061985 "file=Second.cs" >}}
 

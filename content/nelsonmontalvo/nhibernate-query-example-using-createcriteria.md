@@ -21,7 +21,7 @@ Short of using Ayende&#8217;s NHibernate Query Generator to strongly type my HQL
 
 ### The Example
 
-To begin with, I&#8217;m not a fan of generic repository interfaces with a ton of generics-based CRUD operations (IRepository<T>). I&#8217;d rather just limit my repository code to what is needed for operating with that aggregate root (driven by the domain, of course).
+To begin with, I&#8217;m not a fan of generic repository interfaces with a ton of generics-based CRUD operations (IRepository&lt;T&gt;). I&#8217;d rather just limit my repository code to what is needed for operating with that aggregate root (driven by the domain, of course).
 
 For this example, I have an interface in my domain project called _CommissionPeriodRepository_ (yes, no &#8216;I&#8217; in front of my interfaces &#8211; again, personal preference&#8230; lol). The implementation class, _NHibernateCommissionPeriodRepository_, resides in an NHibernate specific project implementing the repository interfaces. Finally, I&#8217;m assuming that the NHibernate session (Unit of Work is used here, but is NHibernate specific) is managed by the calling application, committing and rolling back changes as necessary.&nbsp;
 

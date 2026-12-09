@@ -22,7 +22,7 @@ Some great resources for git include:
   * [TekPub Mastering Git series](http://tekpub.com/production/git)
   * [Git for Windows Developers](https://lostechies.com/blogs/jason_meridth/archive/2009/06/01/git-for-windows-developers-git-series-part-1.aspx) <- Start here for installing Git on Windows
   * [GitHub help](http://tekpub.com/production/git)
-  * git help <command> (from Git bash)
+  * git help &lt;command&gt; (from Git bash)
 
 ### Join GitHub
 

@@ -13,7 +13,7 @@ aliases: "/blogs/jimmy_bogard/archive/2010/06/02/translating-my-git-workflow-wit
 It took me a while to really settle in to a Git workflow I like to use on a daily basis.&#160; It’s a pretty common workflow, and is centered around local topic branches and rebasing.&#160; It’s not actually much different than the workflow I used with SVN, except that I prefer rebase over merge.&#160; My [typical Git workflow](https://lostechies.com/blogs/jimmy_bogard/archive/2010/04/30/automapper-git-workflow-dealing-with-bugs-issues.aspx) starts out with:
 
   * git checkout –b “SomeTopic” 
-  * <work work> 
+  * &lt;work work&gt; 
   * git add . 
   * git commit –am “Commit message” 
   * <repeat last 2 steps as necessary> 
@@ -53,7 +53,7 @@ So my first try was using the Hg extensions Rebase and Bookmarks, which have bot
 Mimicking git, I try:
 
   * hg bookmark SomeTopic 
-  * <work work> 
+  * &lt;work work&gt; 
   * hg commit –Am “Some message” 
 
 Now I want to pull those changes back to master…but wait, there is no master!&#160; I don’t have a pointer to when I first made the branch, and even worse, the “default” branch is now sitting on my SomeTopic branch.
@@ -66,7 +66,7 @@ I now want to do some more, unrelated work, so I:
 
   * hg update master 
   * hg bookmark SomeOtherTopic 
-  * <work work> 
+  * &lt;work work&gt; 
   * hg commit –Am “Some other message” 
 
 At this point, here’s my tree:

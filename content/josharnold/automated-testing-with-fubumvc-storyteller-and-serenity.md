@@ -67,7 +67,7 @@ Using the FubuMVC helpers in Serenity, the registration fixture is nice and simp
 
 > Notice that before running the fixture, we instruct the test to navigate to the Registration screen. More notably, we are using our endpoint/actions to define the route. No magic strings here.
 
-We’re reusing the html conventions from our FubuMVC application by retrieving the select element: Driver.InputFor<CreateAccount>(x => x.Subscriptions); We then traverse this element and build up a list of plans from the options of the select tag.
+We’re reusing the html conventions from our FubuMVC application by retrieving the select element: Driver.InputFor&lt;CreateAccount&gt;(x => x.Subscriptions); We then traverse this element and build up a list of plans from the options of the select tag.
 
 Using our VerifySubscriptionPlans grammar, we can then define the following step:
 

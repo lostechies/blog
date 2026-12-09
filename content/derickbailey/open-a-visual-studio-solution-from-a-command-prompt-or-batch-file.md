@@ -20,7 +20,6 @@ So, in an effort to be a keyboard junkie, I created these two batch files in my 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> start MySolutionFolder/MySolution.sln /D MySolutionFolder/</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

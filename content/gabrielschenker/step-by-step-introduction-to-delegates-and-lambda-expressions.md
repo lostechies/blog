@@ -91,7 +91,7 @@ This algorithm is very simple. It goes through an array of items and compares ne
 
 The above solution works but has some drawbacks. It is not a generic solution that can be reused for different scenarios. Wouldn&#8217;t it be great to be able to reuse the sorting algorithm with different kinds of scenarios without having to change the code? (By the way, this is a good sample how to adhere to the [Open Close Principle](http://en.wikipedia.org/wiki/Open/closed_principle).) 
 
-We can extend the functionality or reach of the algorithm without modifying the underlying code. To achieve this we can implement the **IComparable<T>** interface in the **Item** class 
+We can extend the functionality or reach of the algorithm without modifying the underlying code. To achieve this we can implement the **IComparable&lt;T&gt;** interface in the **Item** class 
 
 <div>
   <div style="padding-right: 0px;padding-left: 0px;font-size: 8pt;padding-bottom: 0px;overflow: visible;width: 100%;color: black;border-top-style: none;line-height: 12pt;padding-top: 0px;font-family: consolas, 'Courier New', courier, monospace;border-right-style: none;border-left-style: none;background-color: #f4f4f4;border-bottom-style: none">
@@ -159,7 +159,7 @@ and modify the sort method as follows
   </div>
 </div>
 
-The sort algorithm is now generic and accepts any list of items where the item implements the interface **IComparable<T>**. So this algorithm cannot only be used with the **Item** class shown above but with any class. The only requirement is that the class implements the **IComparable<T>** interface. Let me give an example where we want to sort a list of products by their respective unit price. First we have the implementation of the **Product** class
+The sort algorithm is now generic and accepts any list of items where the item implements the interface **IComparable&lt;T&gt;**. So this algorithm cannot only be used with the **Item** class shown above but with any class. The only requirement is that the class implements the **IComparable&lt;T&gt;** interface. Let me give an example where we want to sort a list of products by their respective unit price. First we have the implementation of the **Product** class
 
 <div>
   <div style="padding-right: 0px;padding-left: 0px;font-size: 8pt;padding-bottom: 0px;overflow: visible;width: 100%;color: black;border-top-style: none;line-height: 12pt;padding-top: 0px;font-family: consolas, 'Courier New', courier, monospace;border-right-style: none;border-left-style: none;background-color: #f4f4f4;border-bottom-style: none">
@@ -233,7 +233,7 @@ In the above unit test I first create an array of 4 products with different unit
 
 ## Using a Delegate to define the Callback method
 
-That&#8217;s all fine so far. But what happens, if we want to sort an array of pre-existing items that do not implement the interface **IComparable<T>** and which we cannot change (that is we cannot implement the interface **IComparable<T>**). As an example let&#8217;s assume we have an array of Person items, where the Person class is defined as follows (and as said before **cannot** be changed)
+That&#8217;s all fine so far. But what happens, if we want to sort an array of pre-existing items that do not implement the interface **IComparable&lt;T&gt;** and which we cannot change (that is we cannot implement the interface **IComparable&lt;T&gt;**). As an example let&#8217;s assume we have an array of Person items, where the Person class is defined as follows (and as said before **cannot** be changed)
 
 <div>
   <div style="padding-right: 0px;padding-left: 0px;font-size: 8pt;padding-bottom: 0px;overflow: visible;width: 100%;color: black;border-top-style: none;line-height: 12pt;padding-top: 0px;font-family: consolas, 'Courier New', courier, monospace;border-right-style: none;border-left-style: none;background-color: #f4f4f4;border-bottom-style: none">

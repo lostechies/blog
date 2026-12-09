@@ -35,7 +35,7 @@ Although all of the delegate types shown have the same _signature,_ this does no
 
 > ******<u>Do</u>** use the new LINQ types &#8220;Func<>&#8221; and &#8220;Expression<>&#8221; instead of custom delegates and predicates, when defining new APIs.
 
-There are Action delegates for void methods and Func delegates for methods that return values.&nbsp; If something needs a delegate, use either the generic or specific versions of these delegate types.&nbsp; Instead of &#8220;Predicate<T>&#8221;, use &#8220;Func<T, bool>&#8221;.&nbsp; Instead of creating a custom void delegate, use &#8220;Action&#8221;.
+There are Action delegates for void methods and Func delegates for methods that return values.&nbsp; If something needs a delegate, use either the generic or specific versions of these delegate types.&nbsp; Instead of &#8220;Predicate&lt;T&gt;&#8221;, use &#8220;Func<T, bool>&#8221;.&nbsp; Instead of creating a custom void delegate, use &#8220;Action&#8221;.
 
 By creating custom delegate types, you&#8217;re forcing people using your API to either force your custom type into their code, or force them to use a bunch of &#8220;wrapper methods&#8221; that wrap, convert and call your custom delegate type.
 

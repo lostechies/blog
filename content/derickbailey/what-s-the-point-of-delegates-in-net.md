@@ -85,7 +85,7 @@ With a delegate, though, we get method pointers that can be used to delay the ex
   </div>
 </div>
 
-FYI &#8211; <a href="http://msdn.microsoft.com/en-us/library/system.action.aspx" target="_blank">Action</a> (void return; with many parameterized variations) is a delegate that is build into .NET 3.5, along with <a href="http://msdn.microsoft.com/en-us/library/bb534960.aspx" target="_blank">Func<T></a> (return value of type T; with many parameterized variations). These are the two most common delegates that I use in my code.
+FYI &#8211; <a href="http://msdn.microsoft.com/en-us/library/system.action.aspx" target="_blank">Action</a> (void return; with many parameterized variations) is a delegate that is build into .NET 3.5, along with <a href="http://msdn.microsoft.com/en-us/library/bb534960.aspx" target="_blank">Func&lt;T&gt;</a> (return value of type T; with many parameterized variations). These are the two most common delegates that I use in my code.
 
 Most .NET developers have used delegates without realizing it, too. The event system in .NET is nothing more than a multi-cast delegate &#8211; a delegate that points to more than one method &#8211; with a special signature and syntax (depending on the language being used).
 

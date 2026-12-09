@@ -24,7 +24,7 @@ I&#8217;m facilitating this through the use of modules in my JavaScript &#8211; 
 
 It&#8217;s worth noting, though, that I&#8217;m not using AMD (asynchronous module definitions), RequireJS, or any other &#8220;module&#8221; framework for JavaScript. The debate about the &#8220;right way&#8221; to do modules can rage on all it wants. I&#8217;m content with simple immediate functions and logical groupings of files while the more intelligent and invested people in the JS community figure that all out.
 
-Each of the functional areas of my application is built in it&#8217;s own set of files. Each area has multiple files that it is composed within, but the files are grouped together for easy identification of what makes up a module. I also have an HTML template for each module which provides the needed <script> tags to include the code for that module.
+Each of the functional areas of my application is built in it&#8217;s own set of files. Each area has multiple files that it is composed within, but the files are grouped together for easy identification of what makes up a module. I also have an HTML template for each module which provides the needed &lt;script&gt; tags to include the code for that module.
 
 ## Only Render What Is Needed
 
@@ -32,7 +32,7 @@ When I need a functional area of my site to be sent down to the user, I tell my 
 
 {{< gist 1680805 "1.cshtml" >}}
 
-In this code, I&#8217;m checking to see if the current user is allowed to manage locations. If they are, the extension method &#8220;LocationManagementScripts&#8221; is called. This in turn renders the &#8220;LocationManagementScript.html&#8221; file at this point in my HTML layout. That file contains all of the <script> tags for the location management JavaScript app. In the same way, I&#8217;m checking to see if the user can search through locations, and running the same basic process if they can.
+In this code, I&#8217;m checking to see if the current user is allowed to manage locations. If they are, the extension method &#8220;LocationManagementScripts&#8221; is called. This in turn renders the &#8220;LocationManagementScript.html&#8221; file at this point in my HTML layout. That file contains all of the &lt;script&gt; tags for the location management JavaScript app. In the same way, I&#8217;m checking to see if the user can search through locations, and running the same basic process if they can.
 
 ## Self-Initializing Modules
 
@@ -42,7 +42,7 @@ Marionette has an explicit concept of an &#8220;initializer&#8221; tied to it&#8
 
 {{< gist 1680805 "2.js" >}}
 
-Each functional area of my application has it&#8217;s own initializer function. When a functional area has been included in the rendered <script> tags, the initializer gets added and when the &#8220;start&#8221; method is called, the modules for that functional area are fired up and they do there thing.
+Each functional area of my application has it&#8217;s own initializer function. When a functional area has been included in the rendered &lt;script&gt; tags, the initializer gets added and when the &#8220;start&#8221; method is called, the modules for that functional area are fired up and they do there thing.
 
 ## A Composite App, And Sub-Apps
 
@@ -60,7 +60,7 @@ I also included the final call to &#8220;myApp.start()&#8221;, showing that I do
 
 ## Security: Don&#8217;t Let Them See It If They Can&#8217;t Do It
 
-If the security check to see if the user is allowed to use the location search feature fails, the rendered HTML won&#8217;t include the <script> tags for the &#8220;locationSearch.js&#8221; file. If this file is not sent down to the browser, then it will never register itself. If a module has not registered itself for initialization, it&#8217;s views won&#8217;t show up on the screen and the user won&#8217;t be able to try and use the feature. Further, the user won&#8217;t be able to &#8220;view source&#8221; on the page and find any stray JavaScript that they shouldn&#8217;t be able to use.
+If the security check to see if the user is allowed to use the location search feature fails, the rendered HTML won&#8217;t include the &lt;script&gt; tags for the &#8220;locationSearch.js&#8221; file. If this file is not sent down to the browser, then it will never register itself. If a module has not registered itself for initialization, it&#8217;s views won&#8217;t show up on the screen and the user won&#8217;t be able to try and use the feature. Further, the user won&#8217;t be able to &#8220;view source&#8221; on the page and find any stray JavaScript that they shouldn&#8217;t be able to use.
 
 ## It&#8217;s Not Always That Easy
 

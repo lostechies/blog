@@ -22,7 +22,7 @@ The real problem came from me running in IIS 5.&nbsp; In IIS 5, the aspnet_wp pr
 To do a Trusted Subsystem model under IIS 5, I had to make the following changes:
 
   * Set the anonymous account to the service account, turn off any other security (like Integrated Windows Security)
-  * Turn on impersonation in the web.config (<identity impersonate=&#8221;true&#8221; />)
+  * Turn on impersonation in the web.config (&lt;identity impersonate=&#8221;true&#8221; /&gt;)
   * Turn on ASP.NET compatibility for the service hosting environment and each individual service
 
 The last part is critical, and detailed in [this MSDN article](http://msdn.microsoft.com/en-us/library/aa702682.aspx).&nbsp; I&#8217;ve had to do that before, when designing JSON services for an AJAX application, where the services needed access to HttpContext.Session.

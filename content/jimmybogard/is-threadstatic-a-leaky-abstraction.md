@@ -27,6 +27,6 @@ Note that the behavior doesn’t care about the lifecycle of itself. That’s co
 
 In the code above, the behavior chain sets a contextual dependency on the IFubuRequest, which, through the magic of child and nested containers, ensures that subsequent behaviors in the execution pipeline have the correct injected ISession from NHibernate. Nowhere in this code do you see any sort of lifecycle management.
 
-The most you see is things like Lazy and in code that uses the dependency, perhaps a lazy Func<T>. But these are only in place because consumers want to direct the scope, not lifecycle.
+The most you see is things like Lazy and in code that uses the dependency, perhaps a lazy Func&lt;T&gt;. But these are only in place because consumers want to direct the scope, not lifecycle.
 
 Lifecycle of dependencies is best served in the framework. Barring that, the container configuration. Consumers and dependencies do not need to change their design to accommodate the lifecycle constraints of the hosted environment. Pushing that into these pieces leaks the abstraction of the hosting environment.

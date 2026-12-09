@@ -25,61 +25,42 @@ Right now the only project in FNH.Contrib is the fluent query API. The basic ide
 <div>
   <div>
     <pre>IList&lt;Fault&gt; faults = Criteria</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>             .Add(Expression.Eq(<span style="color: #006080">"FaultNumber"</span>, faultNumber))</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>             .Add(Expression.Eq(<span style="color: #006080">"AdminNumber"</span>, adminNumber))</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>             .CreateCriteria(<span style="color: #006080">"UIC"</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>             .Add(Expression.Eq(<span style="color: #006080">"UIC"</span>, uic.UIC))</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>             .SetMaxResults(1)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>             .List&lt;Fault&gt;();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">if</span> (faults != <span style="color: #0000ff">null</span> && faults.Count &gt; 0)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   fault = faults[0];</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -90,43 +71,30 @@ Right now the only project in FNH.Contrib is the fluent query API. The basic ide
       <div>
         <div>
           <pre>fault = Session.GetOne&lt;Fault&gt;()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>             .Where(f =&gt; f.FaultNumber).IsEqualTo(faultNumber)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>             .And(f =&gt; f.AdminNumber).IsEqualTo(adminNumber)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>             .AndHasChild(f =&gt; f.UIC)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>                    .Where(u =&gt; u.UIC).IsEqualTo(uic.UIC)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>                    .EndChild()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>             .Execute();</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

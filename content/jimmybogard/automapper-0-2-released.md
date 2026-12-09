@@ -24,12 +24,12 @@ Added:
   * Support for filling an existing object, instead of AutoMapper creating the destination object itself 
   * Support for enumerable target types, including: 
       * IEnumerable 
-      * IEnumerable<T> 
+      * IEnumerable&lt;T&gt; 
       * ICollection 
-      * ICollection<T> 
+      * ICollection&lt;T&gt; 
       * IList 
-      * IList<T> 
-      * List<T>
+      * IList&lt;T&gt; 
+      * List&lt;T&gt;
 
 Fixed:
 

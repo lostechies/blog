@@ -74,7 +74,7 @@ This CustomerManager class would also have methods for all of the CRUD operation
   * The name is nebulous.&nbsp; It Manages Customers, but how?&nbsp; What aspects?&nbsp; Persistence?&nbsp; Caching?&nbsp; Business Rules?&nbsp; It might as well implement IKitchenSink.
   * Persistence and caching concerns are mixed together
   * Customer management and UI concerns are mixed together (i.e., the DataObjectMethod attribute)
-  * Not an intention-revealing interface &#8211; List<Customer> allows me to add, remove and insert items to the list.&nbsp; This should be a read-only affair.
+  * Not an intention-revealing interface &#8211; List&lt;Customer&gt; allows me to add, remove and insert items to the list.&nbsp; This should be a read-only affair.
 
 Outside of these issues, there are other problems we can see off-hand:
 

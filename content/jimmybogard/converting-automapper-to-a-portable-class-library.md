@@ -62,7 +62,7 @@ Looking through the different unsupported objects in my base portable class libr
 
 One example is something like a ConcurrentDictionary – sure, that doesn’t exist in some platforms, but does my core AutoMapper assembly need to depend directly on ConcurrentDictionary? Or can it use an abstraction? In my case, I wound up creating abstractions for different implementations, like:
 
-  * Lazy<T>
+  * Lazy&lt;T&gt;
   * ReaderWriterLockSlim
   * IDictionary<TKey, TValue>
 

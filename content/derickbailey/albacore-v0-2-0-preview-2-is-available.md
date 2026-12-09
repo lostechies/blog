@@ -21,7 +21,6 @@ This is all you need to install the preview version:
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> gem install albacore --pre</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -32,25 +31,18 @@ This is all you need to install the preview version:
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">require</span> <span style="color: #006080">'rubygems'</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> gem <span style="color: #006080">'albacore'</span>, <span style="color: #006080">'=0.2.0.preview2'</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span> <span style="color: #0000ff">require</span> <span style="color: #006080">'albacore'</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>&#160; </pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -126,43 +118,30 @@ This is all you need to install the preview version:
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> csc :build <span style="color: #0000ff">do</span> |csc|</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span>   csc.resources <span style="color: #006080">"file1"</span>, <span style="color: #006080">"file2"</span>, ... <span style="color: #006080">"fileN"</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>   csc.debug = <span style="color: #0000ff">true</span> <span style="color: #008000"># true, false, :full, :pdbonly</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>   csc.define :whatever, :something, :etc</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>   csc.doc = <span style="color: #006080">"path/to/docfile.xml"</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>   csc.optimize = <span style="color: #0000ff">true</span> <span style="color: #008000"># true or false</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span> end</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -206,25 +185,18 @@ This is all you need to install the preview version:
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> sqlcmd :runscripts <span style="color: #0000ff">do</span> |sql|</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span>   sql.trusted_connection = <span style="color: #0000ff">true</span> <span style="color: #008000"># or false</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>   sql.batch_abort = <span style="color: #0000ff">true</span> <span style="color: #008000"># or false</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span> end</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -247,37 +219,26 @@ This is all you need to install the preview version:
                         <div>
                           <div>
                             <pre><span style="color: #606060">   1:</span> assemblyinfo <span style="color: #0000ff">do</span> |asm|</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   2:</span>   asm.custom_data(</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   3:</span>     <span style="color: #006080">'[assembly: XmlnsDefinition("http://www.acme.com", "Acme.Common.I18N")]'</span>,</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   4:</span>     <span style="color: #006080">'[assembly: XmlnsDefinition("http://www.acme.com", "Acme.Views.Helpers")]'</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   5:</span>   )</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   6:</span> end</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               
@@ -332,163 +293,110 @@ This is all you need to install the preview version:
                               <div>
                                 <div>
                                   <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">require</span> <span style="color: #006080">'erb'</span></pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   2:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   3:</span> <span style="color: #0000ff">class</span> ExpandTemplate</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   4:</span>   <span style="color: #0000ff">include</span> AlbacoreTask</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   5:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   6:</span>   attr_accessor :template, :output</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   7:</span>   attr_hash :settings</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   8:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">   9:</span>   def execute</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  10:</span>     expand_template(@template, @output, @settings)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  11:</span>   end</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  12:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  13:</span>   def expand_template(template_file, output_file, settings)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  14:</span>     template = File.read template_file</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  15:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  16:</span>     vars = OpenStruct.<span style="color: #0000ff">new</span>(settings)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  17:</span>     vars_binding = vars.send(:binding)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  18:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  19:</span>     erb = ERB.<span style="color: #0000ff">new</span> template</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  20:</span>     output = erb.result(vars_binding)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  21:</span>&#160; </pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  22:</span>     File.open(output_file, <span style="color: #006080">"w"</span>) <span style="color: #0000ff">do</span> |file|</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  23:</span>       puts <span style="color: #006080">"Generating #{file.path}"</span></pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  24:</span>       file.write(output)</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  25:</span>     end</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  26:</span>   end</pre>
-                                  
                                   <p>
                                     <!--CRLF-->
                                   </p>
-                                  
                                   <pre><span style="color: #606060">  27:</span> end</pre>
-                                  
                                   <p>
                                     <!--CRLF--></div> </div> 
                                     
@@ -499,49 +407,34 @@ This is all you need to install the preview version:
                                     <div>
                                       <div>
                                         <pre><span style="color: #606060">   1:</span> expandtemplate :appconfig <span style="color: #0000ff">do</span> |tmp|</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   2:</span>   tmp.template = <span style="color: #006080">"templates/app.config.template"</span></pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   3:</span>   tmp.output = Files[:output] + <span style="color: #006080">".config"</span></pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   4:</span>   tmp.settings( </pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   5:</span>     :mysetting =&gt; <span style="color: #006080">"this is some settings"</span>,</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   6:</span>     :connectionstring =&gt; <span style="color: #006080">"some connection string"</span></pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   7:</span>   )</pre>
-                                        
                                         <p>
                                           <!--CRLF-->
                                         </p>
-                                        
                                         <pre><span style="color: #606060">   8:</span> end</pre>
-                                        
                                         <p>
                                           <!--CRLF--></div> </div> 
                                           
@@ -564,31 +457,22 @@ This is all you need to install the preview version:
                                           <div>
                                             <div>
                                               <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">class</span> NUnitTestRunner</pre>
-                                              
                                               <p>
                                                 <!--CRLF-->
                                               </p>
-                                              
                                               <pre><span style="color: #606060">   2:</span>   TaskName = :nunit</pre>
-                                              
                                               <p>
                                                 <!--CRLF-->
                                               </p>
-                                              
                                               <pre><span style="color: #606060">   3:</span>   <span style="color: #0000ff">include</span> AlbacoreTask</pre>
-                                              
                                               <p>
                                                 <!--CRLF-->
                                               </p>
-                                              
                                               <pre><span style="color: #606060">   4:</span>   <span style="color: #008000"># ...</span></pre>
-                                              
                                               <p>
                                                 <!--CRLF-->
                                               </p>
-                                              
                                               <pre><span style="color: #606060">   5:</span> end</pre>
-                                              
                                               <p>
                                                 <!--CRLF--></div> </div> 
                                                 
@@ -599,25 +483,18 @@ This is all you need to install the preview version:
                                                 <div>
                                                   <div>
                                                     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">class</span> MyCustomTask</pre>
-                                                    
                                                     <p>
                                                       <!--CRLF-->
                                                     </p>
-                                                    
                                                     <pre><span style="color: #606060">   2:</span>   TaskName = [:task1, :task2, :taskN]</pre>
-                                                    
                                                     <p>
                                                       <!--CRLF-->
                                                     </p>
-                                                    
                                                     <pre><span style="color: #606060">   3:</span>   <span style="color: #0000ff">include</span> AlbacoreTask</pre>
-                                                    
                                                     <p>
                                                       <!--CRLF-->
                                                     </p>
-                                                    
                                                     <pre><span style="color: #606060">   4:</span> end</pre>
-                                                    
                                                     <p>
                                                       <!--CRLF--></div> </div> 
                                                       
@@ -628,67 +505,46 @@ This is all you need to install the preview version:
                                                       <div>
                                                         <div>
                                                           <pre><span style="color: #606060">   1:</span> task1 :foo <span style="color: #0000ff">do</span> |t|</pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   2:</span>  <span style="color: #008000"># ...</span></pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   3:</span> end</pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   4:</span>&#160; </pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   5:</span> task2 :bar <span style="color: #0000ff">do</span> |t|</pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   6:</span>  <span style="color: #008000"># ...</span></pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   7:</span> end</pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   8:</span>&#160; </pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">   9:</span> taskN :baz <span style="color: #0000ff">do</span> |t|</pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">  10:</span>  <span style="color: #008000"># ...</span></pre>
-                                                          
                                                           <p>
                                                             <!--CRLF-->
                                                           </p>
-                                                          
                                                           <pre><span style="color: #606060">  11:</span> end</pre>
-                                                          
                                                           <p>
                                                             <!--CRLF--></div> </div> 
                                                             
@@ -707,43 +563,30 @@ This is all you need to install the preview version:
                                                             <div>
                                                               <div>
                                                                 <pre><span style="color: #606060">   1:</span> module ExpandTemplateConfig</pre>
-                                                                
                                                                 <p>
                                                                   <!--CRLF-->
                                                                 </p>
-                                                                
                                                                 <pre><span style="color: #606060">   2:</span>   <span style="color: #0000ff">include</span> Albacore::Configuration</pre>
-                                                                
                                                                 <p>
                                                                   <!--CRLF-->
                                                                 </p>
-                                                                
                                                                 <pre><span style="color: #606060">   3:</span>&#160; </pre>
-                                                                
                                                                 <p>
                                                                   <!--CRLF-->
                                                                 </p>
-                                                                
                                                                 <pre><span style="color: #606060">   4:</span>   def expandtemplate</pre>
-                                                                
                                                                 <p>
                                                                   <!--CRLF-->
                                                                 </p>
-                                                                
                                                                 <pre><span style="color: #606060">   5:</span>     puts <span style="color: #006080">"..........Albacore.configure.expandtemplate was called. This is a demonstration of the configuration plugin system.rnrn"</span></pre>
-                                                                
                                                                 <p>
                                                                   <!--CRLF-->
                                                                 </p>
-                                                                
                                                                 <pre><span style="color: #606060">   6:</span>   end</pre>
-                                                                
                                                                 <p>
                                                                   <!--CRLF-->
                                                                 </p>
-                                                                
                                                                 <pre><span style="color: #606060">   7:</span> end</pre>
-                                                                
                                                                 <p>
                                                                   <!--CRLF--></div> </div> 
                                                                   
@@ -754,19 +597,14 @@ This is all you need to install the preview version:
                                                                   <div>
                                                                     <div>
                                                                       <pre><span style="color: #606060">   1:</span> Albacore.configure <span style="color: #0000ff">do</span> |config|</pre>
-                                                                      
                                                                       <p>
                                                                         <!--CRLF-->
                                                                       </p>
-                                                                      
                                                                       <pre><span style="color: #606060">   2:</span>   config.expandtemplate</pre>
-                                                                      
                                                                       <p>
                                                                         <!--CRLF-->
                                                                       </p>
-                                                                      
                                                                       <pre><span style="color: #606060">   3:</span> end</pre>
-                                                                      
                                                                       <p>
                                                                         <!--CRLF--></div> </div> 
                                                                         

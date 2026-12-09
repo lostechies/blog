@@ -8,7 +8,7 @@ dsq_thread_id: "1843012887"
 categories:
   - Uncategorized
 ---
-Yesterday, I accidentally figured out that you can use a [Jade template](http://jade-lang.com/) &#8220;block&#8221; in more than one location, and any content you put into the block will show up in all of the locations. It&#8217;s a pretty simple trick, but it made setting the page <title> and <h1> title blocks in [SignalLeaf](http://signalleaf.com) a lot easier than I expected.
+Yesterday, I accidentally figured out that you can use a [Jade template](http://jade-lang.com/) &#8220;block&#8221; in more than one location, and any content you put into the block will show up in all of the locations. It&#8217;s a pretty simple trick, but it made setting the page &lt;title&gt; and &lt;h1&gt; title blocks in [SignalLeaf](http://signalleaf.com) a lot easier than I expected.
 
 ## Setup The Blocks
 

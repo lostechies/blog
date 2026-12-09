@@ -48,7 +48,7 @@ We can now implement the code needed to add a new recipe when handling the **Rec
 
 If we are creating our read model this way the code is really simple to implement a new or extend an existing observer. In my company we use this approach a lot and it makes our lives quite easy. In this particular case if we add another recipe related event that the observer needs to handle we just need to add another When method to the class that handles the new event. Most probably this event will be used to update the existing recipe and thus we’ll use the Update method of the writer.
 
-Now let’s implement the **IProjectionWriter<T>** interface for MongoDB, shall we? To access MongoDB from ASP.NET and C# we need a driver. Luckily we can just download and install it via nuget. We add this line to the dependencies section of the project.json file
+Now let’s implement the **IProjectionWriter&lt;T&gt;** interface for MongoDB, shall we? To access MongoDB from ASP.NET and C# we need a driver. Luckily we can just download and install it via nuget. We add this line to the dependencies section of the project.json file
 
 <span style="font-family: 'courier new';">&#8220;mongocsharpdriver&#8221;: &#8220;1.9.2&#8221;</span>
 
@@ -82,4 +82,4 @@ Clearly our code has created a new collection **RecipeView** in a database Recip
 
 # Summary
 
-In this post we have implemented the infrastructure need to generate a read model from our events. The read model in this particular case is stored in MongoDB. Creating a read model for other undelying data stores is simple. Samples are Lucene.Net, the file system or a relational database. We only need to create a storage specific implementation of the interface **IProjectionWriter<T>** and we’re done.
+In this post we have implemented the infrastructure need to generate a read model from our events. The read model in this particular case is stored in MongoDB. Creating a read model for other undelying data stores is simple. Samples are Lucene.Net, the file system or a relational database. We only need to create a storage specific implementation of the interface **IProjectionWriter&lt;T&gt;** and we’re done.

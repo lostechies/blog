@@ -85,7 +85,7 @@ I&#8217;m a big fan of using the Arrange/Act/Assert (AAA) syntax in unit tests, 
 
 ## Implementing the Repository
 
-Now it&#8217;s time to make sure this test passes, let&#8217;s implement the Get method of the CustomerRepository that takes an ISpecification<Customer>. Here&#8217;s how the abstract class is set up:
+Now it&#8217;s time to make sure this test passes, let&#8217;s implement the Get method of the CustomerRepository that takes an ISpecification&lt;Customer&gt;. Here&#8217;s how the abstract class is set up:
 
 <pre style="font-size:135%">public abstract class Repository&lt;T&gt;<br />{<br />&nbsp;&nbsp; &nbsp;public IEnumerable&lt;T&gt; Get(ISpecification&lt;T&gt; specification)<br />&nbsp;&nbsp; &nbsp;{<br />&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;foreach (var customer in GetAllEntities().Where(specification.IsSatisfiedBy))<br />&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;yield return customer;<br />&nbsp;&nbsp; &nbsp;}<br />&nbsp;<br />&nbsp;&nbsp; &nbsp;protected abstract IEnumerable&lt;T&gt; GetAllEntities();<br />}</pre>
 

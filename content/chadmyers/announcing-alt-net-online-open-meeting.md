@@ -19,7 +19,7 @@ Anyhow, it turned into a weekly thing with various other folks joining in or not
 Last Wednesday (12-NOV-2008), I posted on Twitter to see if anyone was interested and we had 15 or 16 people show up (I think at it’s height it was bigger, but I can’t remember the exact number).&#160; The topics included:
 
   * Basic Subversion usage (how to arrange repositories, when to branch, how to branch, etc) 
-  * NHibernate usage (Unit of Work pattern, IRepository<T> vs. IRepository.FindAll<T>(), etc) 
+  * NHibernate usage (Unit of Work pattern, IRepository&lt;T&gt; vs. IRepository.FindAll&lt;T&gt;(), etc) 
   * Managing NHibernate ISession and Unit of Work instances through StructureMap (or any IoC) 
   * Oslo, M, DSLs, object models, etc 
   * Several others which I can’t remember right now 

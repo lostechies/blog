@@ -94,7 +94,7 @@ If we want all strategies to have a crack at processing, that’s the [chain of 
 
 ### Enrichment with decorators
 
-One issue we ran into recently was that a message handling execution engine that didn’t have a plugin point for exception logging.&#160; It did, however, allow for a plugin point for instantiating the handlers.&#160; With a single line of configuration code, we were able to add exception logging to all implementations of IHandler<T>, without needing to change any implementation.
+One issue we ran into recently was that a message handling execution engine that didn’t have a plugin point for exception logging.&#160; It did, however, allow for a plugin point for instantiating the handlers.&#160; With a single line of configuration code, we were able to add exception logging to all implementations of IHandler&lt;T&gt;, without needing to change any implementation.
 
 The logging handler was just a simple try-catch, executing the inner composed handler using a decorator pattern.&#160; But because the logging handler had _its_ own dependencies, we were again able to take advantage of the container for wiring everything up.
 

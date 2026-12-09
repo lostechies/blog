@@ -63,7 +63,7 @@ It uses the RenderFormat parameter as a manual override mechanism, before fallin
 
 As a final step, I apply the convention to my application by adding the following line to <a href="https://github.com/DarthFubuMVC/fubumvc-examples/blob/7c4b2165aedb6754a01538aee956e29d4060654c/src/Outputs/VaryByAcceptHeader/SimpleWebsite/SimpleWebsiteFubuRegistry.cs" target="_blank">my FubuRegistry</a>:
 
-<font face="Courier New">ApplyConvention<VariableOutputConvention>(); </font>
+<font face="Courier New">ApplyConvention&lt;VariableOutputConvention&gt;(); </font>
 
 ### See it in action
 

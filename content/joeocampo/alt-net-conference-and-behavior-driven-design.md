@@ -20,9 +20,9 @@ The NBehave framework introduces a Narrator assembly that exposes a [Story type]
 
 NBehave brings about a radical evolution of TDD and blurs the line between Acceptance Testing and traditional TDD. The inclusion of the Story Narrative was looked at as a high contention point and not applicable to all development contexts. This was the cultivating reason why we decided to break up the project into these 3 discrete assemblies. 
 
-  * NBehave.Spec <This contains the specification assertion framework a.k.a. NSpec>
-  * NBehave.Narrator <This contains the fluent Story type constructs >
-  * NBehave.Runner <One console runner to run them all>
+  * NBehave.Spec &lt;This contains the specification assertion framework a.k.a. NSpec&gt;
+  * NBehave.Narrator &lt;This contains the fluent Story type constructs &gt;
+  * NBehave.Runner &lt;One console runner to run them all&gt;
 
 So if the Story types aren’t applicable to your given development context don’t use them. Use the NBehave.Spec instead. But it doesn’t have to stop there. You can apply a BDD mindset to your current test fixtures now as I have explained [here](https://lostechies.com/blogs/joe_ocampo/archive/2007/08/07/attempting-to-demystify-behavior-driven-development.aspx). 
 

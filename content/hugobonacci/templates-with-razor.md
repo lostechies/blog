@@ -49,7 +49,7 @@ In the previous example values were passed into the helper and used to generate 
     &lt;/div>
     }</pre>
 
-This example uses a simple lambda (Func<object, object>) as an argument to provide markup to render. This allows the Razor block (@<text>&#8230;</text>) to be passed in as an argument for the helper.
+This example uses a simple lambda (Func<object, object>) as an argument to provide markup to render. This allows the Razor block (@&lt;text&gt;&#8230;&lt;/text&gt;) to be passed in as an argument for the helper.
 
 <pre class="brush: csharp" >@dialog("User Status", 
   @&lt;strong>User is offline!&lt;/strong>

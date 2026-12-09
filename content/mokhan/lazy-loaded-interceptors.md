@@ -32,7 +32,7 @@ A while back I was trying to figure out how to lazy load objects from a containe
         <span style="color: #2b91af">Lazy</span>.Load&lt;IApplicationSettings&gt;())
     );</pre>
 
-Lazy.Load<T> will return a proxy in place of an actual implementation. This is just a temporary place holder that will forward the calls to the actual implementation. It wont load an instance of the actual type until the first time a call is made to it.
+Lazy.Load&lt;T&gt; will return a proxy in place of an actual implementation. This is just a temporary place holder that will forward the calls to the actual implementation. It wont load an instance of the actual type until the first time a call is made to it.
 
 <pre><span style="color: blue">public class </span><span style="color: #2b91af">when_calling_a_method_with_no_arguments_on_a_lazy_loaded_proxy </span>: <span style="color: #2b91af">lazy_loaded_object_context
 </span>{

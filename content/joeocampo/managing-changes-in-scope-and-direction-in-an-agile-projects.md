@@ -42,38 +42,40 @@ The Product Owner is not really the end customer.&nbsp; They are acting as a pro
 
 Based on this news, the team just wasted 23 weeks’ worth of development.&nbsp; But you do have intangible gains:
 
-  * the team has learned how to work together 
-      * the team members have a much greater knowledge of making eyes, noses and mouths with Lego’s. 
-          * the team matrix as a whole has a much more holistic foundation for issue and problem solving 
-              * Agile is no longer a buzz word but an implemented methodology</ul> 
-            The challenges now revolve around the Scrum Master or the person in charge of the project to insure that the teams momentum and self image are kept intact. Like I have always said Agile is 70% people and 30% software. The focus has to be on the team dynamics in order to create a cooperative and collaborative atmosphere.
-            
-            The focus should now be this:
-            
-              * We are going to have to refactor the head to look more like Sponge Bob. 
-                  * The team should focus on what components they can reuse when gauging complexity ratings. 
-                      * Don’t panic and just approach this as if it simply a knowledge gain exercise</ul> 
-                    You hold a new project planning meeting similar to the first one you held and come up with these high level features:
-                    
-                      * Head/Body 800
-                      * Legs 300
-                      * Arms 200
-                    
-                    You don’t want to dive any deeper at this point.&nbsp; The purpose is to rebroadcast the scope change from a project time line perspective. Now you have a project that was originally projected at 900 points, explode to a project with 23 weeks down the drain and a new projection of 1300 points (that’s including reuse!)&nbsp; At this point you have not wasted any time developing anything new, you have simply reanalyzed the scope change.&nbsp; You take your projection to the Product Owner and have them make the decision.&nbsp; One of two things usually happens, one they cancel the project or two they embrace the new plan. 
-                    
-                    In most cases this is what usually happens. The product owner doesn’t like either one of the time lines and is completely frustrated.&nbsp; They go on and on about that they need it by a certain time frame etc.&nbsp; Usually I negotiate at this point. 
-                    
-                    “You know we can’t create the sponge bob but would you be willing to work with my team and their estimates on a similar product offering in that time frame?”
-                    
-                    When it is all done you end up negotiating building a Christmas “Plankton” for the end customer.&nbsp; It doesn’t sell at the volume that the SpongeBob would have but it does bring in revenue.&nbsp; The happy ending for the story is that “TRUST” was established between the development organization and the product teams. In fact trust is so high that they want to start working on the SpongeBob surfer dude for next summer.
-                    
-                    I know this was very long winded but I wanted to give you a context for the thought of scope change. Things happen on projects that cannot be forecasted at times. The important aspect of all this is not to panic. Knee jerk reaction is to go into a blame game state. This creates an unhealthy atmosphere and does not focus on producing a value stream. Instead use Agile to help facilitate a discussion around the scope that will drive towards success. 
-                    
-                    When I am introducing Agile to a team I spend at least an hour on the concept of “Embracing change”. I ask the following questions: 
-                    
-                      * · What does embrace mean to you?
-                      * · Does embracing change mean all the time or only sometimes?
-                      * · If you embrace something is there a possibility that you can get hurt or have negative emotions?
-                      * · If you do experience the “feeling” of hurt, how are you going to deal with it in a way that you do not negatively affect the atmosphere and harmonics of the team?
-                      * · What is your responsibility as a team member to insure embracement of change is being met?
-                      * · Do you still want to do this?
+* the team has learned how to work together
+* the team members have a much greater knowledge of making eyes, noses and mouths with Lego’s.
+* the team matrix as a whole has a much more holistic foundation for issue and problem solving
+* Agile is no longer a buzz word but an implemented methodology
+
+The challenges now revolve around the Scrum Master or the person in charge of the project to insure that the teams momentum and self image are kept intact. Like I have always said Agile is 70% people and 30% software. The focus has to be on the team dynamics in order to create a cooperative and collaborative atmosphere.
+
+The focus should now be this:
+
+* We are going to have to refactor the head to look more like Sponge Bob.
+* The team should focus on what components they can reuse when gauging complexity ratings.
+* Don’t panic and just approach this as if it simply a knowledge gain exercise
+
+You hold a new project planning meeting similar to the first one you held and come up with these high level features:
+
+  * Head/Body 800
+  * Legs 300
+  * Arms 200
+
+You don’t want to dive any deeper at this point.&nbsp; The purpose is to rebroadcast the scope change from a project time line perspective. Now you have a project that was originally projected at 900 points, explode to a project with 23 weeks down the drain and a new projection of 1300 points (that’s including reuse!)&nbsp; At this point you have not wasted any time developing anything new, you have simply reanalyzed the scope change.&nbsp; You take your projection to the Product Owner and have them make the decision.&nbsp; One of two things usually happens, one they cancel the project or two they embrace the new plan. 
+
+In most cases this is what usually happens. The product owner doesn’t like either one of the time lines and is completely frustrated.&nbsp; They go on and on about that they need it by a certain time frame etc.&nbsp; Usually I negotiate at this point. 
+
+“You know we can’t create the sponge bob but would you be willing to work with my team and their estimates on a similar product offering in that time frame?”
+
+When it is all done you end up negotiating building a Christmas “Plankton” for the end customer.&nbsp; It doesn’t sell at the volume that the SpongeBob would have but it does bring in revenue.&nbsp; The happy ending for the story is that “TRUST” was established between the development organization and the product teams. In fact trust is so high that they want to start working on the SpongeBob surfer dude for next summer.
+
+I know this was very long winded but I wanted to give you a context for the thought of scope change. Things happen on projects that cannot be forecasted at times. The important aspect of all this is not to panic. Knee jerk reaction is to go into a blame game state. This creates an unhealthy atmosphere and does not focus on producing a value stream. Instead use Agile to help facilitate a discussion around the scope that will drive towards success. 
+
+When I am introducing Agile to a team I spend at least an hour on the concept of “Embracing change”. I ask the following questions: 
+
+  * · What does embrace mean to you?
+  * · Does embracing change mean all the time or only sometimes?
+  * · If you embrace something is there a possibility that you can get hurt or have negative emotions?
+  * · If you do experience the “feeling” of hurt, how are you going to deal with it in a way that you do not negatively affect the atmosphere and harmonics of the team?
+  * · What is your responsibility as a team member to insure embracement of change is being met?
+  * · Do you still want to do this?

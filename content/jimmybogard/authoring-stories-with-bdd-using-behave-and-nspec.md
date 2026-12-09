@@ -19,7 +19,7 @@ But that&#8217;s not stopping us from _using_&nbsp;NSpec for the &#8220;Then&#82
 
 #### Anatomy of a scenario
 
-A scenario is composed of three distinct sections: _Context, Event,_ and _Outcome_.&nbsp; The scenario description follows the pattern &#8220;Given <context>, When <event>, Then <outcome>.&nbsp; A sample scenario (and story) could be:
+A scenario is composed of three distinct sections: _Context, Event,_ and _Outcome_.&nbsp; The scenario description follows the pattern &#8220;Given &lt;context&gt;, When &lt;event&gt;, Then &lt;outcome&gt;.&nbsp; A sample scenario (and story) could be:
 
 <pre>Story: Transfer to cash account
 

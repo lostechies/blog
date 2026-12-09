@@ -29,9 +29,9 @@ The current state (i.e. the cage) is important whenever the Zoo management wants
 
 As we can see in the above image a cage is of a certain cage type and is located at a specific location. The cage has many other properties which I do not show here to keep the sample as simple as possible. Now a cage is installed at some location but this location may change over time (imagine a fish tank that is move from floor A of building 1 to floor B. In such a situation a history record has to be generated.
 
-To simplify things a little bit and to remain as DRY as possible **Cage** and **CageHistory** both derive from **VersionedEntity**<T>. **VersionedEntity**<T> in turn inherits from **Entity**<T>. Each entity in our domain inherits directly or indirectly from **Entity**<T> which provides the unique ID for the entity and implements equality based on this ID. If you want to know more about the implementation details of such a base class then please refer to [this](http://blogs.hibernatingrhinos.com/nhibernate/archive/2008/04/04/identity-field-equality-and-hash-code.aspx) post.
+To simplify things a little bit and to remain as DRY as possible **Cage** and **CageHistory** both derive from **VersionedEntity**&lt;T&gt;. **VersionedEntity**&lt;T&gt; in turn inherits from **Entity**&lt;T&gt;. Each entity in our domain inherits directly or indirectly from **Entity**&lt;T&gt; which provides the unique ID for the entity and implements equality based on this ID. If you want to know more about the implementation details of such a base class then please refer to [this](http://blogs.hibernatingrhinos.com/nhibernate/archive/2008/04/04/identity-field-equality-and-hash-code.aspx) post.
 
-The **VersionedEntity**<T> simply provides a Version (int) property to the corresponding entity. We have chosen to represent the flow through time of the entities needing to be historized with this version property.
+The **VersionedEntity**&lt;T&gt; simply provides a Version (int) property to the corresponding entity. We have chosen to represent the flow through time of the entities needing to be historized with this version property.
 
 ## Implementation of the model
 

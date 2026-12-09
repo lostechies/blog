@@ -15,7 +15,7 @@ This is the fourth post of the FubuCore series mentioned in the [Introduction po
 
 There are several places in the Fubu-related projects (FubuMVC, Bottles packaging/deployment, etc) that we need to work out a dependency tree.&nbsp; This means, for a given node, we need to find out all the dependencies that node has and if there are any cycles in the dependency graph.&nbsp; I’m being vague. Let me be more concrete. 
 
-FubuMVC has [script management](https://github.com/DarthFubuMVC/fubumvc/tree/master/src/FubuMVC.Core/UI/Scripts) functionality. Actually, it has resource management because it can handle more than just scripts (like CSS), but the main problem has to do with script dependencies.&nbsp; We do a \*lot\* of stuff with JavaScript and jQuery. We use a lot of jQuery plugins and we have a lot of internal plugins we’ve written for our app.&nbsp; The dependency graph gets kinda complicated: ScriptX depends on ScriptY which depends on jQuery.Validate and jQuery.UI and all these four scripts depend on jQuery proper.&nbsp; So if a view requests that ScriptX be added to the HTML output, our script manager has to also ensure that <script> tags are rendered to include jQuery, jQuery.UI, jQuery.Validate, ScriptY and then ScriptX (in that order – though jQuery.UI and jQuery.Validate can be in either order). 
+FubuMVC has [script management](https://github.com/DarthFubuMVC/fubumvc/tree/master/src/FubuMVC.Core/UI/Scripts) functionality. Actually, it has resource management because it can handle more than just scripts (like CSS), but the main problem has to do with script dependencies.&nbsp; We do a \*lot\* of stuff with JavaScript and jQuery. We use a lot of jQuery plugins and we have a lot of internal plugins we’ve written for our app.&nbsp; The dependency graph gets kinda complicated: ScriptX depends on ScriptY which depends on jQuery.Validate and jQuery.UI and all these four scripts depend on jQuery proper.&nbsp; So if a view requests that ScriptX be added to the HTML output, our script manager has to also ensure that &lt;script&gt; tags are rendered to include jQuery, jQuery.UI, jQuery.Validate, ScriptY and then ScriptX (in that order – though jQuery.UI and jQuery.Validate can be in either order). 
 
 Later, if another view requests, say, ScriptY, the script manager knows that ScriptY and all its dependencies have already been rendered, so it does nothing.&nbsp; So the script manager ensures once-and-only-once and dependency graph resolution (among other things).
 
@@ -68,7 +68,7 @@ Later, if another view requests, say, ScriptY, the script manager knows that Scr
 </p>
 
 <p align="left">
-  For this post, let’s talk about Bottles (since that’s what DependencyGraph was originally written for and is currently the best example of its use). In Bottles, a deployable unit (or component) is called a “<a href="https://github.com/DarthFubuMVC/bottles/blob/master/src/Bottles.Deployment/Recipe.cs">Recipe</a>.” The Recipe object has a [Name : string] property and a [Dependencies : IEnumerable<string>]&nbsp; property.&nbsp;
+  For this post, let’s talk about Bottles (since that’s what DependencyGraph was originally written for and is currently the best example of its use). In Bottles, a deployable unit (or component) is called a “<a href="https://github.com/DarthFubuMVC/bottles/blob/master/src/Bottles.Deployment/Recipe.cs">Recipe</a>.” The Recipe object has a [Name : string] property and a [Dependencies : IEnumerable&lt;string&gt;]&nbsp; property.&nbsp;
 </p>
 
 <p align="left">

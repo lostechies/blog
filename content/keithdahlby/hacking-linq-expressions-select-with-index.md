@@ -72,7 +72,7 @@ And for good measure, an equivalent version to extend IQueryable<>:
 
 Because we&#8217;re just calling `Select()`, the query expression isn&#8217;t even aware of the call to `GetIndex()`:
 
-> System.Linq.Enumerable+<RangeIterator>d__b1.Select((x, i) => (x * i))
+> System.Linq.Enumerable+&lt;RangeIterator&gt;d__b1.Select((x, i) => (x * i))
 
 We&#8217;re essentially providing our own syntactic sugar over the sugar already provided by query expressions. Pretty sweet, eh?
 

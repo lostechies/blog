@@ -63,7 +63,7 @@ All slides and materials will be stored in the AustinCodeCamp10 google code webs
 
 Once we receive your submission, we will make grant you access to the repository.&#160; **You must have a Google account to submit your materials**. 
 
-<may need to delete this>
+&lt;may need to delete this&gt;
 
 The following information is required when submitting your session
 

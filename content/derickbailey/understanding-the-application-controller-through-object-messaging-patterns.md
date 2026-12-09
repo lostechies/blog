@@ -31,7 +31,7 @@ These patterns have been covered in depth, but I wanted to consolidate them here
 
 > _Originally outlined by the infamous "Gang of Four", the_ [_Command_](http://en.wikipedia.org/wiki/Command_pattern) __[_Pattern_](http://www.dofactory.com/Patterns/PatternCommand.aspx) _is described as an object that represents an action &#8211; a command that will be executed._
 
-The command patterns is implemented in the AppController via the Execute<T>(T args) method. You can pass any arbitrary command parameter information into this message as the T args parameter. The type of the args is then used to find an instance of an ICommant<T> interface and the ICommand<T> has the .Execute<T>(T args) command called on it, to execute the actual command object. This allows you to decouple the knowledge of work to be done from the worker doing it. 
+The command patterns is implemented in the AppController via the Execute&lt;T&gt;(T args) method. You can pass any arbitrary command parameter information into this message as the T args parameter. The type of the args is then used to find an instance of an ICommant&lt;T&gt; interface and the ICommand&lt;T&gt; has the .Execute&lt;T&gt;(T args) command called on it, to execute the actual command object. This allows you to decouple the knowledge of work to be done from the worker doing it. 
 
 &#160;
 
@@ -39,7 +39,7 @@ The command patterns is implemented in the AppController via the Execute<T>(T ar
 
 > _A system with lots of objects can lead to complexities when a client wants to subscribe to events. The client has to find and register for each object individually, if each object has multiple events then each event requires a separate subscription. An Event Aggregator acts as a single source of events for many objects. It registers for all the events of the many objects allowing clients to register with just the aggregator._
 
-The Event Aggregator in the sample code is based on Jeremy Miller’s [Build Your Own CAB series](http://codebetter.com/blogs/jeremy.miller/archive/2007/07/25/the-build-your-own-cab-series-table-of-contents.aspx) ([here](http://codebetter.com/blogs/jeremy.miller/archive/2007/06/29/build-your-own-cab-11-event-aggregator.aspx), [here](http://codebetter.com/blogs/jeremy.miller/archive/2008/01/11/build-your-own-cab-extensible-pub-sub-event-aggregator-with-generics.aspx) and [here](http://codebetter.com/blogs/jeremy.miller/archive/2007/07/02/build-your-own-cab-12-rein-in-runaway-events-with-the-quot-latch-quot.aspx)), and is hidden behind the Raise<T> method of our AppController. We can easily create and publish events by calling the AppController.Raise<T> method, and we can easily subscribe to those events by implementing an IEventHandler<T> interface. This allows you to have multiple parts of the system respond to an event without having to be coupled directly to the part of the system that raises the event.
+The Event Aggregator in the sample code is based on Jeremy Miller’s [Build Your Own CAB series](http://codebetter.com/blogs/jeremy.miller/archive/2007/07/25/the-build-your-own-cab-series-table-of-contents.aspx) ([here](http://codebetter.com/blogs/jeremy.miller/archive/2007/06/29/build-your-own-cab-11-event-aggregator.aspx), [here](http://codebetter.com/blogs/jeremy.miller/archive/2008/01/11/build-your-own-cab-extensible-pub-sub-event-aggregator-with-generics.aspx) and [here](http://codebetter.com/blogs/jeremy.miller/archive/2007/07/02/build-your-own-cab-12-rein-in-runaway-events-with-the-quot-latch-quot.aspx)), and is hidden behind the Raise&lt;T&gt; method of our AppController. We can easily create and publish events by calling the AppController.Raise&lt;T&gt; method, and we can easily subscribe to those events by implementing an IEventHandler&lt;T&gt; interface. This allows you to have multiple parts of the system respond to an event without having to be coupled directly to the part of the system that raises the event.
 
 &#160;
 
@@ -89,7 +89,7 @@ A common use of the publish / subscribe channel is to broadcast event messages (
 
 > <img style="border-right-width: 0px;margin: 0px 10px 0px 0px;border-top-width: 0px;border-bottom-width: 0px;border-left-width: 0px" border="0" align="left" src="http://www.enterpriseintegrationpatterns.com/img/EventMessageIcon.gif" />_When a subject has an event to announce, it will create an event object, wrap it in a message, and send it on a channel. The observer will receive the event message, get the event, and process it. Messaging does not change the event notification, just makes sure that the notification gets to the observer._
 
-The event message is the data that describes the event that occurred. It allows the system that is responding to the event to know the details of what happened, so that it can make the appropriate choices in how to respond. In our AppController, the generics parameter <T> of the Raise<T>(T args) represents the event message. This allows the Event Aggregator to determine which event handlers need to be executed – based on the IEventHandler<T> interface implementation – so that the appropriate actions can be taken for the type of event that has occurred.
+The event message is the data that describes the event that occurred. It allows the system that is responding to the event to know the details of what happened, so that it can make the appropriate choices in how to respond. In our AppController, the generics parameter &lt;T&gt; of the Raise&lt;T&gt;(T args) represents the event message. This allows the Event Aggregator to determine which event handlers need to be executed – based on the IEventHandler&lt;T&gt; interface implementation – so that the appropriate actions can be taken for the type of event that has occurred.
 
 &#160;
 
@@ -99,7 +99,7 @@ The event message is the data that describes the event that occurred. It allows 
 
 The point to point channel is commonly used when a publisher knows that there is one very specific end point that needs to receive a message, and the message needs to be delivered even if the subscriber on the other end is not currently available. For example, if you have two separate systems that need to talk to each other and exchange very specific information with each other, you will likely have Point To Point Channels open between the two systems. This allows each system to send a message specifically to the other system, without having to be coupled to the other system’s API.
 
-In our AppController, the command pattern with the ICommand<T> interface acts as the Point To Point channel. The simplified command pattern implementation that I provide in the example code may not provide the durability of a full Point To Point messaging system, but it does provide most of the other constructs and uses. It allows your code to say “I need this to happen” and have another piece of code get it done, without coupling the two parts of the system together.
+In our AppController, the command pattern with the ICommand&lt;T&gt; interface acts as the Point To Point channel. The simplified command pattern implementation that I provide in the example code may not provide the durability of a full Point To Point messaging system, but it does provide most of the other constructs and uses. It allows your code to say “I need this to happen” and have another piece of code get it done, without coupling the two parts of the system together.
 
 &#160;
 
@@ -107,7 +107,7 @@ In our AppController, the command pattern with the ICommand<T> interface acts as
 
 > <img style="border-right-width: 0px;margin: 0px 10px 0px 0px;border-top-width: 0px;border-bottom-width: 0px;border-left-width: 0px" border="0" align="left" src="http://www.enterpriseintegrationpatterns.com/img/CommandMessageIcon.gif" />_There is no specific message type for commands; a Command Message is simply a regular message that happens to contain a command. In JMS, the command message could be any type of message; examples include an ObjectMessage containing a Serializable command object, a TextMessage containing the command in XML form, etc. In .NET, a command message is a Message with a command stored in it. A Simple Object Access Protocol (SOAP) request is a command message._
 
-The command message is essentially an order to do something, describing what is to be done. The “how” of the work, though, is handled entirely by the code that is processing (executing) the command. In our AppController, the generics parameter T in the .Execute<T>(T args) method is the command message. The T parameter also has a second duty, though, helping to define the point to point channel. This argument is used by the AppController to determine which ICommand<T> should be executed – in other words, it determines which “channel” the message is sent through. The code that resides in the channel (the ICommand<T>) may or may not be the final executing code for the command. You can have an object register itself to execute for a given command message and then have it call out to another object as the receiver (subscriber) of the command, doing the actual work. In most cases, though, I prefer to combine the channel and subscriber into a single object – to have the object that implements the ICommand<T> be the object that executes the final code for that command.
+The command message is essentially an order to do something, describing what is to be done. The “how” of the work, though, is handled entirely by the code that is processing (executing) the command. In our AppController, the generics parameter T in the .Execute&lt;T&gt;(T args) method is the command message. The T parameter also has a second duty, though, helping to define the point to point channel. This argument is used by the AppController to determine which ICommand&lt;T&gt; should be executed – in other words, it determines which “channel” the message is sent through. The code that resides in the channel (the ICommand&lt;T&gt;) may or may not be the final executing code for the command. You can have an object register itself to execute for a given command message and then have it call out to another object as the receiver (subscriber) of the command, doing the actual work. In most cases, though, I prefer to combine the channel and subscriber into a single object – to have the object that implements the ICommand&lt;T&gt; be the object that executes the final code for that command.
 
 &#160;
 
@@ -117,11 +117,11 @@ Keep in mind that these are only suggested reasons and situations for use. From 
 
 &#160;
 
-### Commands / Execute<T>(T args)
+### Commands / Execute&lt;T&gt;(T args)
 
 The command pattern is like a monitor in the kitchen of a fast food restaurant. When orders come in, the show up on the monitor. Each of the items on the monitor can be considered the parameter data – the “what to make” parameter &#8211; while the order itself showing up on the screen is the command “go make this”. The person executing the command – that is, the person who makes the food – is irrelevant to the customer. They don’t care who makes it as long as it is made correctly. Similarly, your code that needs a command executed may not care what code executes it. When this is the case, you can ask the AppController to execute the command that is registered for your parameter data.
 
-An object that implements the ICommand<T> interface does not need to be ‘live’ for the AppController to execute it. The AppController uses the underlying IoC container to find the registered instance of the command handler and will instantiate it if the handler is not already alive. 
+An object that implements the ICommand&lt;T&gt; interface does not need to be ‘live’ for the AppController to execute it. The AppController uses the underlying IoC container to find the registered instance of the command handler and will instantiate it if the handler is not already alive. 
 
 #### **When To Use It**
 
@@ -137,7 +137,7 @@ Another example of when not to use a command would be when you expect multiple h
 
 &#160;
 
-### Events / Raise<T>(T args)
+### Events / Raise&lt;T&gt;(T args)
 
 The Event Aggregator is used to notify many parts of the system when something has happened, so that those parts and each take the appropriate action. An example of an event would be a customer walking into a restaurant. At the time a customer walks in a host or hostess may respond by greeting them, a server may respond by grabbing some menus and silverware, and a cook may respond by prepping their workstation to make the orders for the customer. All of these responses are occurring because of the ‘event’ – a customer walking in. If no customers walk in, you won’t see the host or hostess greeting no one because they haven’t said their greeting for a while, and you won’t see the cook finishing up a bunch of food for orders that haven’t been placed (well, maybe at some fast food places). Rather, you will see these persons doing tasks that happen on a regular or scheduled basis, not an event-driven basis.
 

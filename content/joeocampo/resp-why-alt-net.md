@@ -15,11 +15,11 @@ aliases: "/blogs/joe_ocampo/archive/2007/10/08/resp-why-alt-net.aspx/"
 
 I am sure all of us have heard that perception is 9/10th the rule. Unfortunately perception is what tainted the name Alt.Net.</p> 
 
-> <humor>
+> &lt;humor&gt;
 > 
 > The community at large has seen this movement as gathering of elite programmers to form a secret society that is trying to crush the Microsoft software development world.
 > 
-> </humor>
+> &lt;/humor&gt;
 
 I am not implying that this how you feel [Collin](https://lostechies.com/blogs/colin_ramsay/archive/2007/10/08/why-alt-net.aspx) just my perception 🙂 over the couple of post I have read over the last day or so.</p> 
 

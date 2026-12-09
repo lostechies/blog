@@ -18,7 +18,7 @@ programming project, since my&nbsp;previous life was&nbsp;mainly&nbsp;doing
   
 scripting/automation.)
 
-And this is VB, folks.&nbsp; <gasp>&nbsp; (Notice the title change?)
+And this is VB, folks.&nbsp; &lt;gasp&gt;&nbsp; (Notice the title change?)
 
 <div>
   <pre>cmd.CommandText = <span>"UPDATE ATT_Circuits SET "</span> & strField & <span>"='"</span> & strControlText.Replace(<span>"'"</span>, <span>""</span>) & <span>"' WHERE Hostname='"</span> & txtHostname.Text & <span>"'"</span></pre>

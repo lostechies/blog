@@ -21,7 +21,7 @@ Here is a snippet of the bag at hand:
   
 
 
-<FONT size="2"><bag name=&#8221;companyRoleList&#8221; access=&#8221;field&#8221; lazy=&#8221;false&#8221; cascade=&#8221;none&#8221; table=&#8221;CompanyRole&#8221; > <BR />&nbsp;&nbsp;&nbsp; <key column=&#8221;CompanyID&#8221; /> <BR />&nbsp;&nbsp;&nbsp; <element column=&#8221;RoleID&#8221; type=&#8221;MyCompany.Domain.Lookups.CompanyRoleType, MyCompany.Domain.Lookups&#8221; /> <BR /></bag></FONT>
+<FONT size="2">&lt;bag name=&#8221;companyRoleList&#8221; access=&#8221;field&#8221; lazy=&#8221;false&#8221; cascade=&#8221;none&#8221; table=&#8221;CompanyRole&#8221; &gt; <BR />&nbsp;&nbsp;&nbsp; &lt;key column=&#8221;CompanyID&#8221; /&gt; <BR />&nbsp;&nbsp;&nbsp; <element column=&#8221;RoleID&#8221; type=&#8221;MyCompany.Domain.Lookups.CompanyRoleType, MyCompany.Domain.Lookups&#8221; /> <BR />&lt;/bag&gt;</FONT>
 
 
   

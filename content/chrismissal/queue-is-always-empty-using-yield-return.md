@@ -13,7 +13,7 @@ I ran into an issue in a C# application the other day. Thankfully I figured out 
 
 <!--more-->
 
-The View was strongly typed as IEnumerable<string> and looked something like this:
+The View was strongly typed as IEnumerable&lt;string&gt; and looked something like this:
 
 <pre>&lt;% if(Model.Any()) { %&gt;
 &lt;ul id="messages"&gt;
@@ -40,7 +40,7 @@ The implementation of MessageService was also very simple:
 
 `</p>
 <pre>
-public IEnumerable<string> GetMessages()
+public IEnumerable&lt;string&gt; GetMessages()
 {
 	while (Queue.Count > 0)
 		yield return Queue.Dequeue();
@@ -54,12 +54,12 @@ The issue isn't in the Messages() action or the GetMessages() method. In the vie
 
 `</p>
 <pre>
-public IEnumerable<string> GetMessages()
+public IEnumerable&lt;string&gt; GetMessages()
 {
 	return GetDequeuedMessages().ToArray();
 }
 
-private static IEnumerable<string> GetDequeuedMessages()
+private static IEnumerable&lt;string&gt; GetDequeuedMessages()
 {
 	while (Queue.Count > 0)
 		yield return Queue.Dequeue();

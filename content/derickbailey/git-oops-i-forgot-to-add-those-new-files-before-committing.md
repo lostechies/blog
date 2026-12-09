@@ -26,7 +26,6 @@ With git, you can solve this problem easily without having to create another com
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> git commit --amend –C HEAD</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

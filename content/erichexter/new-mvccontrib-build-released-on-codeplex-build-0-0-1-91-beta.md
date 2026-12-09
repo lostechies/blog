@@ -42,7 +42,7 @@ The following items are changes from the previous release:
 > **Revision: 275**  
 > &#8211; corrected some warnings/errors.  
 > &#8211; added ViewDataExtensions. This brings the functionality of the smartbag to ViewData.  
-> &#8211; now, we have easy adding and getting to and from ViewData. No more casting, and if you only put a single &#8220;Customer&#8221; in Viewdata using new Add() method, you just have to Get<Customer>(), and that&#8217;s it.  
+> &#8211; now, we have easy adding and getting to and from ViewData. No more casting, and if you only put a single &#8220;Customer&#8221; in Viewdata using new Add() method, you just have to Get&lt;Customer&gt;(), and that&#8217;s it.  
 > **Revision: 272**  
 > Patch 1018 By:alley Added support for Unity as IoC container.  
 > **Revision: 270**  

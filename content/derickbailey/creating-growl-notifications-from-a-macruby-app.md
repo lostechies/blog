@@ -62,59 +62,59 @@ Start by adding a filed called &#8220;Growl Registration Ticket.growlRegDict&#82
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <plist version=&#8221;1.0&#8243;>
+>   &lt;plist version=&#8221;1.0&#8243;&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <dict>
+>   &lt;dict&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <key>TicketVersion</key>
+>   &lt;key&gt;TicketVersion&lt;/key&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <integer>1</integer>
+>   &lt;integer&gt;1&lt;/integer&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <key>AllNotifications</key>
+>   &lt;key&gt;AllNotifications&lt;/key&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <array>
+>   &lt;array&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <string>Test</string>
+>   &lt;string&gt;Test&lt;/string&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   </array>
+>   &lt;/array&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <key>DefaultNotifications</key>
+>   &lt;key&gt;DefaultNotifications&lt;/key&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <array>
+>   &lt;array&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   <string>Test</string>
+>   &lt;string&gt;Test&lt;/string&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   </array>
+>   &lt;/array&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   </dict>
+>   &lt;/dict&gt;
 > </p>
 > 
 > <p style="margin: 0.0px 0.0px 0.0px 0.0px;font: 11.0px Menlo">
->   </plist>
+>   &lt;/plist&gt;
 > </p>
 
 I&#8217;ll let you read all of the documentation on the settings you can supply here. The basics of what you need to know, though, is the &#8220;AllNotifications&#8221; and &#8220;DefaultNotifications&#8221; list. Under all notifications, you must supply the names of every notification type your app will send. If you send anything that is not in this list, Growl will ignore it. Under default notifications, you need to tell Growl which of the notification types to enable, by default.

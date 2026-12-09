@@ -25,31 +25,22 @@ In our history records we only have/store the creation date of each record. To c
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> var list = cageHistoryList.ToArray();</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">for</span>(var i = 0; i &lt; list.Length - 1; i++)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     list[i].EndDate = list[i+1].StartDate;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -72,25 +63,18 @@ In our history records we only have/store the creation date of each record. To c
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> var list = cageHistoryList.Zip(cageHistoryList.Skip(1), </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span>                                (h1, h2) =&gt; <span style="color: #0000ff">new</span> {H1 = h1, H2 = h2})</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>          .Do(pair =&gt; pair.H1.EndDate = pair.H2.StartDate)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>          .Select(pair =&gt; pair.H1);</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -105,7 +89,6 @@ In our history records we only have/store the creation date of each record. To c
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> var list2 = list.Concate(cageHistoryList.TakeLast(1))</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -120,43 +103,30 @@ In our history records we only have/store the creation date of each record. To c
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> var cageHistoryList.Last().EndDate = billingIntervalEndDate;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span>&#160; </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span> var list = cageHistoryList.Zip(cageHistoryList.Skip(1), (h1, h2) =&gt; <span style="color: #0000ff">new</span> {H1 = h1, H2 = h2})</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>     .Do(pair =&gt; pair.H1.EndDate = pair.H1.CageId != pair.H2.CageId ? billingIntervalEndDate : pair.H2.StartDate)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span>     .Select(pair =&gt; pair.H1)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   6:</span>     .Concat(cageHistoryList.TakeLast(1))</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   7:</span>     .Do(x =&gt; x.NumberOfDays = (x.EndDate - x.StartDate).Days;</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         

@@ -33,67 +33,46 @@ Diego is right about the semantics of null. It really does mean that nothing is 
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Handle(ProductCodeSelected productCodeSelected)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>   <span style="color: #0000ff">if</span> (productCodeSelected.ProductCode == <span style="color: #0000ff">null</span>)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     <span style="color: #008000">// do something here, based on the product code being null</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>   <span style="color: #0000ff">else</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>   {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     <span style="color: #008000">// do something here, based on the product code not being null</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>   }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -120,67 +99,46 @@ Diego is right about the semantics of null. It really does mean that nothing is 
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Handle(ProductCodeChanged productCodeChanged)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>   <span style="color: #0000ff">if</span> (productCodeChanged.ChangeReason == ReasonForChange.Selected)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>   {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>     <span style="color: #008000">// do something here, based on the product code being selected</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>   }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>   <span style="color: #0000ff">else</span> <span style="color: #0000ff">if</span> (productCodeChanged.ChangeReason == ReasonForChange.DeSelected)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>   {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>     <span style="color: #008000">// do something here, based on the product code being de-selected</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>   }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -191,55 +149,38 @@ Diego is right about the semantics of null. It really does mean that nothing is 
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Handle(ProductCodeSelected productCodeSelected)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>   <span style="color: #008000">//do something here, based on the product code being selected</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span> }</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Handle(ProductCodeDeSelected productCodeDeSelected)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span> {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span>   <span style="color: #008000">//do something here, based on the product code being selected</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span> }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -310,25 +251,18 @@ Diego is right about the semantics of null. It really does mean that nothing is 
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">if</span> (productCodeSelected.ProductCode == <span style="color: #0000ff">null</span>)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span> {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>   <span style="color: #008000">// do something here, based on the product code being null</span></pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span> }</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         
@@ -339,25 +273,18 @@ Diego is right about the semantics of null. It really does mean that nothing is 
                         <div>
                           <div>
                             <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">if</span> (productCodeSelected.ProductCode.IsNull)</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   2:</span> {</pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   3:</span>   <span style="color: #008000">// do something here, based on the product code being null</span></pre>
-                            
                             <p>
                               <!--CRLF-->
                             </p>
-                            
                             <pre><span style="color: #606060">   4:</span> }</pre>
-                            
                             <p>
                               <!--CRLF--></div> </div> 
                               

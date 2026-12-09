@@ -46,7 +46,7 @@ This told vim to grep for ‘path\_to\_command’ and return every result on eve
 
 [<img style="border-bottom: 0px;border-left: 0px;border-top: 0px;border-right: 0px" border="0" alt="image" src="https://lostechies.com/content/derickbailey/uploads/2011/03/image_thumb_524A45CF.png" width="634" height="267" />](https://lostechies.com/content/derickbailey/uploads/2011/03/image_1A7801AC.png) 
 
-You can navigate the list with standard vim navigation (h,j,k,l, etc). Hit <enter> on the item you want and the top window split will jump to the file/line/column:
+You can navigate the list with standard vim navigation (h,j,k,l, etc). Hit &lt;enter&gt; on the item you want and the top window split will jump to the file/line/column:
 
 [<img style="border-bottom: 0px;border-left: 0px;border-top: 0px;border-right: 0px" border="0" alt="image" src="https://lostechies.com/content/derickbailey/uploads/2011/03/image_thumb_1C18A7B3.png" width="634" height="266" />](https://lostechies.com/content/derickbailey/uploads/2011/03/image_1EA1D971.png) </p> </p> 
 
@@ -56,7 +56,7 @@ You can navigate the list with standard vim navigation (h,j,k,l, etc). Hit <ente
 
 Now that I have an easy way to find the instances of ‘path\_to\_command’, I can easily macro the change to ‘command’. For this macro, I assume that my cursor is currently on the ‘p’ in ‘path\_to\_command’ and that my grep search results is in the window split below the current cursor selection:
 
-> :qccwcommand<Esc>:w<Ctl-W>jj<Enter>q
+> :qccwcommand&lt;Esc&gt;:w<Ctl-W>jj&lt;Enter&gt;q
 
 This macro (which includes the record start / stop, if you’re wondering) will change the current ‘path\_to\_command’ word to ‘command’, write the file out to disk, change window splits to the grep search results, move down one line in the results and navigate to that result’s location. I ran the macro by hitting @c and then verifying the line selected was one that I wanted to change. For a few instances where I did not want to change the line, I manually navigated to the next search result and then re-ran the @c macro.
 

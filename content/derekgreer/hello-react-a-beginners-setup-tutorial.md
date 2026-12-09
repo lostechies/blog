@@ -151,7 +151,6 @@ If you’re completely new to React, don’t worry too much about trying to full
   <p>
     Note: In many examples, you will see the following syntax:
   </p>
-  
   <pre>
 var HelloWorld = React.createClass( {
     render() {
@@ -163,11 +162,9 @@ var HelloWorld = React.createClass( {
         }
 });
 </pre>
-  
   <p>
     This syntax is how classes were defined in older versions of React and will therefore be what you see in older tutorials. As of React version 15.5.0 use of this syntax will produce the following warning:
   </p>
-  
   <p style="color: red">
     Warning: HelloWorld: React.createClass is deprecated and will be removed in version 16. Use plain JavaScript classes instead. If you&#8217;re not yet ready to migrate, create-react-class is available on npm as a drop-in replacement.
   </p>
@@ -175,7 +172,7 @@ var HelloWorld = React.createClass( {
 
 ## Step 12: Create a Webpage
 
-Next, we’ll create a simple html file which includes the bundled output defined in step 10 and declare a <div> element with the id “root” which is used by our react source in step 11 to render our HelloWorld component.
+Next, we’ll create a simple html file which includes the bundled output defined in step 10 and declare a &lt;div&gt; element with the id “root” which is used by our react source in step 11 to render our HelloWorld component.
 
 Within the hello-react folder, create a file named index.html with the following contents:
 

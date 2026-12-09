@@ -10,7 +10,7 @@ categories:
   - MVC
 aliases: "/blogs/chad_myers/archive/2008/11/08/look-ma-no-code-behind.aspx/"
 ---
-I’ve been playing with some MVC-related stuff and one of the things I took a second to look at was not having to have a code behind in order to do the whole ViewPage<MODEL> business.
+I’ve been playing with some MVC-related stuff and one of the things I took a second to look at was not having to have a code behind in order to do the whole ViewPage&lt;MODEL&gt; business.
 
 I came up with this:
 

@@ -21,19 +21,14 @@ For example, I was writing some graphics code for a specialized button in Compac
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> graphics.DrawLine(outlinePen, 0, 0, 0, ClientRectangle.Height);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> graphics.DrawLine(outlinePen, 0, 0, ClientRectangle.Width, 0);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span> graphics.DrawLine(outlinePen, ClientRectangle.Width-1, 0, ClientRectangle.Width-1, ClientRectangle.Height);</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -52,49 +47,34 @@ For example, I was writing some graphics code for a specialized button in Compac
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">int</span> left = 0;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> <span style="color: #0000ff">int</span> right = ClientRectangle.Width - 1;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span> <span style="color: #0000ff">int</span> top = 0;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span> <span style="color: #0000ff">int</span> bottom = ClientRectangle.Height;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span> graphics.DrawLine(outlinePen, left, top, left, bottom);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span> graphics.DrawLine(outlinePen, left, top, right, top);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span> graphics.DrawLine(outlinePen, right, top, right, bottom);</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

@@ -76,7 +76,7 @@ In this example, “MyMarkerType” represents a type in the namespace (or paren
 
 ### Really Custom Conventions
 
-If that&#8217;s still not enough power for you, check out the [IActionSource](https://github.com/DarthFubuMVC/fubumvc/blob/master/src/FubuMVC.Core/Registration/IActionSource.cs) interface which gives you full access to define action conventions your way.  Once you&#8217;ve created your action source, you can attach it to your FubuRegistry using the FindWidth method hanging off of the &#8220;Acitons&#8221; DSL in FubuRegistry. For example, _Actions.FindWidth<MyActionSource>()_ or _Actions.FindWidth(new MyActionSource(&#8230;))_.
+If that&#8217;s still not enough power for you, check out the [IActionSource](https://github.com/DarthFubuMVC/fubumvc/blob/master/src/FubuMVC.Core/Registration/IActionSource.cs) interface which gives you full access to define action conventions your way.  Once you&#8217;ve created your action source, you can attach it to your FubuRegistry using the FindWidth method hanging off of the &#8220;Acitons&#8221; DSL in FubuRegistry. For example, _Actions.FindWidth&lt;MyActionSource&gt;()_ or _Actions.FindWidth(new MyActionSource(&#8230;))_.
 
 ## Summary
 

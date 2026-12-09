@@ -22,7 +22,7 @@ With that out of the way, let’s take a look at various approaches to facilitat
 
 ## Implicit Transactions
 
-The first approach to achieving a Unit of Work around a series of Entity Framework operations is to simply create an instance of a DbContext class, make changes to one or more DbSet<T> instances, and then call SaveChanges() on the context. Entity Framework automatically creates an implicit transaction for changesets which include INSERTs, UPDATEs, and DELETEs.
+The first approach to achieving a Unit of Work around a series of Entity Framework operations is to simply create an instance of a DbContext class, make changes to one or more DbSet&lt;T&gt; instances, and then call SaveChanges() on the context. Entity Framework automatically creates an implicit transaction for changesets which include INSERTs, UPDATEs, and DELETEs.
 
 Here’s an example:
 
@@ -208,7 +208,7 @@ public class CustomerService : ICustomerService
 }
 ```
 
-It isn’t hard to imagine how this approach was conceived given it closely mirrors the typical implementation of the DbContext instance you find in Entity Framework guidance where public instances of DbSet<T> are exposed for each aggregate root. Given this pattern is presented on the ASP.Net website and comes up as one of the first results when doing a search for “Entity Framework” and “Unit of Work”, I imagine this approach has gained some popularity among .Net developers. There are, however, a number of issues I have with this approach. 
+It isn’t hard to imagine how this approach was conceived given it closely mirrors the typical implementation of the DbContext instance you find in Entity Framework guidance where public instances of DbSet&lt;T&gt; are exposed for each aggregate root. Given this pattern is presented on the ASP.Net website and comes up as one of the first results when doing a search for “Entity Framework” and “Unit of Work”, I imagine this approach has gained some popularity among .Net developers. There are, however, a number of issues I have with this approach. 
 
 First, this approach leads to opaque dependencies. Due to the fact that classes interact with repositories through the UnitOfWork instance, the client interface doesn’t clearly express the inherent business-level collaborators it depends upon (i.e. any aggregate root collections). 
 
@@ -390,7 +390,7 @@ public class CustomerService : ICustomerService
 
 While I personally prefer to invert such concerns, I consider this to be a sound approach.
 
-As a side note, if you decide to use this approach, you might also consider utilizing your DI Container to just inject a Func<IUnitOfWork> to avoid the overhead of maintaining an IUnitOfWorkFactory abstraction and implementation.
+As a side note, if you decide to use this approach, you might also consider utilizing your DI Container to just inject a Func&lt;IUnitOfWork&gt; to avoid the overhead of maintaining an IUnitOfWorkFactory abstraction and implementation.
 
 ## Unit of Work ActionFilterAttribute
 

@@ -64,7 +64,7 @@ In the end you end up with a list that looks something like this:
 
   1. can do what a team lead can do, 
   2. can be given the permission to delete loan records from the system, 
-  3. <revisit> can reset loan events, 
+  3. &lt;revisit&gt; can reset loan events, 
 
 ##### Help Desk Team Lead
 
@@ -84,8 +84,8 @@ In the end you end up with a list that looks something like this:
 ##### Business Admin (Centralized)
 
   1. can add and maintain loan programs and fee schedules, 
-  2. <revisit> can create and maintain printable documents, 
-  3. <revisit>can maintain dropdown tables (ex. Marketing codes, loan conditions), 
+  2. &lt;revisit&gt; can create and maintain printable documents, 
+  3. &lt;revisit&gt;can maintain dropdown tables (ex. Marketing codes, loan conditions), 
   4. can add new contact types and global contacts. 
 
 ##### Loan Office Admin (Loan Center)
@@ -95,7 +95,7 @@ In the end you end up with a list that looks something like this:
   3. can modify user permissions within their specified role within their loan center, 
   4. can make a user inactive or active within their loan center, 
   5. can make user available or unavailable within their loan center, 
-  6. <revisit> shared roles, 
+  6. &lt;revisit&gt; shared roles, 
   7. can be given access to assign loan to themselves, 
 
 #### Field Roles
@@ -141,7 +141,7 @@ In the end you end up with a list that looks something like this:
  14. can import 1003, 
  15. can view and print rate sheets, 
  16. can flag loan as withdrawn, 
- 17. <revisit> task creation and assignment, 
+ 17. &lt;revisit&gt; task creation and assignment, 
  18. can submit lead to processor, 
  19. can push lead to another user, 
  20. can collect and record upfront fees, 

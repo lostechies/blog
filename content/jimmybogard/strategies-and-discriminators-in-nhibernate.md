@@ -146,7 +146,7 @@ In the database, each Product has a foreign key reference to the PricingStrategi
 &lt;/</span><span style="color: #a31515">class</span><span style="color: blue">&gt;
 </span></pre>
 
-Note that each subclass is called out with the <subclass> element, with the corresponding discriminator value.&nbsp; The specific strategy is specified with the &#8220;name&#8221; attribute.&nbsp; At load time, NHibernate will check the discriminator column value and pull up the corresponding subclass that matches that found value.&nbsp; When the Product table has a &#8220;1&#8221; for the PricingStrategyID, NHibernate pulls up the FullPriceStrategy, and so on.
+Note that each subclass is called out with the &lt;subclass&gt; element, with the corresponding discriminator value.&nbsp; The specific strategy is specified with the &#8220;name&#8221; attribute.&nbsp; At load time, NHibernate will check the discriminator column value and pull up the corresponding subclass that matches that found value.&nbsp; When the Product table has a &#8220;1&#8221; for the PricingStrategyID, NHibernate pulls up the FullPriceStrategy, and so on.
 
 So how might this look in actual client code?&nbsp; Here are a couple of tests that pull out two different Product entries from the database, each with a different PricingStrategy:
 

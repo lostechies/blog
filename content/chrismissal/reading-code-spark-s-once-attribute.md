@@ -19,25 +19,18 @@ There’s a handy feature of Spark that allows you to specify a block of code th
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> &lt;script type=<span style="color: #006080">"text/javascript"</span> src=<span style="color: #006080">"jquery-lightbox.js"</span> once=<span style="color: #006080">"lightbox"</span>&gt;&lt;/script&gt;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> &lt;script type=<span style="color: #006080">"text/javascript"</span>&gt;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span>   <span style="color: #008000">// ... do something</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span> &lt;/script&gt;</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -68,91 +61,62 @@ There’s a handy feature of Spark that allows you to specify a block of code th
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">protected</span> <span style="color: #0000ff">override</span> <span style="color: #0000ff">bool</span> IsSpecialAttribute(ElementNode element, AttributeNode attr)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">var</span> eltName = NameUtility.GetName(element.Name);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">if</span> (eltName == <span style="color: #006080">"test"</span> || eltName == <span style="color: #006080">"if"</span> || eltName == <span style="color: #006080">"elseif"</span> || eltName == <span style="color: #006080">"else"</span>)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   5:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">false</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   6:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   7:</span>     <span style="color: #0000ff">if</span> (Context.Namespaces == NamespacesType.Unqualified)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   8:</span>         <span style="color: #0000ff">return</span> attr.Name == <span style="color: #006080">"once"</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">   9:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  10:</span>     <span style="color: #0000ff">if</span> (attr.Namespace != Constants.Namespace)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  11:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">false</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  12:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  13:</span>     <span style="color: #0000ff">var</span> nqName = NameUtility.GetName(attr.Name);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  14:</span>     <span style="color: #0000ff">return</span> nqName == <span style="color: #006080">"once"</span>;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span style="color: #606060">  15:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -163,43 +127,30 @@ There’s a handy feature of Spark that allows you to specify a block of code th
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">case</span> ConditionalType.Once:</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span>     {</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span>         CodeIndent(chunk)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>             .Write(<span style="color: #006080">"if (Once("</span>)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span>             .WriteCode(chunk.Condition)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>             .WriteLine(<span style="color: #006080">"))"</span>);</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span>     }</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   
@@ -210,55 +161,38 @@ There’s a handy feature of Spark that allows you to specify a block of code th
                   <div>
                     <div>
                       <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">bool</span> Once(<span style="color: #0000ff">object</span> flag)</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   2:</span> {</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   3:</span>     <span style="color: #0000ff">var</span> flagString = Convert.ToString(flag);</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   4:</span>     <span style="color: #0000ff">if</span> (SparkViewContext.OnceTable.ContainsKey(flagString))</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   5:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">false</span>;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   6:</span>&#160; </pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   7:</span>     SparkViewContext.OnceTable.Add(flagString, <span style="color: #0000ff">null</span>);</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   8:</span>     <span style="color: #0000ff">return</span> <span style="color: #0000ff">true</span>;</pre>
-                      
                       <p>
                         <!--CRLF-->
                       </p>
-                      
                       <pre><span style="color: #606060">   9:</span> }</pre>
-                      
                       <p>
                         <!--CRLF--></div> </div> 
                         

@@ -29,7 +29,7 @@ Colin seems to be pretty set on Castle Windsor+MonoRail+ActiveRecord which is
   
 a wonderful combination.&nbsp; The simplicity of AR is just dang nice.&nbsp; And with
   
-things like the ActiveRecordMediator in Castle and the Repository<T>
+things like the ActiveRecordMediator in Castle and the Repository&lt;T&gt;
   
 techniques made popular by Ayende, it seems like you can remove some of the
   
@@ -37,7 +37,7 @@ techniques made popular by Ayende, it seems like you can remove some of the
   
 &#8220;it seems like&#8221; because unfortunately I haven&#8217;t had a chance to try out
   
-ActiveRecordMediator+Repository<T> on my own yet.&nbsp; But it looks very
+ActiveRecordMediator+Repository&lt;T&gt; on my own yet.&nbsp; But it looks very
   
 attractive. 
 

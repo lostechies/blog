@@ -79,7 +79,7 @@ margin: 0em;
 
 > A proxy, in its most general form, is a class functioning as an interface to another thing.
 
-To understand the ProxyBuilder<Interface> implementation you can checkout [JP&#8217;s strongly typed selective proxies](http://blog.jpboodhoo.com/ExplicitStronglyTypedSelectiveProxies.aspx). The &#8220;AddProxyOf&#8221; method creates an instance of a proxybuilder. It then passes it to the configuration to allow it to configure the proxy builder before building the proxy. Then it registers the proxy as a singleton in to the container.
+To understand the ProxyBuilder&lt;Interface&gt; implementation you can checkout [JP&#8217;s strongly typed selective proxies](http://blog.jpboodhoo.com/ExplicitStronglyTypedSelectiveProxies.aspx). The &#8220;AddProxyOf&#8221; method creates an instance of a proxybuilder. It then passes it to the configuration to allow it to configure the proxy builder before building the proxy. Then it registers the proxy as a singleton in to the container.
 
 <pre><span class="kwrd">public</span> <span class="kwrd">interface</span> IConfiguration&lt;T&gt;
     {

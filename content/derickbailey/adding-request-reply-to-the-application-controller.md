@@ -48,13 +48,10 @@ To solve this problem and decouple the object from the dialog while still provid
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> SomeResponseData response = appController.RequestReply&lt;SomeRequestData, SomeResponseData&gt;(<span style="color: #0000ff">new</span> SomeRequestData());</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span> DoSomethingWithTheResponse(response);</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -130,7 +127,6 @@ To solve this problem and decouple the object from the dialog while still provid
     <div>
       <div>
         <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IRequestData&lt;TResponse&gt; { }</pre>
-        
         <p>
           <!--CRLF--></div> </div> 
           
@@ -145,31 +141,22 @@ To solve this problem and decouple the object from the dialog while still provid
           <div>
             <div>
               <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IRequestHandler&lt;TRequest, TResponse&gt;</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   2:</span>   <span style="color: #0000ff">where</span> TRequest : IRequestData&lt;TResponse&gt;</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   3:</span> {</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   4:</span>     TResponse ProcessRequest(TRequest request);</pre>
-              
               <p>
                 <!--CRLF-->
               </p>
-              
               <pre><span style="color: #606060">   5:</span> }</pre>
-              
               <p>
                 <!--CRLF--></div> </div> 
                 
@@ -180,109 +167,74 @@ To solve this problem and decouple the object from the dialog while still provid
                 <div>
                   <div>
                     <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">interface</span> IApplicationController</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   2:</span> {</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   3:</span>     <span style="color: #008000">//existing method definitions go here</span></pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   4:</span>&#160; </pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   5:</span>     TResponse RequestReply&lt;TRequest, TResponse&gt;(TRequest request) <span style="color: #0000ff">where</span> TRequest : IRequestData&lt;TResponse&gt;</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   6:</span> }</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   7:</span>&#160; </pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   8:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> ApplicationController: IApplicationController</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">   9:</span> {</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  10:</span>     <span style="color: #008000">//existing implementation goes here</span></pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  11:</span>     </pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  12:</span>     <span style="color: #0000ff">public</span> TResponse RequestReply&lt;TRequest, TResponse&gt;(TRequest request)</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  13:</span>         <span style="color: #0000ff">where</span> TRequest : IRequestData&lt;TResponse&gt;</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  14:</span>     {</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  15:</span>         var handler = Container.TryGetInstance&lt;IRequestHandler&lt;TRequest, TResponse&gt;&gt;();</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  16:</span>         <span style="color: #0000ff">return</span> handler.ProcessRequest(request);</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  17:</span>     }</pre>
-                    
                     <p>
                       <!--CRLF-->
                     </p>
-                    
                     <pre><span style="color: #606060">  18:</span> }</pre>
-                    
                     <p>
                       <!--CRLF--></div> </div> 
                       
@@ -305,199 +257,134 @@ To solve this problem and decouple the object from the dialog while still provid
                       <div>
                         <div>
                           <pre><span style="color: #606060">   1:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SomeRequestData : IRequestData&lt;SomeResponseData&gt;</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   2:</span> {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   3:</span>     <span style="color: #008000">//some relevant properties and method for the request data, goes here</span></pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   4:</span> }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   5:</span>&#160; </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   6:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SomeResponseData</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   7:</span> {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   8:</span>     <span style="color: #008000">//some relevant properties and methods for the response data, goes here</span></pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">   9:</span> }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  10:</span>&#160; </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  11:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> SomeRequestHandler : IRequestHandler&lt;SomeRequestData, SomeResponseData&gt;</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  12:</span> {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  13:</span>&#160; </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  14:</span>     <span style="color: #0000ff">public</span> SomeResponseData ProcessRequest(SomeRequestData request)</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  15:</span>     {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  16:</span>         <span style="color: #008000">//handle the request here and process it, producing a response</span></pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  17:</span>         <span style="color: #0000ff">return</span> <span style="color: #0000ff">new</span> SomeResponseData();</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  18:</span>     }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  19:</span>&#160; </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  20:</span> }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  21:</span>&#160; </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  22:</span>&#160; </pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  23:</span> <span style="color: #008000">//this class makes use of the request/reply functionality</span></pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  24:</span> <span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> DoStuff</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  25:</span> {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  26:</span>     <span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Foo()</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  27:</span>     {</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  28:</span>         IApplicationController appController = <span style="color: #0000ff">null</span>; <span style="color: #008000">// = get my AppController however i want</span></pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  29:</span>         <span style="color: #008000">//make the request/reply call and get the response</span></pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  30:</span>         SomeResponseData response = appController.RequestResponse&lt;SomeRequestData, SomeResponseData&gt;(<span style="color: #0000ff">new</span> SomeRequestData());</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  31:</span>         DoSomethingWithTheResponse(response);</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  32:</span>     }</pre>
-                          
                           <p>
                             <!--CRLF-->
                           </p>
-                          
                           <pre><span style="color: #606060">  33:</span> }</pre>
-                          
                           <p>
                             <!--CRLF--></div> </div> 
                             

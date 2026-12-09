@@ -16,223 +16,150 @@ Sometimes in code you may have a set of “Phantom” or “Ghost” classes. Fo
 <div class="csharpcode-wrapper">
   <div class="csharpcode">
     <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Consumer</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   2:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> AccountManager AccountManager { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   4:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> Consumer(AccountManager accountManager)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   6:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   7:</span>         AccountManager = accountManager;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   8:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">   9:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  10:</span>     <span class="kwrd">public</span> <span class="kwrd">void</span> Get(<span class="kwrd">int</span> id)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  11:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  12:</span>         Account account = AccountManager.GetAccount(id);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  13:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  14:</span> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  15:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  16:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> AccountManager</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  17:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  18:</span>     <span class="kwrd">public</span> AccountDataProvider DataProvider { get; set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  19:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  20:</span>     <span class="kwrd">public</span> AccountManager(AccountDataProvider dataProvider)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  21:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  22:</span>         DataProvider = dataProvider;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  23:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  24:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  25:</span>     <span class="kwrd">public</span> Account GetAccount(<span class="kwrd">int</span> id)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  26:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  27:</span>         <span class="kwrd">return</span> DataProvider.GetAccount(id);</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  28:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  29:</span> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  30:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  31:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> AccountDataProvider</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  32:</span> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  33:</span>     <span class="kwrd">public</span> Account GetAccount(<span class="kwrd">int</span> id)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  34:</span>     {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  35:</span>         <span class="rem">// get account</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  36:</span>     }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span class="lnum">  37:</span> }</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -243,133 +170,90 @@ Sometimes in code you may have a set of “Phantom” or “Ghost” classes. Fo
       <div class="csharpcode-wrapper">
         <div class="csharpcode">
           <pre><span class="lnum">   1:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> Consumer</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   2:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   3:</span>     <span class="kwrd">public</span> AccountDataProvider AccountDataProvider { get; set; }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   4:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   5:</span>     <span class="kwrd">public</span> Consumer(AccountDataProvider dataProvider)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   6:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   7:</span>         AccountDataProvider = dataProvider;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   8:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">   9:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  10:</span>     <span class="kwrd">public</span> <span class="kwrd">void</span> Get(<span class="kwrd">int</span> id)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  11:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  12:</span>         Account account = AccountDataProvider.GetAccount(id);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  13:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  14:</span> }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  15:</span>&#160; </pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  16:</span> <span class="kwrd">public</span> <span class="kwrd">class</span> AccountDataProvider</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  17:</span> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  18:</span>     <span class="kwrd">public</span> Account GetAccount(<span class="kwrd">int</span> id)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  19:</span>     {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  20:</span>         <span class="rem">// get account</span></pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  21:</span>     }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre><span class="lnum">  22:</span> }</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

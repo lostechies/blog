@@ -22,7 +22,6 @@ It turned out the answer was much more simple than what I was trying to do. Sinc
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> git reset --hard HEAD^</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

@@ -72,163 +72,110 @@ in your rakefile, and you can get started. Here is the example that I have inclu
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> require <span style="color: #008000">'albacore'</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span> <span style="color: #0000ff">namespace</span> :albacore <span style="color: #0000ff">do</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>     desc <span style="color: #006080">"Run a complete Albacore build sample"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>     task :sample =&gt; [<span style="color: #008000">'albacore:assemblyinfo', 'albacore:msbuild']</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>     desc <span style="color: #006080">"Run a sample build using the MSBuildTask"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     Rake::MSBuildTask.<span style="color: #0000ff">new</span>(:msbuild) <span style="color: #0000ff">do</span> |msb|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>         msb.properties :configuration =&gt; :Debug</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>         msb.targets [:Clean, :Build]</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>         msb.solution = <span style="color: #006080">"lib/spec/support/TestSolution/TestSolution.sln"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>     <span style="color: #0000ff">end</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>     desc <span style="color: #006080">"Run a sample assembly info generator"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span>     Rake::AssemblyInfoTask.<span style="color: #0000ff">new</span>(:assemblyinfo) <span style="color: #0000ff">do</span> |asm|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  17:</span>         asm.version = <span style="color: #006080">"0.1.2.3"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  18:</span>         asm.company_name = <span style="color: #006080">"a test company"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  19:</span>         asm.product_name = <span style="color: #006080">"a product name goes here"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  20:</span>         asm.title = <span style="color: #006080">"my assembly title"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  21:</span>         asm.description = <span style="color: #006080">"this is the assembly description"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  22:</span>         asm.copyright = <span style="color: #006080">"copyright some year, by some legal entity"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  23:</span>         asm.custom_attributes :SomeAttribute =&gt; <span style="color: #006080">"some value goes here"</span>, :AnotherAttribute =&gt; <span style="color: #006080">"with some data"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  24:</span>         </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  25:</span>         asm.output_file = <span style="color: #006080">"lib/spec/support/AssemblyInfo/AssemblyInfo.cs"</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  26:</span>     <span style="color: #0000ff">end</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  27:</span> <span style="color: #0000ff">end</span></pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       

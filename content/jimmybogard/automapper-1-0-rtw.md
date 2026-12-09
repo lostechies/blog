@@ -20,7 +20,7 @@ Here are the release notes:
   * Changing the null substitute method name and allow any type of null substitute 
   * Consolidating custom constructor configuration to just one 
   * Adding UseValue option for member mappings when you want to just map from a single custom value 
-  * Added ValueFormatter<T>
+  * Added ValueFormatter&lt;T&gt;
 
 ### Enhancements
 

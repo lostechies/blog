@@ -42,7 +42,6 @@ This morning I was told there is a small issue in one of our forms: the backgrou
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> git cherry-pick [SHA1]</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -53,7 +52,6 @@ This morning I was told there is a small issue in one of our forms: the backgrou
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> git cherry-pick 2090b6</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

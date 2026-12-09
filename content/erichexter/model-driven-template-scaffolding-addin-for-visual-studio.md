@@ -37,7 +37,7 @@ From the solution explorer, the Generate Scaffolding menu is available for any c
 
 [<img style="border-right: 0px;border-top: 0px;border-left: 0px;border-bottom: 0px" height="391" alt="SelectTemplate" src="https://lostechies.com/content/erichexter/uploads/2011/03/SelectTemplate_thumb_1F8B4FD9.png" width="909" border="0" />](https://lostechies.com/content/erichexter/uploads/2011/03/SelectTemplate_20CFE8B8.png) </p> 
 
-The goal of this template selection dialog box is to minimize the need to use the mouse.&#160; Ideally, the most used template set would be the default and all of the templates that are contained in that set are auto checked.&#160; The only action required would be pressing the <enter> key.
+The goal of this template selection dialog box is to minimize the need to use the mouse.&#160; Ideally, the most used template set would be the default and all of the templates that are contained in that set are auto checked.&#160; The only action required would be pressing the &lt;enter&gt; key.
 
 &#160;
 

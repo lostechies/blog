@@ -20,97 +20,66 @@ The end result is a little YAMLConfig module that allows you to mixin the abilit
 <div>
   <div>
     <pre><span style="color: #606060">   1:</span> require <span style="color: #006080">'yaml'</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   2:</span>&#160; </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   3:</span> module YAMLConfigBase</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   4:</span>     def configure(yml_file)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   5:</span>         config = YAML::load(File.open(yml_file))</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   6:</span>         parse_config config</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   7:</span>     end    </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   8:</span>     </pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">   9:</span>     def parse_config(config)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  10:</span>         config.each <span style="color: #0000ff">do</span> |key, value|</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  11:</span>             setter = <span style="color: #006080">"#{key}="</span></pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  12:</span>             self.<span style="color: #0000ff">class</span>.send(:attr_accessor, key) <span style="color: #0000ff">if</span> !respond_to?(setter)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  13:</span>             send setter, value</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  14:</span>         end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  15:</span>     end</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #606060">  16:</span> end</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -133,7 +102,6 @@ The end result is a little YAMLConfig module that allows you to mixin the abilit
       <div>
         <div>
           <pre><span style="color: #606060">   1:</span> my_setting: my value goes here!</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             
@@ -144,61 +112,42 @@ The end result is a little YAMLConfig module that allows you to mixin the abilit
             <div>
               <div>
                 <pre><span style="color: #606060">   1:</span> require <span style="color: #006080">'yamlconfigbase'</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   2:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   3:</span> <span style="color: #0000ff">class</span> Foo</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   4:</span>   include YAMLConfigBase</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   5:</span> end</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   6:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   7:</span> f = Foo.<span style="color: #0000ff">new</span></pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   8:</span> f.configure(<span style="color: #006080">"someconfigfile.yml"</span>)</pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">   9:</span>&#160; </pre>
-                
                 <p>
                   <!--CRLF-->
                 </p>
-                
                 <pre><span style="color: #606060">  10:</span> puts f.my_setting</pre>
-                
                 <p>
                   <!--CRLF--></div> </div> 
                   

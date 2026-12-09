@@ -20,8 +20,8 @@ Recently some friends and former co-workers of mine reached out and asked if I&#
 
 Last night, I came across some old JavaScript of mine, here were my reactions:
 
-  1. **Nostalgia:** <quote>Oh hey! I wrote this!</quote>
-  2. **Shame:** <quote>Wow, this isn&#8217;t very good. I can do much better now. How embarrassing to think that I once thought this was production worthy.<quote>
+  1. **Nostalgia:** &lt;quote&gt;Oh hey! I wrote this!&lt;/quote&gt;
+  2. **Shame:** &lt;quote&gt;Wow, this isn&#8217;t very good. I can do much better now. How embarrassing to think that I once thought this was production worthy.&lt;quote&gt;
   3. **Sleep:** I actually went to sleep because it was late.
   4. **Pride:** That code still works fine even though it&#8217;s not super pretty. Even better, since I wrote it over 5 years ago, by my calculations it&#8217;s been successfully executed over 7 billion times!
 

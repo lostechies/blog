@@ -27,11 +27,12 @@ As of jQuery 1.5, the solution is much simpler. Each of the ajax functions were 
 
 {{< gist 1302978 >}} 
 
-  * I have a helper method, <font face="Courier New">getTweets</font>, which returns the return value of a call to $.get. This will be a Deferred object representing that call to the twitter server. 
-      * I call <font face="Courier New">$.when</font>, passing it the three Deferred objects from the three ajax calls. 
-          * The <font face="Courier New">done()</font> function is chained off of $.when to declare the code to run when all three ajax calls have completed successfully. 
-              * The <font face="Courier New">done()</font> function receives an argument for each of the ajax calls. Each argument holds an array of the arguments that would be passed to that ajax call&#8217;s <font face="Courier New">success</font> callback. The <font face="Courier New">$.get success</font> callback gets three arguments: <font face="Courier New">data</font>, <font face="Courier New">textStatus</font>, and <font face="Courier New">jqXHR</font>. Therefore, the <font face="Courier New">data</font> argument from the call for @greenling_com tweets is available in <font face="Courier New">greenlingArgs[0]</font>. Similarly, the <font face="Courier New">textStatus</font> argument for the call for @austintexasgov tweets would be in <font face="Courier New">atxArgs[1]</font>. 
-                  * The fifth line creates the <font face="Courier New">allTweets</font> array combining the tweets (the first, or <font face="Courier New">data</font>, argument) from all three calls to twitter.</ul> 
-                It it that last point that is interesting to me. I&#8217;m able to work with a single collection containing data from three separate ajax requests, without writing any awkward synchronization code.
-                
-                <a href="http://jsfiddle.net/94PGy/4/" target="_blank">Play with the example</a> on jsFiddle
+* I have a helper method, <font face="Courier New">getTweets</font>, which returns the return value of a call to $.get. This will be a Deferred object representing that call to the twitter server.
+* I call <font face="Courier New">$.when</font>, passing it the three Deferred objects from the three ajax calls.
+* The <font face="Courier New">done()</font> function is chained off of $.when to declare the code to run when all three ajax calls have completed successfully.
+* The <font face="Courier New">done()</font> function receives an argument for each of the ajax calls. Each argument holds an array of the arguments that would be passed to that ajax call&#8217;s <font face="Courier New">success</font> callback. The <font face="Courier New">$.get success</font> callback gets three arguments: <font face="Courier New">data</font>, <font face="Courier New">textStatus</font>, and <font face="Courier New">jqXHR</font>. Therefore, the <font face="Courier New">data</font> argument from the call for @greenling_com tweets is available in <font face="Courier New">greenlingArgs[0]</font>. Similarly, the <font face="Courier New">textStatus</font> argument for the call for @austintexasgov tweets would be in <font face="Courier New">atxArgs[1]</font>.
+* The fifth line creates the <font face="Courier New">allTweets</font> array combining the tweets (the first, or <font face="Courier New">data</font>, argument) from all three calls to twitter.
+
+It it that last point that is interesting to me. I&#8217;m able to work with a single collection containing data from three separate ajax requests, without writing any awkward synchronization code.
+
+<a href="http://jsfiddle.net/94PGy/4/" target="_blank">Play with the example</a> on jsFiddle

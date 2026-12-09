@@ -21,7 +21,7 @@ Here’s an excerpt from it for your convenience:
 > Been thinking a lot lately about how to teach about IoC and how to use containers such as StructureMap to someone who either is coming in cold to DI/IoC or has a vague awareness of what it is.   
 > Personally, the stages I went through (and have seen few other people go through similarly) are:
 > 
->   1. Replace all (most?) new()&#8217;s with ObjectFactory.GetInstance<T>.&#160; You get some immediate benefit out of this and it opens up some new opportunities for your code, but doesn&#8217;t even scratch the surface 
+>   1. Replace all (most?) new()&#8217;s with ObjectFactory.GetInstance&lt;T&gt;.&#160; You get some immediate benefit out of this and it opens up some new opportunities for your code, but doesn&#8217;t even scratch the surface 
 >   2. Move to ctor injection with very explicitly defined instances/pluginfamilies/etc and not using auto-wiring.&#160; Maybe you still even have an old-fashioned C&#8217;tor that still satisfies its own dependencies for those times when &#8216;you might not be using an IoC container&#8217; 
 >   3. Embrace auto-wiring, remove non-IoC/DI c&#8217;tors and trust fully the container 
 >   4. Start using more advanced techniques like lifecycle management, profiles, convention-based dependency satisfaction, etc 

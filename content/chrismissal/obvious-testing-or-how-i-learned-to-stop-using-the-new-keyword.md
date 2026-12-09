@@ -54,7 +54,7 @@ If you know where this is going, you’re at least one step ahead of me when I w
 
 [](http://11011.net/software/vspaste)
 
-I’ve seen the ‘new’ keyword cause me trouble before, it usually gives me hard to test code. This time I fell short by not thinking enough about it. (This also could have been avoided if the code was written while pairing, but that’s another story). Why on Earth should the RemoveAllItems create a new List<T>? It shouldn’t, it should call orderItems.Clear(). The following test looks fairly trivial, but is now in place over some code that reared its ugly head at a really bad time.
+I’ve seen the ‘new’ keyword cause me trouble before, it usually gives me hard to test code. This time I fell short by not thinking enough about it. (This also could have been avoided if the code was written while pairing, but that’s another story). Why on Earth should the RemoveAllItems create a new List&lt;T&gt;? It shouldn’t, it should call orderItems.Clear(). The following test looks fairly trivial, but is now in place over some code that reared its ugly head at a really bad time.
 
 <pre style="background: black"><span style="background: black;color: white">        [</span><span style="background: black;color: yellow">Test</span><span style="background: black;color: white">]
         </span><span style="background: black;color: #ff8000">public void </span><span style="background: black;color: white">An_Orders_Items_should_be_the_same_object_when_emptied()

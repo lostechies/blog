@@ -63,23 +63,23 @@ Let’s say you want to get the value of a key from a dictionary which may not b
 
 Like most programmers, we do a lot of stuff with enumerables (lists, arrays, and other fun list-y type structures). So we’ve evolved a lot of enhancements and extensions to make them easier to use in various situation.
 
-### IList<T> Extensions
+### IList&lt;T&gt; Extensions
 
 **Fill(T value)**: Add an item to a list if it isn’t already in the list.
 
 **RemoveAll(Func<T, bool> whereEvaluator)**: Removes items from the list that match the function/predicate.
 
-**AddRange(IEnumerable<T> items)**: For some reason, [AddRange](http://msdn.microsoft.com/en-us/library/z883w3dc.aspx) is only on List<T> and not on IList<T>, so we added it to IList<T>.
+**AddRange(IEnumerable&lt;T&gt; items)**: For some reason, [AddRange](http://msdn.microsoft.com/en-us/library/z883w3dc.aspx) is only on List&lt;T&gt; and not on IList&lt;T&gt;, so we added it to IList&lt;T&gt;.
 
 **AddMany(params T[] items)**: Just like AddRange, but allows for many param arguments as well as method chaining.
 
-### IEnumerable<T> Extensions
+### IEnumerable&lt;T&gt; Extensions
 
-**Each(Action<T> action)**: Just like “foreach”, but is inline and allows method chaining.
+**Each(Action&lt;T&gt; action)**: Just like “foreach”, but is inline and allows method chaining.
 
 **FirstValue(Func<T, UReturn> returnFunc)**: Kinda like [FirstOrDefault](http://msdn.microsoft.com/en-us/library/bb549039.aspx), but more like combining a [Where](http://msdn.microsoft.com/en-us/library/bb534803.aspx) and a [Select](http://msdn.microsoft.com/en-us/library/bb548891.aspx) and a [FirstOrDefault](http://msdn.microsoft.com/en-us/library/bb549039.aspx) in one method.  This method will iterate over the enumerable, executing your _returnFunc_ until it gets a non-null result.  If none was found, it just returns null.
 
-**IsEqualTo(IEnumerable<T> expected):** This one we use (almost?) exclusively for testing to ensure the result of some method returns exactly what we expected. It will check the lengths/count of each enumerable and then verify that each item in each list passes a call to “.Equals()”.
+**IsEqualTo(IEnumerable&lt;T&gt; expected):** This one we use (almost?) exclusively for testing to ensure the result of some method returns exactly what we expected. It will check the lengths/count of each enumerable and then verify that each item in each list passes a call to “.Equals()”.
 
 ### String Extensions
 
@@ -107,7 +107,7 @@ Like most programmers, we do a lot of stuff with enumerables (lists, arrays, and
 
 **IsNotEmpty():** Opposite of IsEmpty.
 
-**IsNotEmpty(Action<string> action):** Same as IsNotEmpty() but will execute an action if the string is, in fact, not empty. This is useful for keeping statements in-line.
+**IsNotEmpty(Action&lt;string&gt; action):** Same as IsNotEmpty() but will execute an action if the string is, in fact, not empty. This is useful for keeping statements in-line.
 
 **ToBool:** Converts a string to boolean. It handles the null/empty check, and then calls [Bool.Parse](http://msdn.microsoft.com/en-us/library/system.boolean.parse.aspx).
 
@@ -147,10 +147,10 @@ I hand-picked a few ones that I thought were especially useful and might whet yo
 
 **IsNullableOfT():** Determines if the given type implements Nullable<> or not (i.e. DateTime?).
 
-**IsNullableOf(Type otherType):** Determines if the given type is a Nullable<otherType> or not. For example, typeof(DateTime?).IsNullableOf(typeof(DateTime)) would be True.
+**IsNullableOf(Type otherType):** Determines if the given type is a Nullable&lt;otherType&gt; or not. For example, typeof(DateTime?).IsNullableOf(typeof(DateTime)) would be True.
 
-**IsTypeOrNullableOf<T>**:  Useful for checking if this type is one of DateTime or a DateTime?, for example.
+**IsTypeOrNullableOf&lt;T&gt;**:  Useful for checking if this type is one of DateTime or a DateTime?, for example.
 
-**CanBeCastTo<T>:** This helps to rectify the oft-confusing backward logic of [Type.IsAssignableFrom](http://msdn.microsoft.com/en-us/library/system.type.isassignablefrom.aspx).
+**CanBeCastTo&lt;T&gt;:** This helps to rectify the oft-confusing backward logic of [Type.IsAssignableFrom](http://msdn.microsoft.com/en-us/library/system.type.isassignablefrom.aspx).
 
 **IsConcreteWithDefaultCtor**: Determines if this type is a concrete type with a default/open constructor (i.e. you could call Activator.CreateInstance() on it with no exceptions).

@@ -32,7 +32,7 @@ Like most things used in our semantic model construction, we use this interface 
 
 I was going to spend the time to write up about this piece, but [Chad Myers](https://lostechies.com/chadmyers/) already did: [Cool stuff in FubuMVC No. 2: Action Conventions](https://lostechies.com/chadmyers/2011/10/07/cool-stuff-in-fubumvc-no-2-action-conventions/)
 
-The only thing I want to add is that you can register your own IActionSource implementations via the FindWith method (e.g., Actions.FindWith<MyActionSource>()).
+The only thing I want to add is that you can register your own IActionSource implementations via the FindWith method (e.g., Actions.FindWith&lt;MyActionSource&gt;()).
 
 > Note:
    

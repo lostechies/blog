@@ -52,7 +52,7 @@ failed:
 ## Notes
 
   * NUnit add-ins must be compiled against the version of NUnit you are using. Make sure you have the same version of NUnit on your developer desktops and the CI server. We standardized on NUnit 2.4.7 simply because that was the latest version supported by <a href="http://www.testdriven.net/" target="_blank">TestDriven.NET</a>.
-  * The IterativeTest add-in must be in the _addins_ sub-folder of the folder that contains your nunit-console.exe. If you want to run the tests via TestDriven.NET, you’ll also want to put a copy of the add-in in <ProgramFiles>TestDriven.NET 2.0NUnit2.4addins
+  * The IterativeTest add-in must be in the _addins_ sub-folder of the folder that contains your nunit-console.exe. If you want to run the tests via TestDriven.NET, you’ll also want to put a copy of the add-in in &lt;ProgramFiles&gt;TestDriven.NET 2.0NUnit2.4addins
   * While there is a way to get the TeamCity custom NUnit runner to load add-ins (using /addin:), I ran into trouble getting it all to work with WatiN as well. I discovered a <a href="http://www.jetbrains.net/confluence/display/TCD4/TeamCity+Addin+for+NUnit" target="_blank">JetBrains add-in for NUnit</a> that allows nunit-console.exe to report progress to TeamCity in the same way as their custom runner. While it isn’t supposed to be available until TeamCity 4.0, I found the necessary files in <a href="http://jetbrains.net/tracker/issue/TW-5104" target="_blank">this patch</a> (see the Attachments section) which enables NUnit 2.4.7 support to TeamCity 3.1.
 
 ## The Code

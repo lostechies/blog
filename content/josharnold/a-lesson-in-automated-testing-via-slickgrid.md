@@ -41,7 +41,7 @@ Let me give you a little context here. This isn’t a grid with 4-5 columns. No,
 
 We needed the ability to programmatically point at particular rows in the grid. It wasn’t always as simple as “the row with this ID”, either. Naturally, FubuMVC.SlickGrid.Serenity was born.
 
-The SlickGrid + Serenity project gives you helpers that hang off of the IWebDriver interface. The main “brain” is found in the GridAction<T> class that let’s you do stuff like this:
+The SlickGrid + Serenity project gives you helpers that hang off of the IWebDriver interface. The main “brain” is found in the GridAction&lt;T&gt; class that let’s you do stuff like this:
   
 
 

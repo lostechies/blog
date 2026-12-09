@@ -133,21 +133,21 @@ This one is easy: Just configure it!&#160; We’ll have a fluent API or some sor
 
 This one is a little tricky since the View will be requesting this at render time, on-the-fly and may result in YSOD’s if something it depends upon isn’t available.&#160; 
 
-I’m thinking that the View would have access to the IoC Container (or Common Service Locator as the case may be) and will request something like IFubuCommand<TModel> where TModel is the particular type of model that partial requires. So you might see something like this:
+I’m thinking that the View would have access to the IoC Container (or Common Service Locator as the case may be) and will request something like IFubuCommand&lt;TModel&gt; where TModel is the particular type of model that partial requires. So you might see something like this:
 
-<%= this.RenderPartialFor<LoginStatusModel>().Using<LoginStatusPartial>() %>
+<%= this.RenderPartialFor&lt;LoginStatusModel&gt;().Using&lt;LoginStatusPartial&gt;() %>
 
-The RenderPartialForExpression would then access the IoC container and retrieve an implementation of IFubuCommand<LoginStatusModel> and then pass that to the LoginStatusPartial (which may turn around and request other IFubuCommand<XYZ>’s.
+The RenderPartialForExpression would then access the IoC container and retrieve an implementation of IFubuCommand&lt;LoginStatusModel&gt; and then pass that to the LoginStatusPartial (which may turn around and request other IFubuCommand&lt;XYZ&gt;’s.
 
 ## Command Registration
 
-Commands would be registered at config-time via the normal IoC container configuration.&#160; Using StructureMap, for example, you would simply scan all or certain assemblies for any class implementing ICommand<TModel> and load them automatically into the container as handlers.
+Commands would be registered at config-time via the normal IoC container configuration.&#160; Using StructureMap, for example, you would simply scan all or certain assemblies for any class implementing ICommand&lt;TModel&gt; and load them automatically into the container as handlers.
 
 ## Diagnostics
 
-This is also somewhat complicated since the views may request different things at runtime (they may request an IFubuCommand<MODEL> where MODEL may not be known until runtime in which case things may go awry.
+This is also somewhat complicated since the views may request different things at runtime (they may request an IFubuCommand&lt;MODEL&gt; where MODEL may not be known until runtime in which case things may go awry.
 
-You could probe the Container for all IFubuCommand<TModels>’s and then simply observe Views as they execute and deliver a report after-the-fact to show what was used, by whom, and how much.&#160; While this won’t necessarily be exhaustive, it would likely help a developer who’s troubleshooting a particular issue (or perhaps a transient, occasional error).
+You could probe the Container for all IFubuCommand&lt;TModels&gt;’s and then simply observe Views as they execute and deliver a report after-the-fact to show what was used, by whom, and how much.&#160; While this won’t necessarily be exhaustive, it would likely help a developer who’s troubleshooting a particular issue (or perhaps a transient, occasional error).
 
 ## URL Resolution
 
@@ -173,11 +173,11 @@ One thought I’ve been kicking around about this is that you would have a class
 }</pre>
 </div>
 
-And to render a hyperlink to this action, for example, you might: <%= this.LinkTo<EditProduct>(Model.ProductId) %>
+And to render a hyperlink to this action, for example, you might: <%= this.LinkTo&lt;EditProduct&gt;(Model.ProductId) %>
 
 or even:&#160; <%= new EditProduct(Model.ProductId) %>
 
-Which is a lot cleaner than: <%= this.HyperLinkTo<ProductController>((p,i)=>p.EditProduct(i)) %>
+Which is a lot cleaner than: <%= this.HyperLinkTo&lt;ProductController&gt;((p,i)=>p.EditProduct(i)) %>
 
 ## Wrapping Up
 

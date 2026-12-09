@@ -69,7 +69,7 @@ First compile the SvnFunctions class and place it on your build server somewhere
   
 
 
-&nbsp;<loadtasks assembly=&#8221;pathtolibtoolsnantNant.SvnFunctions.dll&#8221;/>
+&nbsp;&lt;loadtasks assembly=&#8221;pathtolibtoolsnantNant.SvnFunctions.dll&#8221;/&gt;
 
 
   
@@ -81,13 +81,13 @@ This gives us access to all the functions within SvnFunctions.cs. Next you have 
   
 
 
-&nbsp;&nbsp;<asminfo output=&#8221;${build.dir}srcSolutionInfo.cs&#8221; language=&#8221;CSharp&#8221;>  
-&nbsp;&nbsp;&nbsp;<attributes>  
-&nbsp;&nbsp;&nbsp;&nbsp;<attribute type=&#8221;System.Reflection.AssemblyVersionAttribute&#8221; value=&#8221;1.5.${CCNetLabel}.${svn::get-revision-number(&#8216;http://SVN-Server/svn/someproject&#8217;, &#8216;svn\_username&#8217;, &#8216;svn\_password&#8217;)}&#8221;/>  
-&nbsp;&nbsp;&nbsp;&nbsp;<attribute type=&#8221;System.Reflection.AssemblyCompanyAttribute&#8221; value=&#8221;SomeCompany&#8221; />  
-&nbsp;&nbsp;&nbsp;&nbsp;<attribute type=&#8221;System.Reflection.AssemblyCopyrightAttribute&#8221; value=&#8221;Copyright &#8211;&nbsp;SomeCompany 2007&#8243; />  
-&nbsp;&nbsp;&nbsp;</attributes>  
-&nbsp;&nbsp;</asminfo>
+&nbsp;&nbsp;&lt;asminfo output=&#8221;${build.dir}srcSolutionInfo.cs&#8221; language=&#8221;CSharp&#8221;&gt;  
+&nbsp;&nbsp;&nbsp;&lt;attributes&gt;  
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;attribute type=&#8221;System.Reflection.AssemblyVersionAttribute&#8221; value=&#8221;1.5.${CCNetLabel}.${svn::get-revision-number(&#8216;http://SVN-Server/svn/someproject&#8217;, &#8216;svn\_username&#8217;, &#8216;svn\_password&#8217;)}&#8221;/&gt;  
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;attribute type=&#8221;System.Reflection.AssemblyCompanyAttribute&#8221; value=&#8221;SomeCompany&#8221; /&gt;  
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;attribute type=&#8221;System.Reflection.AssemblyCopyrightAttribute&#8221; value=&#8221;Copyright &#8211;&nbsp;SomeCompany 2007&#8243; /&gt;  
+&nbsp;&nbsp;&nbsp;&lt;/attributes&gt;  
+&nbsp;&nbsp;&lt;/asminfo&gt;
 
 
   

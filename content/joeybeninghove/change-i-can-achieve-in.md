@@ -23,17 +23,19 @@ So far I&#8217;m finding that my reliance on tools like [IM](http://www.pidgin.i
 
 To make this post at least somewhat productive, here are a couple tools and a bonus tip that I&#8217;ve been introduced to over the past couple days that you may find useful.
 
-  * [Pidgin-Encryption](http://pidgin-encrypt.sourceforge.net/) (for&#8230;umm&#8230;encryption) 
-      * [Hamachi](https://secure.logmein.com/products/hamachi/vpn.asp) (really nice and free VPN software)</ul> 
-    Bonus Tip: I&#8217;ve been a huge Pidgin fan ever since it had that weird Gaim name.&nbsp; I use it for everything.&nbsp; AIM, Yahoo, GTalk, IRC, Twitter.&nbsp; One tip that I learned today is how to set up Pidgin to &#8220;auto join&#8221; you to a particular IRC channel as soon as you login into Pidgin.&nbsp; Here&#8217;s how to do it&#8230;
-    
-      1. Click Buddies > Add Chat 
-          * Choose your IRC account/server from the Account drop-down 
-              * Type the name of the channel you want to join 
-                  * Give the chat an alias (I just used the channel name) 
-                      * Click Add 
-                          * Now find that new chat in your list of buddies, Right-Click > Auto-join 
-                              * That&#8217;s it!</ol> 
-                            So now when you fire up Pidgin, it&#8217;ll automatically join you to that room.&nbsp; Most of you may already know about this, but I thought it was pretty cool.
-                            
-                            Anyway, until next time.&nbsp; I have a lot of things to blog about in the hopper.&nbsp; Hopefully I can get around to them sometime soon.&nbsp; \*sigh\*
+* [Pidgin-Encryption](http://pidgin-encrypt.sourceforge.net/) (for&#8230;umm&#8230;encryption)
+* [Hamachi](https://secure.logmein.com/products/hamachi/vpn.asp) (really nice and free VPN software)
+
+Bonus Tip: I&#8217;ve been a huge Pidgin fan ever since it had that weird Gaim name.&nbsp; I use it for everything.&nbsp; AIM, Yahoo, GTalk, IRC, Twitter.&nbsp; One tip that I learned today is how to set up Pidgin to &#8220;auto join&#8221; you to a particular IRC channel as soon as you login into Pidgin.&nbsp; Here&#8217;s how to do it&#8230;
+
+1. Click Buddies > Add Chat
+2. Choose your IRC account/server from the Account drop-down
+3. Type the name of the channel you want to join
+4. Give the chat an alias (I just used the channel name)
+5. Click Add
+6. Now find that new chat in your list of buddies, Right-Click > Auto-join
+7. That&#8217;s it!
+
+So now when you fire up Pidgin, it&#8217;ll automatically join you to that room.&nbsp; Most of you may already know about this, but I thought it was pretty cool.
+
+Anyway, until next time.&nbsp; I have a lot of things to blog about in the hopper.&nbsp; Hopefully I can get around to them sometime soon.&nbsp; \*sigh\*

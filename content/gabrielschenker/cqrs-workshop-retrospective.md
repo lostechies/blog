@@ -84,18 +84,18 @@ Now let&#8217;s look at the **queries**. Again the name of the query should iden
 
 My preferred backend API nowadays is a REST-ful API. And when I say REST-ful then I imply that my API might not be pure in the sense of [REST](http://en.wikipedia.org/wiki/Representational_state_transfer), specifically when it comes to write operations. That said, given the above commands I define an endpoint for each distinct command, i.e.
 
-  * [POST] <URL>/api/tasks/123/create
-  * [POST] <URL>/api/tasks/123/defineInstructions
-  * [POST] <URL>/api/tasks/123/setDueDate
+  * [POST] &lt;URL&gt;/api/tasks/123/create
+  * [POST] &lt;URL&gt;/api/tasks/123/defineInstructions
+  * [POST] &lt;URL&gt;/api/tasks/123/setDueDate
   * &#8230;
 
 <span style="line-height: 26.6666679382324px;">Note that I always use the verb POST for my commands. I never use PUT and hardly ever DELETE. The latter two are </span>OK<span style="line-height: 26.6666679382324px;"> when used in CRUD style application. My preferred data exchange format is JSON, thus in the HTTP header we will have content-type application/json. If you are using ASP.NET Web API then attribute routing makes it super easy to implement the above endpoints. The similar is true when using Node JS to implement the backend.</span>
 
 For the queries we can again define an endpoint per query similar to this
 
-  * [GET] <URL>/api/staff/34/tasks
-  * [GET] <URL>/api/team/456/tasks
-  * [GET] <URL>/api/team/456/tasks?status=3
+  * [GET] &lt;URL&gt;/api/staff/34/tasks
+  * [GET] &lt;URL&gt;/api/team/456/tasks
+  * [GET] &lt;URL&gt;/api/team/456/tasks?status=3
   * &#8230;
 
 ### <span style="color: #000000; font-size: 1.4em; line-height: 1.5em;">3. Decide which architecture to use</span>

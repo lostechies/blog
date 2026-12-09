@@ -29,7 +29,7 @@ and
     <span style="color: #2b91af">IValidationResult </span>Validate(T item);
 }</pre>
 
-The IValidation<T> is in essence a form of a Specification. Now to collect the errors we use a visitor. The following are the core visitor interfaces. 
+The IValidation&lt;T&gt; is in essence a form of a Specification. Now to collect the errors we use a visitor. The following are the core visitor interfaces. 
 
 <pre><span style="color: blue">public interface </span><span style="color: #2b91af">IVisitor</span>&lt;T&gt;
 {

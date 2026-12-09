@@ -49,4 +49,4 @@ Right now, all I have is the MVC Storefront code running on my local machine.&nb
 
 From there on out, I&#8217;ll have some skeleton controllers to start adding behavior.&nbsp; To do so, I&#8217;ll probably have to do some myself, and hopefully do some recorded pairing with other folks.&nbsp; As Rob completes more functionality, we&#8217;ll add it to the MVC Challenge project.
 
-Once I get the first steps ironed out (send in project names, kthx), it&#8217;s just a matter of flushing out the controllers.&nbsp; <sarcasm>Easy, right?</sarcasm>
+Once I get the first steps ironed out (send in project names, kthx), it&#8217;s just a matter of flushing out the controllers.&nbsp; &lt;sarcasm&gt;Easy, right?&lt;/sarcasm&gt;

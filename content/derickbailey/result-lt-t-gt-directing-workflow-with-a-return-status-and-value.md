@@ -20,127 +20,90 @@ I often code user interfaces that have some sort of cancel button on them. For e
 
 Notice the nice cancel button on the form. The trick to this situation is that I need to have my workflow code understand whether or not I clicked Next or clicked Cancel. Depending on the button that was clicked, I need to do something different in the workflow.&#160; If I click cancel, throw away all of the data that was entered on the form. If I click next, though, I need to store all of the data and continue on to the next screen. 
 
-### The Result<T> and ServiceResult
+### The Result&lt;T&gt; and ServiceResult
 
-In the past, I’ve handled these types of buttons in many, many different ways. I’ve returned null from the form, I’ve checked the DialogResult of the form, I’ve done out parameters for methods, and I’ve done specific properties on the form or the form’s presenter to tell me the status vs the data. Recently, though, I’ve begun to settle into a nice little Result<T> class that does two things for me:
+In the past, I’ve handled these types of buttons in many, many different ways. I’ve returned null from the form, I’ve checked the DialogResult of the form, I’ve done out parameters for methods, and I’ve done specific properties on the form or the form’s presenter to tell me the status vs the data. Recently, though, I’ve begun to settle into a nice little Result&lt;T&gt; class that does two things for me:
 
   1. Provides a result status – for example, a ServiceResult enum with Ok and Cancel as the two options
-  2. Provides a data object (the <T> generic in Result<T>) for the values I need, if I need them
+  2. Provides a data object (the &lt;T&gt; generic in Result&lt;T&gt;) for the values I need, if I need them
 
-Here is the code for my ServiceResult and my Result<T> object.
+Here is the code for my ServiceResult and my Result&lt;T&gt; object.
 
 <div>
   <div>
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">enum</span> ServiceResult</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>{</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> Ok = 0,</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> Cancel = 1</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">class</span> Result&lt;T&gt;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>{</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">public</span> ServiceResult ServiceResult { get; <span style="color: #0000ff">private</span> set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">public</span> T Data { get; <span style="color: #0000ff">private</span> set; }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">public</span> Result(ServiceResult serviceResult): <span style="color: #0000ff">this</span>(serviceResult, <span style="color: #0000ff">default</span>(T)){}</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>&#160;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> <span style="color: #0000ff">public</span> Result(ServiceResult serviceResult, T data)</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> {</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   ServiceResult = serviceResult;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>   Data = data;</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre> }</pre>
-    
     <p>
       <!--CRLF-->
     </p>
-    
     <pre>}</pre>
-    
     <p>
       <!--CRLF--></div> </div> 
       
@@ -155,79 +118,54 @@ Here is the code for my ServiceResult and my Result<T> object.
       <div>
         <div>
           <pre><span style="color: #0000ff">public</span> <span style="color: #0000ff">void</span> Run()</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>{</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre> Result&lt;EmployeeInfo&gt; result = GetNewEmployeeInfo.Get();</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre> <span style="color: #0000ff">if</span> (result.ServiceResult == ServiceResult.Ok)</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre> {</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>   EmployeeInfo info = result.Data;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>   Employee employee = <span style="color: #0000ff">new</span> Employee(info.FirstName, info.LastName, info.Email);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>&#160;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>   Employee manager = GetEmployeeManager.GetManagerFor(employee);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>   manager.Employees.Add(employee);</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre> }</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>&#160;</pre>
-          
           <p>
             <!--CRLF-->
           </p>
-          
           <pre>}</pre>
-          
           <p>
             <!--CRLF--></div> </div> 
             

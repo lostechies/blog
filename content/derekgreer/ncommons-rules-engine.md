@@ -23,8 +23,8 @@ The basic rules engine works as follows:
   2. The Controller takes the action&#8217;s parameter and invokes the RulesEngine.Process() method. 
   3. The RulesEngine invokes an injected implementation of IRuleValidator.Validate() on the object. 
   4. The IRulesValidator returns a RuleValidationResult denoting the status of the validation as well as containing any validation error messages. 
-  5. The RulesEngine uses the Common Service Locator to find implementations of ICommand<T> where T matches the type of the object. 
-  6. The implementations of ICommand<T> are executed and any results accumulated. 
+  5. The RulesEngine uses the Common Service Locator to find implementations of ICommand&lt;T&gt; where T matches the type of the object. 
+  6. The implementations of ICommand&lt;T&gt; are executed and any results accumulated. 
   7. The RulesEngine returns a ProcessResult which contains the process status and any validation messages and return items. 
   8. The Controller uses the status to determine which action to display. In the event of a validation failure, the error messages are added to the ModelState with their associated property names. 
 
@@ -78,13 +78,13 @@ In an example application I&#8217;ve included with the source, I created an impl
 	} 
 }</pre>
 
-This uses the Common Service Locator to find types closing the Fluent Validation AbstractValidator<T> generic type, validates the message with the validator, and adds any validation error messages to the RuleValidationResult.
+This uses the Common Service Locator to find types closing the Fluent Validation AbstractValidator&lt;T&gt; generic type, validates the message with the validator, and adds any validation error messages to the RuleValidationResult.
 
 ## Mapping
 
 I also included the ability to map UI types to domain types using a library such as <a href="http://automapper.codeplex.com/" target="_blank">AutoMapper</a>. To express this as an optional feature, I created a MappingRulesEngine which has a dependency on an IMessageMapper. At first I went back and forth between expressing an IMessageMapper as an optional dependency to the RulesEngine, but I don&#8217;t really like property injection and the notion of using constructor injection for optional dependencies was a bit distasteful, so using inheritance felt like the cleanest and most expressive option.
 
-The MappingRulesEngine uses the Common Service Locator to find a type closing AssociationConfiguration<T> which provides the type to be converted to as well as configuration used by the MappingRulesEngine to associate validation error messages on the domain type back to the origin properties on the UI type. The following is an example usage: 
+The MappingRulesEngine uses the Common Service Locator to find a type closing AssociationConfiguration&lt;T&gt; which provides the type to be converted to as well as configuration used by the MappingRulesEngine to associate validation error messages on the domain type back to the origin properties on the UI type. The following is an example usage: 
 
 <pre class="brush:java; gutter:false; wrap-lines:false; tab-size:2;">public class ProductInputAssociationConfiguration : AssociationConfiguration&lt;ProductInput&gt; 
 { 

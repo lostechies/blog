@@ -69,7 +69,7 @@ I wasn&#8217;t sure how I was going to do this, so I did some research to see if
 
 I then created a class that implemented Nhibernates IUserType.&nbsp; Here are the important methods to make this work.
 
-Specify that the return type is IEnumerable<PricingScheduleBracket>
+Specify that the return type is IEnumerable&lt;PricingScheduleBracket&gt;
 
 <pre><span style="color: blue">public </span><span style="color: #2b91af">Type </span>ReturnedType
 {

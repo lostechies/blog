@@ -19,9 +19,9 @@ To understand how to use the FubuCore CommandLine bits, it helps to understand s
 
 ## Commands
 
-The purpose of a command-line app is to issue commands. So it is fitting that the base unit of execution in FubuCore CommandLine is a “Command” object.  Currently, your command object must derive from [FubuCommand<T>](https://github.com/DarthFubuMVC/fubucore/blob/master/src/FubuCore/CommandLine/FubuCommand.cs) where the “T” is the type of your input model (more on this later). At this time, commands are not dependency-injected. Spinning up the container could possibly slow things down and command-line apps should be fast. This might be a good area for a would-be contributor to make some improvements if you were so inclined.
+The purpose of a command-line app is to issue commands. So it is fitting that the base unit of execution in FubuCore CommandLine is a “Command” object.  Currently, your command object must derive from [FubuCommand&lt;T&gt;](https://github.com/DarthFubuMVC/fubucore/blob/master/src/FubuCore/CommandLine/FubuCommand.cs) where the “T” is the type of your input model (more on this later). At this time, commands are not dependency-injected. Spinning up the container could possibly slow things down and command-line apps should be fast. This might be a good area for a would-be contributor to make some improvements if you were so inclined.
 
-FubuCommand<T> is an abstract method with one required abstract method: “bool Execute(T input)”.  Your Execute method will be called with your input model fully populated.  You must return true/false depending on whether you consider the command executed successfully or not.   This translates directly to the exit code of your command-line application (i.e. the %ERROR_LEVEL% after you run the command).
+FubuCommand&lt;T&gt; is an abstract method with one required abstract method: “bool Execute(T input)”.  Your Execute method will be called with your input model fully populated.  You must return true/false depending on whether you consider the command executed successfully or not.   This translates directly to the exit code of your command-line application (i.e. the %ERROR_LEVEL% after you run the command).
 
 FubuCore CommandLine can generate a help/usage output automatically from your commands, input models, usages, and flags. You have to decorate your commands and models with some attributes in order for FubuCore’s help output to be meaningful.
 
@@ -133,7 +133,7 @@ This determines what the name of the app should be when FubuCore generates your 
 
 ### RegisterCommands
 
-Call this for each of the assemblies that contain your command classes. FubuCore will scan those assemblies for any class(es) that inherit from FubuCommand<T> and incorporate them into your command-line app automatically.
+Call this for each of the assemblies that contain your command classes. FubuCore will scan those assemblies for any class(es) that inherit from FubuCommand&lt;T&gt; and incorporate them into your command-line app automatically.
 
 ## Summary
 

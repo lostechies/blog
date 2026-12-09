@@ -198,7 +198,7 @@ Although the name is deceiving, Rhino Mocks can create all sorts of Test Doubles
 
 [](http://11011.net/software/vspaste)
 
-In the first part, I create the Stub using the Stub<T> method on the MockRespository.&nbsp; The Rhino Mocks stubs are nice as they provide out-of-the box property implementation.&nbsp; Next, I create the Mock Object using the CreateMock method.&nbsp; This creates the proxy class that will intercept my calls for verification later.&nbsp; It performs much of the same functionality of my manually created Mock Object, but much more flexible.
+In the first part, I create the Stub using the Stub&lt;T&gt; method on the MockRespository.&nbsp; The Rhino Mocks stubs are nice as they provide out-of-the box property implementation.&nbsp; Next, I create the Mock Object using the CreateMock method.&nbsp; This creates the proxy class that will intercept my calls for verification later.&nbsp; It performs much of the same functionality of my manually created Mock Object, but much more flexible.
 
 In the Record section (mocks.Record() part), I set up all of the results and expectations of my Test Doubles:
 

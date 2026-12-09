@@ -33,7 +33,7 @@ In VSTS, build definitions are called Build Types, and are created through the T
                                     
                                     ### Step 1: Create a new build type
                                     
-                                    In the first screen, you need to specify the name of your Build Type.&nbsp; Unfortunately, all Build Types are grouped in one folder in source control, so we have to use names instead of folders to distinguish different builds.&nbsp; Naming conventions can help that situation, so something like <Application>\_<Version>\_<Region>_<BuildType> would work.&nbsp; In the past, I&#8217;ve defined several builds for the same application, like &#8220;Deploy&#8221;, &#8220;Nightly&#8221;, &#8220;CI&#8221;, etc.&nbsp; Build Type names can be a pain to change, so choose your Build Type names carefully.
+                                    In the first screen, you need to specify the name of your Build Type.&nbsp; Unfortunately, all Build Types are grouped in one folder in source control, so we have to use names instead of folders to distinguish different builds.&nbsp; Naming conventions can help that situation, so something like &lt;Application&gt;\_&lt;Version&gt;\_&lt;Region&gt;_&lt;BuildType&gt; would work.&nbsp; In the past, I&#8217;ve defined several builds for the same application, like &#8220;Deploy&#8221;, &#8220;Nightly&#8221;, &#8220;CI&#8221;, etc.&nbsp; Build Type names can be a pain to change, so choose your Build Type names carefully.
                                     
                                     ### Step 2: Select the solutions to build
                                     

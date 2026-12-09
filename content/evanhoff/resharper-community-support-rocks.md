@@ -14,30 +14,32 @@ After posting my <a href="http://evanhoff.com/archive/2007/10/17/56.aspx" target
 > 
 > First of all, thank you for your video where you demonstrate the power of ReSharper, we really appreciate the effort you give to explaining ReSharper features. The second big thanks come to you for the opportunity to see how other people work with ReSharper, all live. Unfortunately, we rarely have such opportunity. And that is what I want to ask you about – some questions about ReSharper usage. If you have some spare time, could you please answer questions below? 
 > 
->   1. What ReSharper version are you using?   
->     <font color="#0080ff">3.0.468.6<br /></font> 
->       * For how long time have you been using ReSharper?   
->         <font color="#0080ff">Less than a year (started on 2.5)<br /></font> 
->           * What was the toughest thing to learn about using ReSharper?   
->             <font color="#0080ff">Finding a workflow with all the keyboard shortcuts<br /></font> 
->               * What was the biggest “WOW!” you discovered in ReSharper?   
->                 <font color="#0080ff">That first unit test&nbsp;I write in it where the code doesnt exist, using the Alt+Enter quick fixes (along with looking at the keymap) and watching that first class and interface literally flow off the unit tests</font></ol> 
->             Also, I’ve noticed you are not using several time saving features, and I would like to tell you. 
->             
->               1. You could use creation or initialization of fields from unused constructor parameters. Check quick-fixes on gray parameters. 
->                   * You could use Go to Next/Previous Error to skip warnings and go straight to red code. 
->                       * You could use Go to Declaration, or go to base/derived to navigate to classes which are right under caret, instead of going the hard way of clicking in Solution Explorer or using Go to Type. 
->                           * You could use Go to Recent files to quickly jump between the current set of files you are working on. 
->                               * You could use Expand Selection to quickly select “throw new NotImplementedException()” and replace it with meaningful code</ol> 
->                             If you know them, could you please tell me why you were not using them? Are there any other things you know about, but not using for either reason? I’d like to know!   
->                             <font color="#0080ff">Nope, I&#8217;m definitely going to play with those.&nbsp; You guys have so many more features to play with.&nbsp; R# Rocks!</font> 
->                             
->                             Thank you for your time, and I must note we are already fixing bugs which were seen while watching your demo 🙂 
->                             
->                             Ilya Ryzhenkov  
->                             .NET Tools Product Manager  
->                             JetBrains, Inc  
->                             <http://www.jetbrains.com>  
->                             &#8220;Develop with pleasure!&#8221; </blockquote> 
->                             
->                             When was the last time you blogged about a product and got a direct response from the vendor (with helpful usage suggestions)?&nbsp; This was a first for me!&nbsp; JetBrains, you guys are rockstars!
+> 1. What ReSharper version are you using?  
+>    <font color="#0080ff">3.0.468.6<br /></font>
+> 2. For how long time have you been using ReSharper?  
+>    <font color="#0080ff">Less than a year (started on 2.5)<br /></font>
+> 3. What was the toughest thing to learn about using ReSharper?  
+>    <font color="#0080ff">Finding a workflow with all the keyboard shortcuts<br /></font>
+> 4. What was the biggest “WOW!” you discovered in ReSharper?  
+>    <font color="#0080ff">That first unit test&nbsp;I write in it where the code doesnt exist, using the Alt+Enter quick fixes (along with looking at the keymap) and watching that first class and interface literally flow off the unit tests</font>
+>
+> Also, I’ve noticed you are not using several time saving features, and I would like to tell you.
+>
+> 1. You could use creation or initialization of fields from unused constructor parameters. Check quick-fixes on gray parameters.
+> 2. You could use Go to Next/Previous Error to skip warnings and go straight to red code.
+> 3. You could use Go to Declaration, or go to base/derived to navigate to classes which are right under caret, instead of going the hard way of clicking in Solution Explorer or using Go to Type.
+> 4. You could use Go to Recent files to quickly jump between the current set of files you are working on.
+> 5. You could use Expand Selection to quickly select “throw new NotImplementedException()” and replace it with meaningful code
+>
+> If you know them, could you please tell me why you were not using them? Are there any other things you know about, but not using for either reason? I’d like to know!  
+> <font color="#0080ff">Nope, I&#8217;m definitely going to play with those.&nbsp; You guys have so many more features to play with.&nbsp; R# Rocks!</font>
+>
+> Thank you for your time, and I must note we are already fixing bugs which were seen while watching your demo 🙂
+>
+> Ilya Ryzhenkov  
+> .NET Tools Product Manager  
+> JetBrains, Inc  
+> <http://www.jetbrains.com>  
+> &#8220;Develop with pleasure!&#8221;
+
+When was the last time you blogged about a product and got a direct response from the vendor (with helpful usage suggestions)?&nbsp; This was a first for me!&nbsp; JetBrains, you guys are rockstars!
