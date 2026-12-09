@@ -4,7 +4,10 @@
 //
 // Usage: node scripts/test_verify_html.mjs
 
-import { checkPage } from "./verify_html.mjs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { checkPage, verify } from "./verify_html.mjs";
 
 let failed = false;
 
@@ -70,6 +73,27 @@ expectProblems(marked("<ol><li>a</li></ol></ol>"), 0, "stray </ol> is ignored be
 expectProblems(marked("<p>a</p></li></ul><p>after</p>"), 1, "stray </li></ul> breaks the author index");
 expectProblems(marked("text</div><p>after</p>"), 1, "a post broken on its own page is reported once");
 expectProblems(single("<ul><li>a</li></ul></ul>"), 0, "unmarked pages skip the index check");
+
+// A build where no page carries the marker fails, so removing it from
+// single.html cannot silently disable the author-index check.
+function verifySite(pages, expected, label) {
+  const dir = mkdtempSync(join(tmpdir(), "verify-html-"));
+  try {
+    for (const [path, html] of Object.entries(pages)) {
+      mkdirSync(join(dir, path, ".."), { recursive: true });
+      writeFileSync(join(dir, path), html);
+    }
+    const { errors } = verify(dir);
+    if (errors.length === expected) return;
+    console.error(`FAIL ${label}: expected ${expected} error(s), got ${JSON.stringify(errors)}`);
+    failed = true;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+verifySite({ "a/index.html": marked("<p>ok</p>"), "index.html": authorIndex("<p>x</p>") }, 0, "marked site");
+verifySite({ "a/index.html": single("<p>ok</p>") }, 1, "site without the marker fails");
+verifySite({ "a/index.html": marked("<ul></ul></ul>") }, 1, "marked site with a broken post");
 
 if (failed) process.exit(1);
 console.log("verify_html: all tests passed");

@@ -171,19 +171,27 @@ function htmlFiles(dir) {
   return found.sort();
 }
 
-export function run(dir) {
+// Checks every page under dir. Returns { pages, errors }; errors is empty when
+// the build is sound.
+export function verify(dir) {
   const files = htmlFiles(dir);
-  let failures = 0;
+  const errors = [];
+  let marked = 0;
   for (const path of files) {
-    const problems = checkPage(readFileSync(path, "utf8"));
-    if (problems.length === 0) continue;
-    failures++;
-    for (const problem of problems) console.error(`${relative(dir, path)}: ${problem}`);
+    const html = readFileSync(path, "utf8");
+    if (markedBody(html) !== null) marked++;
+    for (const problem of checkPage(html)) errors.push(`${relative(dir, path)}: ${problem}`);
   }
-  console.log(`checked ${files.length} pages, ${failures} with broken post markup`);
-  process.exit(failures === 0 ? 0 : 1);
+  // Without the marker the author-index check silently stops running.
+  if (files.length > 0 && marked === 0) {
+    errors.push(`no page contains ${BODY_END}; keep it at the end of span.post-text in layouts/_default/single.html`);
+  }
+  return { pages: files.length, errors };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  run(resolve(process.argv[2] ?? join(HERE, "../public")));
+  const { pages, errors } = verify(resolve(process.argv[2] ?? join(HERE, "../public")));
+  for (const error of errors) console.error(error);
+  console.log(`checked ${pages} pages, ${errors.length} problem(s) with post markup`);
+  process.exit(errors.length === 0 ? 0 : 1);
 }
