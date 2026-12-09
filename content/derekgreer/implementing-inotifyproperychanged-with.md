@@ -10,7 +10,7 @@ categories:
 tags:
   - Unity
 ---
-Inspired by Sebastien Lambla&#8217;s post, [Implementing INotifyPropertyChanged with DynamicProxy2](http://serialseb.blogspot.com/2008/05/implementing-inotifypropertychanged.html), I decided to provide an example of how [INotifyPropertyChanged](http://msdn.microsoft.com/en-%20%%20%2020us/library/system.componentmodel.inotifypropertychanged.aspx) can be implemented using Unity&#8217;s new [interception capabilities](http://msdn.microsoft.com/en-us/library/dd140045.aspx).
+Inspired by Sebastien Lambla&#8217;s post, [Implementing INotifyPropertyChanged with DynamicProxy2](http://serialseb.blogspot.com/2008/05/implementing-inotifypropertychanged.html), I decided to provide an example of how [INotifyPropertyChanged](http://msdn.microsoft.com/en-us/library/system.componentmodel.inotifypropertychanged.aspx) can be implemented using Unity&#8217;s new [interception capabilities](http://msdn.microsoft.com/en-us/library/dd140045.aspx).
 
 ## Prolegomena
 
