@@ -70,26 +70,27 @@ In our validation handler, we perform validation against Fluent Validation by lo
 
 We can now push a number of concerns into our application code instead of embedded as framework extensions. This includes things like:
 
-  * Validation 
-      * Pre/post processing 
-          * Authorization 
-              * Logging 
-                  * Auditing 
-                      * Event dispatching 
-                          * Notifications 
-                              * Unit of work/transactions</ul> 
-                            Pretty much anything you’d consider to use a Filter in ASP.NET or Rails that’s more concerned with application-level behavior and not framework/transport specific concerns would work as a decorator in our handlers.
-                            
-                            Once we have this approach set up, we can define our application pipeline as a series of decorators around handlers:
-                            
-                            {{< gist e6bb5c513846a9d889b0 >}}
-                            
-                            Since this code is not dependent on frameworks or HTTP requests, it’s easy for us to build up a request, send it through the pipeline, and verify a response:
-                            
-                            {{< gist b8e7bc7b0e20c6561d18 >}}
-                            
-                            Or if we just want one handler, we can test that one implementation in isolation, it’s really up to us.
-                            
-                            By focusing on a uniform interface of one model in, one model out, we can define a series of patterns on top of that single interface for a variety of cross-cutting concerns. Our behaviors become less coupled on a framework and more focused on the real work being done.
-                            
-                            All of this would be a bit easier if the underlying language supported this behavior. Since many don’t, we rely instead of translating these functional paradigms to OO patterns with IoC containers containing our glue.
+* Validation
+* Pre/post processing
+* Authorization
+* Logging
+* Auditing
+* Event dispatching
+* Notifications
+* Unit of work/transactions
+
+Pretty much anything you’d consider to use a Filter in ASP.NET or Rails that’s more concerned with application-level behavior and not framework/transport specific concerns would work as a decorator in our handlers.
+
+Once we have this approach set up, we can define our application pipeline as a series of decorators around handlers:
+
+{{< gist e6bb5c513846a9d889b0 >}}
+
+Since this code is not dependent on frameworks or HTTP requests, it’s easy for us to build up a request, send it through the pipeline, and verify a response:
+
+{{< gist b8e7bc7b0e20c6561d18 >}}
+
+Or if we just want one handler, we can test that one implementation in isolation, it’s really up to us.
+
+By focusing on a uniform interface of one model in, one model out, we can define a series of patterns on top of that single interface for a variety of cross-cutting concerns. Our behaviors become less coupled on a framework and more focused on the real work being done.
+
+All of this would be a bit easier if the underlying language supported this behavior. Since many don’t, we rely instead of translating these functional paradigms to OO patterns with IoC containers containing our glue.

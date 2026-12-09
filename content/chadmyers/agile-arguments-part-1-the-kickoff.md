@@ -32,13 +32,14 @@ Remember, keep it clean. Keep it intelligent. Keep it progressing towards a reso
 
 There are a few arguments that I almost always hear whenever the word &#8216;agile&#8217; comes up in a conversation, so I&#8217;d like to start with those because, obviously, they haven&#8217;t been adequately answer by the Agile community (or it hasn&#8217;t been answer loudly enough).
 
-  * I can&#8217;t control costs with an Agile methodology project 
-      * I can&#8217;t control time with an Agile methodology project 
-          * I can&#8217;t control what &#8216;done&#8217; is with an Agile methodology project 
-              * Agile is an excuse for doing no hard work up front and doing little work in the middle 
-                  * Agile is an excuse to remove project controls to create ambiguity, and thus wiggle room for responsibility on the product development team 
-                      * Using a story card as the main feature driver does not yield sufficient specificity of requirements and doesn&#8217;t lead to quality software 
-                          * The use of story cards is a flawed tactic for deferring responsibility and results in irresponsibly late decisions on features 
-                              * The use of story cards results in a rather worthless product of requirements such that no one ever knows what the requirements are 
-                                  * The use of story cards prevent adequate product documentation</ul> 
-                                I can go on and on with these, but I&#8217;m hoping this should be sufficient to get the ball rolling. I&#8217;ll pick a few and deal with them in my next post on this subject.
+* I can&#8217;t control costs with an Agile methodology project
+* I can&#8217;t control time with an Agile methodology project
+* I can&#8217;t control what &#8216;done&#8217; is with an Agile methodology project
+* Agile is an excuse for doing no hard work up front and doing little work in the middle
+* Agile is an excuse to remove project controls to create ambiguity, and thus wiggle room for responsibility on the product development team
+* Using a story card as the main feature driver does not yield sufficient specificity of requirements and doesn&#8217;t lead to quality software
+* The use of story cards is a flawed tactic for deferring responsibility and results in irresponsibly late decisions on features
+* The use of story cards results in a rather worthless product of requirements such that no one ever knows what the requirements are
+* The use of story cards prevent adequate product documentation
+
+I can go on and on with these, but I&#8217;m hoping this should be sufficient to get the ball rolling. I&#8217;ll pick a few and deal with them in my next post on this subject.

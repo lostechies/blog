@@ -14,24 +14,26 @@ If you are pragmatic and passionate about software development and enjoy deliver
 
 #### Requirements
 
-  * Strong development experience with OO languages 
-      * Broad knowledge of .NET and C# 
-          * Strong knowledge of building applications for the web 
-              * Strong knowledge of design patterns, DDD, refactoring, and TDD 
-                  * Experience with Agile methodologies such as SCRUM and XP 
-                      * Experience with ORMs such as NHibernate 
-                          * Experience as a leader and mentor 
-                              * Silverlight knowledge a plus 
-                                  * Windows Mobile knowledge a plus </ul> 
-                                #### Responsibilities
-                                
-                                  * Report to the Director of Development 
-                                      * Provide technical analysis and designs for features 
-                                          * Incrementally estimate and implement features from feature backlog using TDD/BDD 
-                                              * Identify and mitigate risks 
-                                                  * Mentor other team members and lead by example 
-                                                      * Bring new ideas to the team 
-                                                          * Keep up to date on the latest technologies </ul> 
-                                                        TOPAZ Technologies is an established leader in the development and support of software solutions for medical research. We have solid foundation of clients including leaders in the pharmaceutical, biotech, university, government, and private research organizations.&nbsp; We are privately owned and offers excellent benefits to employees. TOPAZ is also a supporter of the development community. 
-                                                        
-                                                        I should probably add that this is not a work from home position.
+* Strong development experience with OO languages
+* Broad knowledge of .NET and C#
+* Strong knowledge of building applications for the web
+* Strong knowledge of design patterns, DDD, refactoring, and TDD
+* Experience with Agile methodologies such as SCRUM and XP
+* Experience with ORMs such as NHibernate
+* Experience as a leader and mentor
+* Silverlight knowledge a plus
+* Windows Mobile knowledge a plus
+
+#### Responsibilities
+
+* Report to the Director of Development
+* Provide technical analysis and designs for features
+* Incrementally estimate and implement features from feature backlog using TDD/BDD
+* Identify and mitigate risks
+* Mentor other team members and lead by example
+* Bring new ideas to the team
+* Keep up to date on the latest technologies
+
+TOPAZ Technologies is an established leader in the development and support of software solutions for medical research. We have solid foundation of clients including leaders in the pharmaceutical, biotech, university, government, and private research organizations.&nbsp; We are privately owned and offers excellent benefits to employees. TOPAZ is also a supporter of the development community. 
+
+I should probably add that this is not a work from home position.

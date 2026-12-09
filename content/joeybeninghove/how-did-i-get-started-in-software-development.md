@@ -40,7 +40,7 @@ Recently, I&#8217;d say that my brief stint in the Rails world (not professional
 
 **The poor saps that I&#8217;m tagging?**
 
-  * [Joe Ocampo](http://agilejoe.lostechies.com) 
-      * [Jason Meridth](http://jason.lostechies.com) 
-          * [Lee Blue](http://www.refreshinglyblue.com) 
-              * [Daniel Bullington](http://blog.softwareishardwork.com/) </ul>
+* [Joe Ocampo](http://agilejoe.lostechies.com)
+* [Jason Meridth](http://jason.lostechies.com)
+* [Lee Blue](http://www.refreshinglyblue.com)
+* [Daniel Bullington](http://blog.softwareishardwork.com/)

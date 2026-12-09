@@ -21,6 +21,7 @@ Sites that used to be relatively easy to get around are now just annoying, like 
 
 If anything, Flash should be use to complement content, but not be the actual content.&nbsp; To deal with normal annoyances, I go back and forth between these two FireFox add-ons:
 
-  * [Adblock Plus](https://addons.mozilla.org/en-US/firefox/addon/1865) (blocks ad content, but not other Flash content) 
-      * [Flashblock](https://addons.mozilla.org/en-US/firefox/addon/433)&nbsp;(blocks ALL Flash content, letting you opt-in to anything you want to see)</ul> 
-    Flash for delivering ad content is perfectly fine, as long as it&#8217;s non-intrusive and non-resource intensive.&nbsp; Flash for delivering site content is just plain heinous, and I hope Santa delivers coal in those perpetrators&#8217; stockings next year.
+* [Adblock Plus](https://addons.mozilla.org/en-US/firefox/addon/1865) (blocks ad content, but not other Flash content)
+* [Flashblock](https://addons.mozilla.org/en-US/firefox/addon/433)&nbsp;(blocks ALL Flash content, letting you opt-in to anything you want to see)
+
+Flash for delivering ad content is perfectly fine, as long as it&#8217;s non-intrusive and non-resource intensive.&nbsp; Flash for delivering site content is just plain heinous, and I hope Santa delivers coal in those perpetrators&#8217; stockings next year.

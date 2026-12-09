@@ -86,6 +86,6 @@ We have&nbsp;a codebase that&#8217;s been successful for years.&nbsp; I&#8217;ll
 
 * Refactorings:
 
-  * [Replace nested conditional with guard clauses](http://www.refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html) 
-      * [Introduce explaining variable](http://www.refactoring.com/catalog/introduceExplainingVariable.html) 
-          * [Replace ToUpper with string.Compare](http://www.codeproject.com/csharp/stringperf.asp)</ul>
+* [Replace nested conditional with guard clauses](http://www.refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html)
+* [Introduce explaining variable](http://www.refactoring.com/catalog/introduceExplainingVariable.html)
+* [Replace ToUpper with string.Compare](http://www.codeproject.com/csharp/stringperf.asp)

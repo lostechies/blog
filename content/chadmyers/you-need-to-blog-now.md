@@ -31,7 +31,8 @@ I&#8217;m even going to go so far an pull rank on you and go Catholic:&nbsp; If 
   
                   * **Unit Testing 201**:&nbsp; Test naming, test file/class/method structure, what to assert, when, and how, etc. 
   
-                      * **Mocks 201**: Talk about when to use CreateMock vs. DynamicMock vs. Stub. When to use Expect.Call() vs. SetupResult.For&#8230; maybe you might give &#8217;em a glimpse at constraints</ul> 
-                    &nbsp;
-                    
-                    That should get you started. I&#8217;ll be cooking up some more ideas, but this should be enough to show you that there&#8217;s a WEALTH of stuff upon which to blog. Do it now!
+* **Mocks 201**: Talk about when to use CreateMock vs. DynamicMock vs. Stub. When to use Expect.Call() vs. SetupResult.For&#8230; maybe you might give &#8217;em a glimpse at constraints
+
+&nbsp;
+
+That should get you started. I&#8217;ll be cooking up some more ideas, but this should be enough to show you that there&#8217;s a WEALTH of stuff upon which to blog. Do it now!

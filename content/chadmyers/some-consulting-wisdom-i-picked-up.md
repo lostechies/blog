@@ -27,20 +27,21 @@ I did a consulting gig for a few years at a very large government institution an
 
 7th rule: Be a yes man in meetings and then do what&#8217;s right behind the scenes (clarification: Be positive and always on the side of getting things done and solving. Avoid confrontation in a meeting that might embarrass your customer. Defer arguments and confrontations until later).
 
-  * Example: When the customer asks you to &#8216;filter all TCP ports through email packets&#8217;, you ask &#8216;what color would you like the background?&#8217; 
-      * Then later, come back into his/her office and suggest that in order to accomplish this you&#8217;ll need to [insert more rational feature suggestion here].</ul> 
-    8th rule: If at any time you&#8217;re asked to compromise principles, find a way to avoid it or quit. Remember: Integrity is your main asset
-    
-    9th rule: No one is ever served by job-protectionism thinking, especially yourself. Expect it from the customer (remember, that&#8217;s why they need you), but always resist it in yourself.
-    
-    10th rule: You can&#8217;t win &#8217;em all. Solve what you can in your time and leave things better than how you found them. That&#8217;s really all any of us can do.
-    
-    ## Other Bits of Wisdom
-    
-      * Never assume that management actually wants your project to succeed. 
-          * Not everyone in your group has an incentive to succeed (or to help you succeed). 
-              * The best way to ensure career security is to do your best and never, ever do anything that would put protecting you job over doing the right thing. 
-                  * If, during a consulting engagement, you start taking on a employee role/mind set, quit right away or hire on full time. It won&#8217;t end well otherwise. 
-                      * If your customer is hinting they want to hire you, you need to nip that quickly, don&#8217;t string them along in that thought. 
-                          * Unless, of course, you&#8217;re entertaining the idea, at which point you&#8217;re no longer independent and you&#8217;re now operating unethically. Leave or join and do it fast.
-                          * You&#8217;re never as critical path as you think. Life will go on, maybe just not as well.</ul>
+* Example: When the customer asks you to &#8216;filter all TCP ports through email packets&#8217;, you ask &#8216;what color would you like the background?&#8217;
+* Then later, come back into his/her office and suggest that in order to accomplish this you&#8217;ll need to [insert more rational feature suggestion here].
+
+8th rule: If at any time you&#8217;re asked to compromise principles, find a way to avoid it or quit. Remember: Integrity is your main asset
+
+9th rule: No one is ever served by job-protectionism thinking, especially yourself. Expect it from the customer (remember, that&#8217;s why they need you), but always resist it in yourself.
+
+10th rule: You can&#8217;t win &#8217;em all. Solve what you can in your time and leave things better than how you found them. That&#8217;s really all any of us can do.
+
+## Other Bits of Wisdom
+
+* Never assume that management actually wants your project to succeed.
+* Not everyone in your group has an incentive to succeed (or to help you succeed).
+* The best way to ensure career security is to do your best and never, ever do anything that would put protecting you job over doing the right thing.
+* If, during a consulting engagement, you start taking on a employee role/mind set, quit right away or hire on full time. It won&#8217;t end well otherwise.
+* If your customer is hinting they want to hire you, you need to nip that quickly, don&#8217;t string them along in that thought.
+* Unless, of course, you&#8217;re entertaining the idea, at which point you&#8217;re no longer independent and you&#8217;re now operating unethically. Leave or join and do it fast.
+* You&#8217;re never as critical path as you think. Life will go on, maybe just not as well.

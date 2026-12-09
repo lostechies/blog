@@ -21,7 +21,8 @@ It can be easy to fall into the trap where the domain expert becomes so familiar
 
 So how do we make sure the language doesn&#8217;t get corrupted by the model or the system?&nbsp; A few things need to be in place in your team:
 
-  * Honesty 
-      * Trust 
-          * Communication</ul> 
-        The domain expert needs to be honest about irregularities, the developers need to trust the domain expert to be honest, and lots of communication needs to happen to build honesty and trust.
+* Honesty
+* Trust
+* Communication
+
+The domain expert needs to be honest about irregularities, the developers need to trust the domain expert to be honest, and lots of communication needs to happen to build honesty and trust.

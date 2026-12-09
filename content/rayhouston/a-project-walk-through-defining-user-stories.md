@@ -30,44 +30,45 @@ The problem with this sort of story is that it doesn&#8217;t put the information
 
 Writing good stories takes a lot of practice and there will be a lot of questions. Some may be:
 
-  * What goes in a story? &#8211; See Dan&#8217;s post. 
-      * How big should a story be?&nbsp; &#8211; Keep them as short. 
-          * How specific should a story be? &#8211; Start out general. You can always split a story later into more specific stories. 
-              * Where do the business rules of a story go? &#8211; In Scenarios. See Dan&#8217;s post. 
-                  * Can I have stories that depend on each other? &#8211; Sure. Some features depend on other features. 
-                      * Can I create non feature related stories (like coding framework)? &#8211; Sure. But you probably won&#8217;t have much or any acceptance scenarios.</ul> 
-                    > _The stakeholders go back into a room with a story writing coach and this time they emerge with a set of user stories._ 
-                    > 
-                    > > _As an Event Coordinator  
-                    > > I want to enter event information  
-                    > > So that it can be published online in order to attract potential registrants_
-                    > > 
-                    > > _As an Event Coordinator  
-                    > > I want to define workshops for an event  
-                    > > So that event registrants can signup to attend those workshops_
-                    > > 
-                    > > _As an Event Coordinator  
-                    > > I want to define available rooms for an event  
-                    > > So that workshops may be scheduled in those rooms_
-                    > > 
-                    > > _As an Event Coordinator  
-                    > > I want to schedule workshops in available rooms  
-                    > > So that I can be sure that two workshops don&#8217;t occur in the same room at the same time_
-                    > > 
-                    > > _&#8230;_
-                    
-                    These stories are much better. They are short and have a role, feature, and benefit. A person can read through them quickly without being overwhelmed. Once estimates have been placed on the stories, someone will have to go and prioritize them and you don&#8217;t want them to have to read a whole paragraph to understand the story. There is enough there to start a conversation and talk about some details so that the developers can come up with a rough estimate. Some of these stories may be too big to fit into a single iteration, but you shouldn&#8217;t care about that right now. You can always split them later. For now, we need a high level view of our goal and we can always refine it later when we plan an iteration. If a story seems too big to estimate, then go ahead and split it now.
-                    
-                    > _In order to get a rough estimate on approximately how long the project will take, the team meets and has a_ [_Release Planning Meeting_](http://www.extremeprogramming.org/rules/planninggame.html)_. The team goes through each story and gives them a point estimate._
-                    
-                    In this meeting, the goal is to educate the developers just enough on each story so that it can be given a general estimate. You can&#8217;t make estimates that are more accurate than the information presented, so there&#8217;s not much point in estimating in terms of time. By estimating in terms of points (size) you can later determine the unit of time that relates to a story point. The key is to estimate consistently and estimate the stories relative to each other. If a story is twice as hard as another story, it should have twice the estimate.
-                    
-                    Initially, to get a rough estimate for the completion of the whole project, you have to take an educated guess of how many story points you will be able to complete within a given iteration. This will be your initial velocity. If you have 1000 points to complete, your iterations are one month long and you can do 100 points per iteration, then you can estimate that you have 10 months of work. You may find that you will not have everything ready by a particular date, but you may have enough completed at an earlier date which will provide enough value to release. Remember this is a educated guess that needs to be refined as the project progresses. You have to do a couple of iterations before you really know your true velocity.
-                    
-                    > _The team makes an educated guess for the initial velocity and the stakeholders start prioritizing the stories into iterations. There is enough time for three iterations before the event and the estimates show that it will take six iterations to complete everything. It is obvious that everything cannot be completed by the deadline of the event, but it has been determined that there will be enough value coded at the end of the third iteration to have a release. Release 1 will only contain enough features to manage scheduling workshops._
-                    
-                    I&#8217;ll continue with the first iteration in a future post. Any thoughts, comments or questions on what I have so far are welcome.</p> 
-                    
-                    <div class="wlWriterSmartContent" style="padding-right: 0px;padding-left: 0px;padding-bottom: 0px;margin: 0px;padding-top: 0px">
-                      Technorati Tags: <a href="http://technorati.com/tags/User%20Stories" rel="tag">User Stories</a>,<a href="http://technorati.com/tags/BDD" rel="tag">BDD</a>
-                    </div>
+* What goes in a story? &#8211; See Dan&#8217;s post.
+* How big should a story be?&nbsp; &#8211; Keep them as short.
+* How specific should a story be? &#8211; Start out general. You can always split a story later into more specific stories.
+* Where do the business rules of a story go? &#8211; In Scenarios. See Dan&#8217;s post.
+* Can I have stories that depend on each other? &#8211; Sure. Some features depend on other features.
+* Can I create non feature related stories (like coding framework)? &#8211; Sure. But you probably won&#8217;t have much or any acceptance scenarios.
+
+> _The stakeholders go back into a room with a story writing coach and this time they emerge with a set of user stories._ 
+> 
+> > _As an Event Coordinator  
+> > I want to enter event information  
+> > So that it can be published online in order to attract potential registrants_
+> > 
+> > _As an Event Coordinator  
+> > I want to define workshops for an event  
+> > So that event registrants can signup to attend those workshops_
+> > 
+> > _As an Event Coordinator  
+> > I want to define available rooms for an event  
+> > So that workshops may be scheduled in those rooms_
+> > 
+> > _As an Event Coordinator  
+> > I want to schedule workshops in available rooms  
+> > So that I can be sure that two workshops don&#8217;t occur in the same room at the same time_
+> > 
+> > _&#8230;_
+
+These stories are much better. They are short and have a role, feature, and benefit. A person can read through them quickly without being overwhelmed. Once estimates have been placed on the stories, someone will have to go and prioritize them and you don&#8217;t want them to have to read a whole paragraph to understand the story. There is enough there to start a conversation and talk about some details so that the developers can come up with a rough estimate. Some of these stories may be too big to fit into a single iteration, but you shouldn&#8217;t care about that right now. You can always split them later. For now, we need a high level view of our goal and we can always refine it later when we plan an iteration. If a story seems too big to estimate, then go ahead and split it now.
+
+> _In order to get a rough estimate on approximately how long the project will take, the team meets and has a_ [_Release Planning Meeting_](http://www.extremeprogramming.org/rules/planninggame.html)_. The team goes through each story and gives them a point estimate._
+
+In this meeting, the goal is to educate the developers just enough on each story so that it can be given a general estimate. You can&#8217;t make estimates that are more accurate than the information presented, so there&#8217;s not much point in estimating in terms of time. By estimating in terms of points (size) you can later determine the unit of time that relates to a story point. The key is to estimate consistently and estimate the stories relative to each other. If a story is twice as hard as another story, it should have twice the estimate.
+
+Initially, to get a rough estimate for the completion of the whole project, you have to take an educated guess of how many story points you will be able to complete within a given iteration. This will be your initial velocity. If you have 1000 points to complete, your iterations are one month long and you can do 100 points per iteration, then you can estimate that you have 10 months of work. You may find that you will not have everything ready by a particular date, but you may have enough completed at an earlier date which will provide enough value to release. Remember this is a educated guess that needs to be refined as the project progresses. You have to do a couple of iterations before you really know your true velocity.
+
+> _The team makes an educated guess for the initial velocity and the stakeholders start prioritizing the stories into iterations. There is enough time for three iterations before the event and the estimates show that it will take six iterations to complete everything. It is obvious that everything cannot be completed by the deadline of the event, but it has been determined that there will be enough value coded at the end of the third iteration to have a release. Release 1 will only contain enough features to manage scheduling workshops._
+
+I&#8217;ll continue with the first iteration in a future post. Any thoughts, comments or questions on what I have so far are welcome.</p> 
+
+<div class="wlWriterSmartContent" style="padding-right: 0px;padding-left: 0px;padding-bottom: 0px;margin: 0px;padding-top: 0px">
+  Technorati Tags: <a href="http://technorati.com/tags/User%20Stories" rel="tag">User Stories</a>,<a href="http://technorati.com/tags/BDD" rel="tag">BDD</a>
+</div>

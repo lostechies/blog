@@ -23,10 +23,11 @@ The general idea would be to start with the use cases laid out in the screens, a
 
 As I noted earlier, I&#8217;d want this driven live pairing, so either in person (I&#8217;m in Austin, TX) or Skype-VNC sessions (if I can figure that stuff out).&nbsp; Some ground rules are:
 
-  * All code is put in TDD 
-      * Ping-pong style pairing prevents me from getting \*too\* plastered 
-          * Follow DDD concepts, entities, value objects, repositories, blah blah blah 
-              * Don&#8217;t knock me for subtly introducing my hilarious ultra-right-wing ideals as variable names (string NRA4EVER = &#8220;cold, dead hands&#8221;;)</ul> 
-            If you&#8217;re interested, drop me a line here.&nbsp; WARNING: Dropping a line constitutes a binding legal contract and will result in a ninja squad administering an Evans and Beck tattoo on your knuckles in the dead of night.
-            
-            It should be a lot of fun, or a complete disaster, one of the two.&nbsp; But fun either way.
+* All code is put in TDD
+* Ping-pong style pairing prevents me from getting \*too\* plastered
+* Follow DDD concepts, entities, value objects, repositories, blah blah blah
+* Don&#8217;t knock me for subtly introducing my hilarious ultra-right-wing ideals as variable names (string NRA4EVER = &#8220;cold, dead hands&#8221;;)
+
+If you&#8217;re interested, drop me a line here.&nbsp; WARNING: Dropping a line constitutes a binding legal contract and will result in a ninja squad administering an Evans and Beck tattoo on your knuckles in the dead of night.
+
+It should be a lot of fun, or a complete disaster, one of the two.&nbsp; But fun either way.

@@ -24,29 +24,32 @@ At our company we use CQRS and ES. For the newer products fully implemented in t
 
 # Web-Sites
 
-  * Good site about DDD/CQRS/ES: <http://domaindrivendesign.org/cqrs> 
-      * DDD sample of event sourcing in C# (accompanies Vaughn&#8217;s new book on IDDD): <http://lokad.github.com/lokad-iddd-sample/> 
-          * DDD/CQRS Community around the world: <http://cqrsguide.com/world> 
-              * Case studies of CQRS/DDD projects: <http://cqrsguide.com/case-studies></ul> 
-            # Videos
-            
-              * 6-hour video about CQRS by Greg Young: <http://www.viddler.com/v/dc528842> 
-                  * Video about DDD/CQRS by Greg Young: <http://www.youtube.com/watch?v=KXqrBySgX-s> 
-                      * Search for other videos by Greg Young, e.g. on Sills Matter 
-                          * <http://skillsmatter.com/podcast/design-architecture/simple-is-better>, 
-                              * [http://skillsmatter.com/podcast/design-architecture/cqrs-not-just-for-server-systems?goback=.gde\_2470540\_member_49148769](http://skillsmatter.com/podcast/design-architecture/cqrs-not-just-for-server-systems?goback=.gde_2470540_member_49148769)</ul> 
-                        # Videos of Greg Young, Udi Dahan, Eric Evans, et. al.: <http://skillsmatter.com/event/design-architecture/ddd-exchange-2011>
-                        
-                        # People and Blogs
-                        
-                        Important people to follow
-                        
-                          * Greg Young, <http://codebetter.com/gregyoung/,he> coined the term CQRS 
-                              * Rinat Abdullin, <http://abdullin.com/,we> use a customized version of his “framework” (Lokad.CQRS &#8211; <http://lokad.github.com/lokad-cqrs/)> 
-                                  * Jonathan Oliver, <http://blog.jonathanoliver.com/> 
-                                      * Udi Dahan, <http://www.udidahan.com/?blog=true></ul> 
-                                    # Discussion Groups
-                                    
-                                    Important discussions about and around DDD, CQRS and Event Sourcing happen in this Google group: <http://groups.google.com/group/dddcqrs?pli=1>
-                                    
-                                    Most of the people having some relevance in this area are present on this group and answering questions.
+* Good site about DDD/CQRS/ES: <http://domaindrivendesign.org/cqrs>
+* DDD sample of event sourcing in C# (accompanies Vaughn&#8217;s new book on IDDD): <http://lokad.github.com/lokad-iddd-sample/>
+* DDD/CQRS Community around the world: <http://cqrsguide.com/world>
+* Case studies of CQRS/DDD projects: <http://cqrsguide.com/case-studies>
+
+# Videos
+
+* 6-hour video about CQRS by Greg Young: <http://www.viddler.com/v/dc528842>
+* Video about DDD/CQRS by Greg Young: <http://www.youtube.com/watch?v=KXqrBySgX-s>
+* Search for other videos by Greg Young, e.g. on Sills Matter
+* <http://skillsmatter.com/podcast/design-architecture/simple-is-better>,
+* [http://skillsmatter.com/podcast/design-architecture/cqrs-not-just-for-server-systems?goback=.gde\_2470540\_member_49148769](http://skillsmatter.com/podcast/design-architecture/cqrs-not-just-for-server-systems?goback=.gde_2470540_member_49148769)
+
+# Videos of Greg Young, Udi Dahan, Eric Evans, et. al.: <http://skillsmatter.com/event/design-architecture/ddd-exchange-2011>
+
+# People and Blogs
+
+Important people to follow
+
+* Greg Young, <http://codebetter.com/gregyoung/,he> coined the term CQRS
+* Rinat Abdullin, <http://abdullin.com/,we> use a customized version of his “framework” (Lokad.CQRS &#8211; <http://lokad.github.com/lokad-cqrs/)>
+* Jonathan Oliver, <http://blog.jonathanoliver.com/>
+* Udi Dahan, <http://www.udidahan.com/?blog=true>
+
+# Discussion Groups
+
+Important discussions about and around DDD, CQRS and Event Sourcing happen in this Google group: <http://groups.google.com/group/dddcqrs?pli=1>
+
+Most of the people having some relevance in this area are present on this group and answering questions.

@@ -51,33 +51,26 @@ Here is what changed in the release:
   
 
 
-  * Upgraded to the 0416 Source Code drop of ASP.NET MVC.
-  
-      * Moved most of ConventionController&#8217;s logic into ConventionControllerActionInvoker.
-  
-          * ControllerDescriptor now only treats methods that return an ActionResult as a valid action.
-  
-              * Moved the filters implementation more in line with the implementation in ControllerActionInvoker.
-  
-                  * Removed the ReturnBinders implementation. The same result can be achieved by using custom ActionResults.
-  
-                      * Introduced XmlResult to replace XmlReturnBinder.
-  
-                          * Added RenderText and RenderXML methods to ConventionController.
-  
-                              * TestControllerBuilder no longer proxies controllers or captures renderview/redirect calls</UL>
-                            
-  
-                            &nbsp;
-                            
-                            
-  
-                            Keep up to date by subscribing to <https://feeds.feedburner.com/EricHexter>
-                            
-                            
-  
-                            &nbsp;
-                            
-                            
-  
-                            Do you twitter?&nbsp; You can follow the project on twitter here: <http://twitter.com/mvccontrib></p>
+* Upgraded to the 0416 Source Code drop of ASP.NET MVC.
+* Moved most of ConventionController&#8217;s logic into ConventionControllerActionInvoker.
+* ControllerDescriptor now only treats methods that return an ActionResult as a valid action.
+* Moved the filters implementation more in line with the implementation in ControllerActionInvoker.
+* Removed the ReturnBinders implementation. The same result can be achieved by using custom ActionResults.
+* Introduced XmlResult to replace XmlReturnBinder.
+* Added RenderText and RenderXML methods to ConventionController.
+* TestControllerBuilder no longer proxies controllers or captures renderview/redirect calls
+
+
+&nbsp;
+
+
+
+Keep up to date by subscribing to <https://feeds.feedburner.com/EricHexter>
+
+
+
+&nbsp;
+
+
+
+Do you twitter?&nbsp; You can follow the project on twitter here: <http://twitter.com/mvccontrib>

@@ -110,16 +110,18 @@ Given the Specification pattern (fleshed out into excruciating detail), why can&
 
 **Specification**
 
-  * Matches a single aspect on a single entity 
-      * Performs positive matching (i.e., return true if it matches) 
-          * Executed against a repository or a collection 
-              * Can be composed into an arbitrarily complex search context, where a multitude of specifications compose one search context 
-                  * &#8220;I&#8217;m looking for something&#8221;</ul> 
-                **Validator**
-                
-                  * Matches as many aspects as needed on a single entity 
-                      * Performs negative matching (i.e., returns false if it matches) 
-                          * Executed against a single entity 
-                              * Is intentionally not composable, a single validator object&nbsp;represents a single validation context 
-                                  * &#8220;I&#8217;m validating this&#8221;</ul> 
-                                So although validation and specifications are doing similar boolean operations internally, they have very different contexts on which they are applied.&nbsp; Keeping these separate ensures that your validation concerns don&#8217;t bleed over into your searching concerns.
+* Matches a single aspect on a single entity
+* Performs positive matching (i.e., return true if it matches)
+* Executed against a repository or a collection
+* Can be composed into an arbitrarily complex search context, where a multitude of specifications compose one search context
+* &#8220;I&#8217;m looking for something&#8221;
+
+**Validator**
+
+* Matches as many aspects as needed on a single entity
+* Performs negative matching (i.e., returns false if it matches)
+* Executed against a single entity
+* Is intentionally not composable, a single validator object&nbsp;represents a single validation context
+* &#8220;I&#8217;m validating this&#8221;
+
+So although validation and specifications are doing similar boolean operations internally, they have very different contexts on which they are applied.&nbsp; Keeping these separate ensures that your validation concerns don&#8217;t bleed over into your searching concerns.
