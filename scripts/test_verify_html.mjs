@@ -27,6 +27,8 @@ const post = (body, title = "A post") =>
   `<div class="box"><h1 class="post-title">${title}</h1>` +
   `<span class="post-meta">date</span><hr/><span class="post-text">${body}</span></div>`;
 const single = (body) => page(post(body));
+// single.html ends each post body with an inert boundary marker.
+const marked = (body) => single(`${body}<template data-post-end></template>`);
 const authorIndex = (...bodies) =>
   page(`<ul class="posts">${bodies.map((b, i) => post(b, `Post ${i}`)).join("")}</ul>`);
 
@@ -60,6 +62,14 @@ expectProblems(single("<p>before</p></div></div><p>escaped</p>"), 1, "post close
 // Literal angle-bracket text that became elements fails.
 expectProblems(single("<h2>Use the <files> element</h2>"), 1, "unescaped XML element");
 expectProblems(single("<p>A List<T> and a Dictionary<TKey, TValue></p>"), 1, "unescaped generics");
+
+// Marked single pages are also checked as they would render on an author index.
+expectProblems(marked("<p>fine</p><ul><li>a</li></ul>"), 0, "sound post passes in index context");
+expectProblems(marked("<ul><li>a</li></ul></ul><p>after</p>"), 1, "stray </ul> only breaks the author index");
+expectProblems(marked("<ol><li>a</li></ol></ol>"), 0, "stray </ol> is ignored because ul.posts is not an ol");
+expectProblems(marked("<p>a</p></li></ul><p>after</p>"), 1, "stray </li></ul> breaks the author index");
+expectProblems(marked("text</div><p>after</p>"), 1, "a post broken on its own page is reported once");
+expectProblems(single("<ul><li>a</li></ul></ul>"), 0, "unmarked pages skip the index check");
 
 if (failed) process.exit(1);
 console.log("verify_html: all tests passed");
