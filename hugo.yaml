@@ -20,6 +20,14 @@ markup:
   goldmark:
     renderer:
       unsafe: true
+    # Hugo's embedded link/image render hooks (on by default since 0.17x) percent-
+    # encode URLs and replace schemes they distrust (git://, irc://, feed://) with
+    # dead "#ZgotmplZ" anchors. Old posts link to such URLs; keep them as written.
+    renderHooks:
+      link:
+        useEmbedded: never
+      image:
+        useEmbedded: never
   # Fenced code blocks: emit Pygments-style classes (as Jekyll/Rouge did) so the
   # existing static/assets/css/highlight.css and the dark-theme rules in custom.css
   # apply, instead of Chroma's inline styles with a hard-coded Monokai background.

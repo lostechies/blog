@@ -20,6 +20,12 @@
 //   div.main > div.box (single post) or div.main > ul.posts > div.box (index)
 //   div.box ends with span.post-text (or div.content > span.post-text)
 //
+// A post can be sound on its own page and still break an author index: a stray
+// </ul> is ignored when no list is open, but on the index it closes ul.posts.
+// Only an author's newest posts reach the index, so single.html ends each body
+// with an inert <template data-post-end> marker. The raw body between
+// span.post-text and the marker is re-checked inside a synthetic author index.
+//
 // Usage: node scripts/verify_html.mjs [public-dir]   (default: public)
 
 import { readFileSync, readdirSync } from "node:fs";
@@ -110,12 +116,40 @@ function unknownElements(doc) {
   return [...names];
 }
 
+const BODY_START = '<span class="post-text">';
+const BODY_END = "<template data-post-end></template>";
+
+// The raw HTML of a single post's body, or null when the page has no marker.
+function markedBody(html) {
+  const start = html.indexOf(BODY_START);
+  const end = html.indexOf(BODY_END, start);
+  if (start === -1 || end === -1) return null;
+  return html.slice(start + BODY_START.length, end);
+}
+
+// Renders a post body the way section.html does, followed by another post.
+function asAuthorIndex(body) {
+  const post = (text) =>
+    `<div class="box"><h1 class="post-title">post</h1><span class="post-meta"></span><hr/>` +
+    `<span class="post-text">${text}</span></div>`;
+  return (
+    `<!DOCTYPE html><html><body><div class="columns"><div class="column is-8 main">` +
+    `<ul class="posts">${post(body)}${post("<p>next</p>")}</ul></div>` +
+    `<div class="column is-4"></div></div></body></html>`
+  );
+}
+
 // Returns a list of human-readable problems; empty when the page is sound.
 export function checkPage(html) {
   const doc = parse(html);
   const problems = [];
   const structure = structureProblem(doc);
   if (structure) problems.push(structure);
+
+  const body = structure ? null : markedBody(html);
+  if (body !== null && structureProblem(parse(asAuthorIndex(body)))) {
+    problems.push("post body would break the author index page (stray closing tag)");
+  }
   const unknown = unknownElements(doc);
   if (unknown.length > 0) {
     problems.push(`unescaped text parsed as elements: ${unknown.map((n) => `<${n}>`).join(", ")}`);
@@ -137,19 +171,27 @@ function htmlFiles(dir) {
   return found.sort();
 }
 
-export function run(dir) {
+// Checks every page under dir. Returns { pages, errors }; errors is empty when
+// the build is sound.
+export function verify(dir) {
   const files = htmlFiles(dir);
-  let failures = 0;
+  const errors = [];
+  let marked = 0;
   for (const path of files) {
-    const problems = checkPage(readFileSync(path, "utf8"));
-    if (problems.length === 0) continue;
-    failures++;
-    for (const problem of problems) console.error(`${relative(dir, path)}: ${problem}`);
+    const html = readFileSync(path, "utf8");
+    if (markedBody(html) !== null) marked++;
+    for (const problem of checkPage(html)) errors.push(`${relative(dir, path)}: ${problem}`);
   }
-  console.log(`checked ${files.length} pages, ${failures} with broken post markup`);
-  process.exit(failures === 0 ? 0 : 1);
+  // Without the marker the author-index check silently stops running.
+  if (files.length > 0 && marked === 0) {
+    errors.push(`no page contains ${BODY_END}; keep it at the end of span.post-text in layouts/_default/single.html`);
+  }
+  return { pages: files.length, errors };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  run(resolve(process.argv[2] ?? join(HERE, "../public")));
+  const { pages, errors } = verify(resolve(process.argv[2] ?? join(HERE, "../public")));
+  for (const error of errors) console.error(error);
+  console.log(`checked ${pages} pages, ${errors.length} problem(s) with post markup`);
+  process.exit(errors.length === 0 ? 0 : 1);
 }

@@ -3,7 +3,10 @@
     <h1 class="post-title">{{ .Title }}</h1>
     <span class="post-meta">{{ .Date | time.Format "2 January, 2006. It was a Monday." }} <a style="color:grey" href="#disqus_thread"></a></span><hr/>
 
-    <span class="post-text">{{ .Content }}</span>
+    {{/* Keep <template data-post-end> last inside span.post-text. scripts/verify_html.mjs
+         uses it to re-check each post as it renders on the author index, and fails
+         the build if no page carries it. The empty <template> never renders. */}}
+    <span class="post-text">{{ .Content }}<template data-post-end></template></span>
 </div>
 
 {{ partial "post_nav.html" . }}
