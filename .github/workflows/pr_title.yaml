@@ -3,20 +3,21 @@
 name: "Lint PR Title"
 
 on:
-  pull_request_target:
+  # pull_request, not pull_request_target: GitHub blocks pull_request_target on
+  # public repositories by default, and the title check needs no write access.
+  pull_request:
     types: [opened, reopened, edited, synchronize]
 
 permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   main:
     permissions:
       pull-requests: read # Read PR title and metadata
-      statuses: write    # Report lint status check
     name: Validate PR title
     runs-on: ubuntu-latest
     steps:
